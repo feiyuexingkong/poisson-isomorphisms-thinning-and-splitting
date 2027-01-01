@@ -11,3 +11,5 @@ All five papers are available as separate PDFs in this directory. The links belo
 | [Equivariant thinning of finite point processes](05-equivariant-thinning-of-finite-point-processes.pdf) | 31 | [TeX](../thinning/main.tex) | [Lean](../thinning/Lean/ProofStatus.md) | [BibTeX](../thinning/citation.bib) |
 
 [Project overview and verification instructions](../README.md)
+
+The five manuscripts and their TeX sources are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [licensing and attribution](../LICENSE.md).

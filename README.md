@@ -72,3 +72,7 @@ The number of axiom reports includes intermediate lemmas. The four original pape
 From the repository root run `python verify.py` to compare the distribution files with [SHA256SUMS](SHA256SUMS). This uses only the Python standard library. To check a saved axiom report as well, run `python verify.py --audit reflection reflection/Lean/Axioms.txt`. For a different project use its directory name and a UTF-8 log from the last Lean command above. A matching digest confirms the snapshot. Rebuilding the project checks the proofs.
 
 The release keeps the original line endings. If you edit the files for a new edition, regenerate the manifest for that edition. The [release notes](RELEASES.md) give the build and scope of this snapshot.
+
+## Licensing
+
+The manuscripts, TeX sources and original documentation are licensed under [CC BY 4.0](LICENSES/CC-BY-4.0.txt). The Lean proofs, verification script and build configuration are licensed under [Apache 2.0](LICENSES/Apache-2.0.txt). See [license scope and third-party notices](LICENSE.md).
