@@ -1,0 +1,271 @@
+\subsection{The price of the two-point obstruction}\label{sec:price}
+
+Suppose \eqref{eq:diffuse} holds. For general count laws $p,q$ let
+$d_G[p,q]$ be the infimum of the total variation distance to the law
+of $\Xi_q$ over equivariant thinnings of $\Xi_p$. Call the action
+ergodic if every invariant Borel subset of $S$ has mass zero or one.
+Every transitive action is ergodic in this sense.
+
+\begin{theorem}\label{thm:price}
+Assume the unrestricted inequalities of Theorem~\ref{thm:main}
+with $\tau=0$. If $p_2\le q_2$ the distance is zero. Otherwise put
+\[
+ \delta=p_0+p_1\ind_{\{p_1>q_1\}}+\tau p_2-q_0,\qquad
+ L=(1-q_2/p_2)\delta_+ .
+\]
+The minimum distance among rules making a constant decision on
+singleton inputs almost surely is
+\begin{equation}\label{eq:price}
+ \begin{cases}
+ L,&p_1\le q_1,\\
+ \min\{L,p_1-q_1\},&p_1>q_1 .
+ \end{cases}
+\end{equation}
+This is $d_G[p,q]$ if $p_1\le q_1$ or the action is ergodic.
+In particular the formula applies to all the spaces in
+Corollary~\ref{cor:spheres}.
+\end{theorem}
+
+\begin{proof}
+Fix a maximal orientation and write $A,N,u$ as in
+Lemma~\ref{lem:pairs}. No rule can return a singleton on a
+positive-measure part of $N$, since this would extend the
+orientation. If $p_1>q_1$ and all singletons are kept, testing the
+singletons gives the lower bound $p_1-q_1$. Otherwise, for the
+classes of rules in the statement, at least
+$p_0+p_1\ind_{\{p_1>q_1\}}$ must go to the empty set from counts
+zero and one. If the rule keeps both points on a subset of $N$ of
+$\nu^2$-mass $\beta$, the combined excess on that set of pairs and
+on the empty set is at least
+\[
+             (p_2-q_2)\beta+(\delta-p_2\beta)_+\ \ge\ L .
+\]
+In this bound only the positive excesses are counted.
+
+Theorem~\ref{thm:main} gives exact thinning if $p_2\le q_2$
+or if $p_2>q_2$ and $\delta\le0$.
+Suppose $p_2>q_2$ and $\delta>0$. Start with the unrestricted count
+table from Section~\ref{sec:selection}. All demands at counts
+$j\ge2$ come from inputs of size at least three. Use the table for
+these demands, retaining the order of the pairs supplied by
+Proposition~\ref{prop:order}. Their subprobability measure is
+$q_2\nu^2$. The unused mass from inputs of size at least three
+is $Q_1-P_2$, and on this part we may produce a uniform singleton
+or the empty set. If $p_1>q_1$, keeping all singletons and sending
+all unassigned inputs, including all two-point inputs, to the
+empty set attains $p_1-q_1$.
+
+To attain $L$, keep singleton inputs precisely when $p_1\le q_1$.
+Put $\beta=\delta/p_2$, $b=\beta/\tau$ and $r=q_2/p_2$.
+Unrestricted feasibility gives $0<\beta\le\tau$. Inside $N$ take
+a symmetric invariant set $J$ with section masses $b u(x)$ almost
+everywhere. Indeed, Theorem~\ref{thm:cut} gives a cut of fraction
+$b$ in $N$. Its difference from its transpose is null, as otherwise
+we could orient more pairs. Intersect it with its transpose.
+On two-point input keep $J$ in full and delete $N\setminus J$.
+When a higher count supplies an ordered pair in $J$, return its
+first point alone. This contributes singleton density $q_2 b u(x)$
+with respect to $\nu$.
+
+On $A$ use the construction of Lemma~\ref{lem:pairs} with
+\[
+          w(x,y)=\frac{1+(1-rb)(u(x)-u(y))}{2}.
+\]
+Its contribution to the singleton density is
+$p_2[1-u(x)+(1-rb)(u(x)-\tau)]$. The two densities add to
+$p_2(1-\tau)+q_2\beta$, a constant. Send the remaining mass
+$Q_1-P_2$ to uniform singletons. The empty mass is exactly $q_0$.
+All counts above two and all pairs outside $J$ have the target
+measure. The excess on $J$ is $(p_2-q_2)\beta=L$, balanced by a
+uniform deficit on the singletons.
+\end{proof}
+
+\begin{example}\label{ex:three-spheres}
+Give three labelled copies of $\mathbb S^2$ masses $1/5,2/5,2/5$
+under simultaneous rotations. Use the inner product of the two
+directions for \eqref{eq:diffuse}. Pairs within a copy cannot be
+oriented and $\tau=9/25$. Take $p_1=p_2=1/2$, $q_0=29/50$ and
+$q_1=21/50$. Formula~\eqref{eq:price} gives $2/25$. Keeping only
+the singletons on the first sphere attains the minimum $2/125$
+over all equivariant rules.
+Delete same-sphere pairs. On cross pairs choose a point outside
+the first sphere, dividing the pairs between the last two spheres
+equally by the sign of the inner product. The three singleton
+masses are $1/10,4/25,4/25$, each uniform within its sphere, and
+the empty mass is $29/50$. Keeping any positive mass of singleton
+inputs costs at least $(p_1-q_1)/5=2/125$. Deleting them all
+costs at least $L=1/10$.
+\end{example}
+
+\subsection{Which singleton inputs should be kept?}
+
+Retain assumption \eqref{eq:diffuse}. Let $\mathcal I$ be the family
+of invariant Borel subsets of $S$ and let
+$\mathcal M=\{\nu(K):K\in\mathcal I\}$. We first solve the problem
+with a target supported on the empty set and singletons. Write
+$d_G[p,R_s]$ for the corresponding infimum.
+
+\begin{proposition}\label{prop:singleton-price}
+Suppose $0\le s\le p_1$. With $A$ as in Lemma~\ref{lem:pairs}, put
+\[
+ m(K)=p_2\nu^2(A\setminus K^2)+\sum_{n\ge3}p_n(1-\nu(K)^n).
+\]
+Then, writing $k=\nu(K)$ inside the infimum,
+\begin{equation}\label{eq:singleton-price}
+ d_G[p,R_s]=\inf_{K\in\mathcal I}
+        \max\{k(p_1-s),\ s(1-k)-m(K)\}.
+\end{equation}
+The inner value is attained for each specified set $K$ of
+singleton inputs to keep.
+\end{proposition}
+
+\begin{proof}
+Test the singleton outputs in $K$ and then those in $K^c$.
+The former have excess at least $k(p_1-s)$. The latter can receive
+at most $m(K)$, because a singleton there requires an available
+point outside $K$ and, for two-point inputs, a choice on $A$.
+
+For $k<1$ this entire mass is available with the normalized law on
+$K^c$. On cross pairs always take the point outside $K$. On
+$(K^c)^2$ the restricted orientation is maximal, as any improvement
+would extend to the full space. Apply Lemma~\ref{lem:pairs} to
+the normalized restriction of $\nu$, which still satisfies
+\eqref{eq:diffuse}. For $n\ge3$, partition the fundamental domain
+$F$ of Proposition~\ref{prop:order} by the set of indices outside
+$K$. If this set has size $j>0$, divide the corresponding cell into
+$j$ equal parts preserving all deletion marginals. Assign one part
+to each eligible index. Testing just that coordinate shows that
+the distribution obtained is the one from choosing uniformly among
+the eligible points. This conditional distribution is the normalized
+restriction to $K^c$ by independence. Thus all available singletons
+outside $K$ can be supplied uniformly.
+
+Send every other input to the empty set, except for the prescribed
+singleton inputs in $K$. Excess on the singletons in $K$ is exactly
+$k(p_1-s)$. If the exterior supply exceeds its demand, reduce it
+to $s(1-k)$ using invariant cuts of the winning sets, preserving the
+chosen coordinate. The remaining possible excess is at the empty
+set, of mass $(s-p_1 k-m(K))_+$. This gives
+\eqref{eq:singleton-price}. The case $k=1$ follows by deleting
+every input of size at least two.
+\end{proof}
+
+Return to Poisson input and target $tU$, $0<\lambda\le1$, and put
+\[
+ F=p_0+p_1,\qquad s=1-q_0,\qquad V=1-q_0-q_1,\qquad
+ \delta=F+\tau p_2-q_0 .
+\]
+Here $p_1>s$ because $s\le1-F$ and
+$(1-F)/p_1=(e^\lambda-1-\lambda)/\lambda\le e-2$.
+
+\begin{theorem}\label{thm:third}
+Under \eqref{eq:diffuse} put
+\[
+ B=\inf_{k\in\mathcal M}\{k(p_1-s)+(\delta-p_1 k)_+\}.
+\]
+Then
+\begin{equation}\label{eq:third}
+ -V\ \le\ d_G(\lambda,t)-B\
+ \le\ V+(1-F)\left(\frac{\delta_+}{p_1-s}\right)^2 .
+\end{equation}
+In particular $d_G(\lambda,t)=B+O(\lambda^4)$ uniformly in $t$
+and the action.
+\end{theorem}
+
+\begin{proof}
+The distance of the target from $R_s$ is $V$. In
+\eqref{eq:singleton-price} the maximum equals
+\[
+ k(p_1-s)+\left(\delta-p_1 k+
+     p_2\nu^2(A\cap K^2)+\sum_{n\ge3}p_n k^n\right)_+ .
+\]
+The two additional terms in parentheses lie between zero and
+$(1-F)k^2$ in total. In the infimum defining $B$ discard
+$k>\delta_+/(p_1-s)$, since $k=0$ does better. This gives both
+bounds. Finally $V=O(\lambda^4)$, $\delta_+\le p_2$ and
+$p_1-s\ge(3-e)p_1$.
+\end{proof}
+
+\subsection{The third-order term need not converge}
+
+At the unrestricted upper endpoint $t=1$ the leading term is
+$\tau p_2$. For $x>0$ define
+\[
+ \rho(x)=\sup(\mathcal M\cap[0,x]),\qquad
+ J_G(\lambda)=\frac{\tau p_2-d_G(\lambda,1)}{\lambda^3}.
+\]
+The function $\rho$ describes how closely a small prescribed mass can
+be approached from below by an invariant set of points.
+
+\begin{corollary}\label{cor:oscillation}
+Assume \eqref{eq:diffuse} and $\tau>0$. The set of subsequential
+limits of $J_G(\lambda)$ as $\lambda\downarrow0$ is the interval
+\begin{equation}\label{eq:oscillation}
+ \frac{\tau}{4}
+ \left[\liminf_{x\downarrow0}\frac{\rho(x)}x,\,
+       \limsup_{x\downarrow0}\frac{\rho(x)}x\right].
+\end{equation}
+Its right endpoint is zero if positive invariant masses are bounded
+away from zero, and $\tau/4$ otherwise. For each $0<\tau<1$ the
+singleton $\{0\}$ and every interval $[\eta\tau/4,\tau/4]$,
+$0\le\eta\le1$, occur for continuous actions of $\mathrm{SO}(3)$
+on compact metric spaces with the same value of $\tau$.
+\end{corollary}
+
+\begin{proof}
+Here $\delta=\tau p_2$ and $x=\delta/p_1=\tau\lambda/2$.
+For $k\le x$ the saving over $k=0$ in the definition of $B$ is
+$sk$. For larger $k$ it is at most $sk$ and becomes negative above
+$y=\delta/(p_1-s)$. Hence
+\[
+                 s\rho(x)\le \delta-B\le s\rho(y).
+\]
+Both $x$ and $y$ are continuous functions of $\lambda$ tending
+to zero and taking all sufficiently small positive values.
+Moreover $y/x\to1$ and $sx/\lambda^3\to\tau/4$. Dividing by
+$\lambda^3$ and using Theorem~\ref{thm:third} gives the two
+endpoints in \eqref{eq:oscillation}. The distance is continuous in
+$\lambda$. Indeed its change is bounded by the sum of the changes
+in the two Poisson laws in total variation, by contraction under
+each fixed thinning. Thus all intermediate limits occur.
+If $\mathcal M$ has arbitrarily small positive elements, take $x$
+along those elements to get $\limsup\rho(x)/x=1$.
+
+Take a finite or countable family of labelled two-spheres with
+weights $w_i$, with simultaneous rotations. In the countably infinite
+case take the label space $\{0\}\cup\{1/i:i\ge1\}$, giving the limit
+label zero mass. The inner product of directions gives
+\eqref{eq:diffuse},
+$\tau=\sum_i w_i^2$ and $\mathcal M$ is the set of all subsums of
+the weights. A finite family realizes the limit zero. For the other
+intervals, append an infinite tail of small total mass $\epsilon$.
+Its weights $v_i>0$ satisfy
+\[
+     R_{i+1}:=\sum_{j>i}v_j\le v_i,\qquad R_{i+1}/v_i\longrightarrow\eta .
+\]
+For $\eta>0$ take geometric weights of ratio $\eta/(1+\eta)$.
+For $\eta=0$ use weights proportional to $2^{-2^i}$.
+In both cases choose the finite initial weights to sum to
+$1-\epsilon$ with squared sum $\tau-\sum_i v_i^2$.
+This is possible for small $\epsilon$ since $m$ positive weights
+of total mass $b$ realize every squared sum in $[b^2/m,b^2)$
+for $m\ge2$, by continuous variation from equal weights.
+
+For $x$ smaller than every initial weight only the tail matters.
+Use the classical interval construction for subsum sets
+\cite[Sections~2--3]{Nitecki}. At stage $i$ the interval
+$[P,P+v_i+R_{i+1}]$ for a partial sum
+$P$ splits into two intervals with a possible gap
+$(P+R_{i+1},P+v_i)$. Their diameters go to zero. Every omitted
+value lies in such a gap, with
+$\rho(x)/x\ge (P+R_{i+1})/(P+v_i)\ge R_{i+1}/v_i$.
+For gaps approaching zero the indices tend to infinity.
+When $\eta<1$ approach $v_i$ from below through the gap with $P=0$.
+When $\eta=1$ the geometric construction has no gaps.
+This proves $\liminf\rho(x)/x=\eta$.
+\end{proof}
+
+Thus two actions can have identical answers to all exact thinning
+questions of Theorem~\ref{thm:main}, and even identical two-point
+profiles $D_G$, while their optimal approximation errors have
+different sets of third-order limits.

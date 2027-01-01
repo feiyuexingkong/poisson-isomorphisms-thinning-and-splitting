@@ -1,0 +1,294 @@
+
+\section{A finite test for a family of torus actions}\label{sec:torus}
+
+The invariant cuts of Theorem~\ref{thm:cut} supply far more randomness
+than is needed to thin a pair at one given rate. We now exhibit a
+family for which those cuts can fail while every unrestricted thinning
+remains possible. For a matching, a single test on two inputs suffices for
+all sample sizes.
+
+Write $\mathbb T=\mathbb R/\mathbb Z$. Take a finite label set $I$,
+positive weights $(w_i)_{i\in I}$ summing to one, and nonempty
+sets $J_i\subseteq[d]$. Give the component $\mathbb T^{J_i}$ mass
+$w_i$ with normalized Haar probability. The components are disjoint
+and labelled. The group $\mathbb T^d$ acts by addition in the
+coordinates present in each component. Write
+\[
+ \mathcal H=\{\{i,j\}: i\ne j,\ J_i\cap J_j=\varnothing\},
+ \qquad w(B)=\sum_{i\in B}w_i .
+\]
+A pair of labels in $\mathcal H$ supports a single orbit. On every
+other pair of labels the difference in a common coordinate provides
+a continuous invariant statistic. For equal labels use the shorter
+angular separation and orient by the initial point of the shorter arc.
+Thus $\tau=0$ in all cases, whereas \eqref{eq:diffuse} holds only
+when $\mathcal H$ is empty.
+
+\begin{theorem}\label{thm:bridge}
+Suppose $\mathcal H$ is a matching, so each label belongs to at most
+one edge. Then the following assertions are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+\item Every unrestricted Poisson thinning is feasible equivariantly.
+\item The unrestricted criteria \eqref{eq:counts}--\eqref{eq:empty}
+with $\tau=0$ suffice for all count laws $p,q$.
+\item From two independent $\nu$-points one can equivariantly choose
+one point almost surely with law $\nu$.
+\item One can choose an endpoint $h(e)$ of each $e\in\mathcal H$
+such that for every $B\subseteq I$,
+\begin{equation}\label{eq:matching}
+ w(B)^2+
+ 2\!\!\sum_{\substack{e=\{i,j\}\in\mathcal H,\ |e\cap B|=1\\h(e)\in B}}
+          w_i w_j
+ \ \le\ w(B).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{example}\label{ex:two-circles}
+Let $J_A=\{1\}$, $J_B=\{2\}$, $J_C=\{1,2\}$, of masses $a,b,c$.
+Thus two circles rotate independently and the same two rotations act
+together on a torus. The only edge is $AB$. Given its chosen endpoint,
+the only nontrivial inequalities are for the singleton containing
+that endpoint and the complement of the other endpoint. They reduce
+to
+\[
+                            c\ge\max(a,b).
+\]
+For equal circle masses the threshold is $c=1/3$. The orbit $AB$ has
+positive mass, precluding even an invariant uniform variable on the
+pair input.
+\end{example}
+
+\begin{example}\label{ex:four}
+Consider five labels with coordinate sets
+$\{1,2\},\{3,4\},\{1,3\},\{2,4\},[4]$ and masses
+$(1,2,4,4,1)/12$. The two edges are $12$ and $34$. The mass outside
+each edge is at least both endpoint masses. The total edge mass
+$\beta$ equals $1/4$, the largest value possible in a feasible
+matching. Indeed for the set of chosen endpoints, of mass $x$,
+\eqref{eq:matching} requires $\beta\le x(1-x)$. The same bound
+applies after adding label $5$. Both sets would have to have mass
+$1/2$, which is impossible. Thus even the combined local and total
+mass bounds miss a subset obstruction.
+\end{example}
+
+\subsection{Two-point inputs}
+
+A row of the pair distribution is specified by its unordered labels.
+It has mass $w_i^2$ at $ii$ and $2w_iw_j$ at $ij$ for $i\ne j$.
+Outside $\mathcal H$ any division of a row between the incident
+labels and the empty output is possible using the common angular
+coordinate. Conditional on choosing a label, its point is uniform by
+transitivity. On an edge in $\mathcal H$ the assignment is indivisible.
+
+\begin{proposition}\label{prop:pair-flow}
+Adjoin an empty label $0$ and put $I_0=I\cup\{0\}$,
+$v_t(0)=1-t$, $v_t(i)=tw_i$ for $i\in I$. On each edge $e$ of
+$\mathcal H$ fix one decision $d(e)\in e\cup\{0\}$. Let $F_d(B)$
+be the total mass of rows all of whose permitted outputs belong to
+$B\subseteq I_0$. The permitted outputs are $d(e)$ alone on an edge
+and both incident labels and $0$ elsewhere. Then
+\begin{equation}\label{eq:pair-flow}
+ D_G(t)=\min_d \max_{B\subseteq I_0}\{F_d(B)-v_t(B)\}.
+\end{equation}
+The minimum error is attained. The zero set of $D_G$ is a finite
+union of closed intervals. In particular, at $t=1$,
+\begin{equation}\label{eq:full-flow}
+ D_G(1)=\min_h\max_{B\subseteq I}
+  \left\{w(B)^2+
+  2\!\!\sum_{\substack{e=\{i,j\}\in\mathcal H,\ |e\cap B|=1\\h(e)\in B}}
+        w_iw_j-w(B)\right\},
+\end{equation}
+where $h$ chooses one endpoint of every edge.
+\end{proposition}
+\begin{proof}
+All output laws have the correct conditional laws given their labels.
+For fixed $d$, maximize overlap with $v_t$. Use a network with arcs
+from the source to the rows of capacities their masses, from each row
+to its permitted outputs of capacity two, and from each output to
+the sink of capacity $v_t(i)$. A flow gives matched mass. Any
+unmatched mass of a row can be sent to an arbitrary permitted output.
+On an indivisible row this sends the entire row to its one prescribed
+output. Conversely the overlap in any allocation gives a flow by
+discarding excess deliveries at each output.
+
+For output labels $B$ on the source side, the cheapest cut places
+exactly the rows forced into $B$ there, with cost $1-F_d(B)+v_t(B)$.
+The max-flow min-cut theorem now gives \eqref{eq:pair-flow}. For
+completeness a maximum exists by compactness, and the vertices
+reachable from the source by arcs of positive residual capacity
+form a cut of that value. For each $d$ the inequalities
+$F_d(B)\le v_t(B)$ cut out a closed interval, possibly empty.
+When $t=1$, an empty decision can be replaced by an incident label
+without decreasing overlap. Forbidding the empty output leaves
+exactly the forced masses in \eqref{eq:full-flow}.
+\end{proof}
+
+\begin{lemma}\label{lem:two-test}
+For any $\mathcal H$, \textup{(i)} of Theorem~\ref{thm:bridge}
+implies $D_G(t)=0$ for every $0\le t\le1$, and
+\textup{(iii)}, \textup{(iv)} and $D_G(1)=0$ are equivalent.
+\end{lemma}
+\begin{proof}
+Apply Theorem~\ref{thm:profile} at each $t$ for the first assertion.
+The second follows from Proposition~\ref{prop:pair-flow}.
+\end{proof}
+
+\begin{lemma}\label{lem:scale}
+Under the matching hypothesis, \eqref{eq:matching} implies that
+for every $0\le t\le1$ one can return singleton measure $t\nu$ from
+a pair and otherwise return the empty set.
+\end{lemma}
+\begin{proof}
+For an edge with endpoint masses $a,b$ let $c=1-a-b$.
+Apply \eqref{eq:matching} to the chosen endpoint alone and to the
+complement of the other endpoint. This gives
+\begin{equation}\label{eq:outside}
+                    c\ge\max(a,b).
+\end{equation}
+In particular each endpoint mass is less than $1/2$. Let
+$\beta=\sum_{\{i,j\}\in\mathcal H}2w_iw_j$ and $t_0=1-\beta$.
+For the set of chosen endpoints the matching property puts every
+edge across the cut, so $\beta\le1/4$.
+
+First leave all edges of $\mathcal H$ unused. For $B\subseteq I$
+write $x=w(B)$ and let $\beta_B$ be the mass of these edges meeting
+$B$. Disjointness and the endpoint bound imply $\beta_B\le x$ by
+charging an incident edge to one endpoint in $B$. The remaining
+rows meeting $B$ have mass
+\[
+ 2x-x^2-\beta_B\ \ge\ (1-\beta)x ,
+\]
+since the difference is $(x-\beta_B)(1-x)+x(\beta-\beta_B)$.
+These are the supply cuts for the demands $t_0w_i$, of total
+mass $t_0$. Thus the same flow argument gives a selection at $t_0$,
+which can be scaled down to any smaller $t$ on the divisible rows.
+
+To cover the other end, call an endpoint heavy if its mass exceeds
+$t_0/2$. There is at most one heavy endpoint. Two on the same edge
+would have total mass greater than $t_0\ge3/4$, contradicting
+\eqref{eq:outside}, which bounds their sum by $2/3$. For two on
+different edges, charge each incident edge to its other endpoint
+and all remaining edges to either endpoint. This would give
+$\beta\le1-w_i-w_j<1-t_0=\beta$.
+
+Take a full selection as in Lemma~\ref{lem:two-test}, reversing
+every choice if necessary so that the heavy endpoint, if present,
+is chosen. Reversal preserves the law since the two input points
+have the same marginal. Let $r_i$ be the indivisible mass assigned
+to $i$. Since the edges are disjoint and every unchosen endpoint
+has mass at most $t_0/2$, we have $r_i\le t_0w_i$. Keep all these
+assignments. From the divisible mass $w_i-r_i$ assigned to $i$
+retain just $tw_i-r_i$, possible for all $t_0\le t\le1$.
+\end{proof}
+
+
+\subsection{Deletion from larger samples}
+
+Say that an index is eligible for deletion in a tuple of labels if its
+component shares a coordinate with some other index of the tuple.
+An ineligible index is called isolated. We use a reduction from all
+sample sizes to three.
+
+\begin{lemma}\label{lem:triple-reduction}
+For any finite family of coordinate tori as above, suppose there is
+a randomized rule on three independent labels of law $w$ that deletes
+an eligible index and leaves the unordered law of two independent
+labels of law $w$. Then for every $n\ge3$ there is a deterministic
+equivariant deletion from $n$ independent $\nu$-points leaving an
+unordered sample of $n-1$ independent $\nu$-points and an independent
+invariant uniform variable.
+\end{lemma}
+
+\begin{proof}
+First work only with label counts. On $n$ independent labels, take
+a uniformly chosen triple and apply the assumed rule there. The
+other $n-3$ labels are independent of the triple. The resulting
+unordered counts thus have the law of $n-1$ independent labels.
+Average over the order of the input to obtain probabilities of
+the deleted label given the input counts. These are constants for
+the deterministic construction. All positive probabilities are
+assigned to eligible labels.
+
+In a fixed input row, an isolated label occurs just once. Ignore
+isolated positions for now. Every remaining position has another
+remaining position with a common coordinate. There are at least
+two such positions since a triple has an eligible deletion.
+For labelled positions take as invariant code the array of oriented
+angle differences in all common coordinates. For each position,
+some entry has diffuse conditional law given all the others.
+The equivalence in Theorem~\ref{thm:cut} applies to this product of
+possibly different component measures. Its proof uses independence
+and invariance of each factor.
+
+Order the remaining points in blocks by label. Within a block of
+size at least two use cyclic order in its first coordinate, starting
+after the largest gap. This gives a Borel fundamental domain for
+within-label permutations off an invariant null set. On the domain
+assign each index its label's deletion probability divided by the
+label multiplicity. Partition with these weights preserving all
+deletion marginals, then bisect recursively within each cell for
+the extra uniform variable. As in Proposition~\ref{prop:order},
+sum over within-label permutations. The weight assigned to any
+given original index is unchanged by these permutations. Thus each
+deletion choice preserves the product law of the remaining positions
+given their labels, and the uniform variable is independent of the
+survivors and of the choice. Reinsert the isolated positions,
+which were independent of all these decisions. Summing over the
+count table proves the claim. Use the empty output on invariant
+exceptional sets.
+\end{proof}
+
+\begin{corollary}\label{cor:finite}
+Suppose the triple rule of Lemma~\ref{lem:triple-reduction} exists.
+Then \textup{(i)} and \textup{(ii)} of Theorem~\ref{thm:bridge}
+are both equivalent to $D_G(t)=0$ for all $t\in[0,1]$.
+This condition can be checked by finitely many linear inequalities
+and a union of intervals. Existence of the triple rule is itself a
+finite transportation problem, with the multinomial masses on
+triples and pairs as supplies and demands.
+\end{corollary}
+\begin{proof}
+Necessity follows from Lemma~\ref{lem:two-test}. For sufficiency at
+$n\ge3$, apply Lemma~\ref{lem:triple-reduction} and order the survivors
+by the block and gap rule. The independent uniform variable chooses
+any desired size below $n$ and then a uniformly chosen subset of
+that size from the ordered list. Averaging over the subset restores
+the desired law. At size two use Proposition~\ref{prop:pair-flow}.
+The capacity argument of Theorem~\ref{thm:main} with $\tau=0$
+gives \textup{(ii)}, which implies \textup{(i)}.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:bridge}]
+Assume \textup{(iv)}. We verify the assumption of
+Lemma~\ref{lem:triple-reduction}. Start with the label table for
+deleting a uniformly chosen index of a triple. Since $\mathcal H$
+is a matching, isolation occurs only in rows with two copies of
+one endpoint and one of its opposite endpoint.
+
+Fix such an edge $AB$ of masses $a,b$ and write $c=1-a-b$.
+For each label $Z$ outside the edge, of weight $z$, change
+unconditional mass $a^2 b z/c$ in each column of \eqref{eq:cycle}
+from the old deletion choice to the new one.
+\begin{equation}\label{eq:cycle}
+ \begin{array}{c|ccc}
+ \text{input} & AAB & AAZ & ABZ\\ \hline
+ \text{old deletion} & B & A & Z\\
+ \text{new deletion} & A & Z & B
+ \end{array}
+\end{equation}
+The three output pairs $AA,AZ,AB$ are permuted, so both marginals
+are unchanged. Summing over $Z$ removes all deletions of $B$ from
+$AAB$. The available mass for deleting $A$ from $AAZ$ is $2a^2 z$,
+enough by \eqref{eq:outside}. Repeat with $A,B$ interchanged.
+The two adjustments together draw $ab(a+b)z/c$ from the deletion
+of $Z$ in $ABZ$, where $2abz$ is available by
+\eqref{eq:outside}. Different edges do not compete for any old entry.
+A triple of distinct labels contains at most one matching edge, and
+in the other rows the repeated label determines the edge. All new
+deletions are eligible.
+
+By Lemma~\ref{lem:scale}, $D_G(t)=0$ for every $t$.
+Corollary~\ref{cor:finite} and Lemma~\ref{lem:two-test} complete
+the equivalences.
+\end{proof}

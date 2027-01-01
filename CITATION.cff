@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: For an individual result, cite the corresponding manuscript using its BibTeX
+  entry.
+type: software
+title: 'Poisson and renewal processes: isomorphisms, thinning and splitting'
+authors:
+- family-names: Wang
+  given-names: Caocheng
+  affiliation: Department of Mathematical Sciences, Tsinghua University
+  email: wcc23@mails.tsinghua.edu.cn
+version: 1.0.0

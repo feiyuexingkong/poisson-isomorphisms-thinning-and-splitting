@@ -1,0 +1,69 @@
+\section{The obstruction for the full isometry group}
+\label{sec:padic}
+
+Keep the assumptions of Section~\ref{sec:affine}. Give $F^d$
+the maximum norm metric. The affine isometries have linear parts
+in $\mathrm{GL}_d(\mathcal O)$, since the latter group is precisely
+the stabilizer of the unit ball. Balls about zero of arbitrarily
+large radius are compact open additive subgroups preserved by this
+linear group.
+
+\begin{theorem}\label{thm:padic}
+At any two positive rates there is a bounded-window splitting on
+$F^d$ whose full symmetry group consists of arbitrary permutations
+of the balls of a fixed radius and independent affine isometries
+between corresponding balls. In particular it commutes with every
+global affine isometry. No splitting at positive rates commutes
+with every isometry of the metric, even if equivariance
+is required only almost surely for each isometry separately.
+\end{theorem}
+
+\begin{proof}
+In the proof of Theorem~\ref{thm:affine} take
+$M=\mathrm{GL}_d(\mathcal O)$ and let $H$ be a sufficiently
+large ball about zero. Theorem~\ref{thm:exact} gives the stated
+full symmetry group. In dimension one the affine coordinates reduce
+to the ratio $(x_2-x_0)/(x_1-x_0)$, together with its complement.
+Arbitrary permutations of the balls need not themselves be
+isometries of the ambient metric.
+
+For the negative assertion take an arbitrarily small ball $D$
+about zero. Translations by elements of $D$ and negation, performed
+inside $D$ and extended by the identity outside $D$, form a compact
+group $L$ of measure-preserving isometries. This uses the ultrametric
+inequality. Any two points $x,y$ of $D$ are interchanged by the
+local reflection $z\mapsto x+y-z$.
+
+We explain why the reflection can be used even when the exceptional
+null set depends on the isometry. Average the finite measures
+\[
+          g^{-1}\big(\Phi(g\xi)|_D\big),\qquad g\in L,
+\]
+against Haar probability on $L$. The result is an $L$-equivariant
+measure-valued function for every $\xi$ by change of variables.
+The integrand is jointly Borel, and its mass is bounded by
+$\xi(D)$. By Fubini the average equals $\Phi(X)|_D$ almost surely.
+On an input with exactly two points in $D$ the reflection fixes
+the full configuration, hence the average gives both points equal
+mass. The splitting must put them on the same side.
+
+Let $I,J$ be the two counts in $D$, $N=I+J$, and $v=\lambda(D)$.
+The three Poisson second factorial moments force
+\[
+              \E[IJ]=\alpha\beta v^2 .
+\]
+On the other hand $IJ=0$ for $N\le2$ almost surely, and for $N\ge3$
+we have $IJ\le N(N-1)(N-2)$. Thus
+\[
+             \alpha\beta v^2\le(\alpha+\beta)^3v^3,
+\]
+impossible for arbitrarily small $v$.
+\end{proof}
+
+The same obstruction works whenever arbitrarily small sets of
+positive measure carry compact groups supported there that
+interchange almost every pair of points. In particular the
+obstruction rules out equivariance under the full group of
+isometries acting independently inside each large ball. This
+distinguishes that action from the independent affine action in
+the positive result.

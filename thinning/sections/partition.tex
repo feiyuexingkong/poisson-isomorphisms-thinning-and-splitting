@@ -1,0 +1,105 @@
+\section{A partition criterion for labelled circles}\label{sec:star}
+
+The group can be fixed while the decision problem remains
+computationally hard. Use the same two rotations as in
+Example~\ref{ex:two-circles}. Give the first circle $A$ mass $a$,
+replace the second by labelled copies $B_1,\ldots,B_k$ of masses
+$b_1,\ldots,b_k$ rotating together, and give the torus $C$ mass $c$.
+Put $b=\sum_j b_j$, so $a+b+c=1$. All masses are positive. A point
+on a $B$-circle has an angular difference with every point on
+another $B$-circle. The indivisible rows are exactly the $AB_j$.
+
+\begin{theorem}\label{thm:star}
+Suppose $c\ge1/3$. The four assertions of Theorem~\ref{thm:bridge}
+are equivalent for this action. They hold exactly when the $B$-labels
+can be partitioned into two sets of masses at most
+\begin{equation}\label{eq:part}
+                L=\min\{(1-a)/2,1-2a\}
+\end{equation}
+each. In particular, deciding whether every unrestricted Poisson
+thinning is feasible equivariantly is NP-complete in this family
+with rational weights encoded in binary, even with
+$(a,b,c)=(4,2,3)/9$ fixed.
+\end{theorem}
+
+\begin{proof}
+For an assignment of the $AB_j$ rows, let $s$ be the mass of labels
+on which $A$ is chosen. The remaining mass $b-s$ chooses the
+$B$-label. In a cut containing $A$, let $z$ be the mass of labels
+outside the cut assigned to $A$. For a cut of mass $x$ the excess in
+\eqref{eq:full-flow} is $2az-x(1-x)$, where $a\le x\le1-z$.
+It is largest at an endpoint. The endpoint expressions
+$2az-a(1-a)$ and $2az-z(1-z)$ are convex in $z$ on $[0,s]$,
+and both endpoints in $x$ are attained at $z=s$. For cuts excluding
+$A$ the same calculation holds with $b-s$ in place of $s$, by
+complementation and reversal. Hence, with
+\[
+       M(z)=\max\{0,\,2az-a(1-a),\,z(2a+z-1)\},
+\]
+the exact error at $t=1$ is
+\begin{equation}\label{eq:star-error}
+          D_G(1)=\min_{s\ \mathrm{subset\ sum}}\max\{M(s),M(b-s)\}.
+\end{equation}
+It vanishes exactly under the stated partition condition. This
+calculation holds for arbitrary $c$.
+
+For the converse assume the partition exists. We first verify the
+triple hypothesis in Corollary~\ref{cor:finite}. Ignore the labels on
+the $B$-circles. Use the three-column change \eqref{eq:cycle} with
+$Z=C$ and the analogous change with $A,B$ interchanged. The required bounds
+are $a,b\le 2c$ and $a+b\le 2c$, which follow from $c\ge1/3$.
+For a deletion of type $B$ choose uniformly among indices of that
+type. Since these decisions ignore the finer labels, the surviving
+$B$-labels are still independent with probabilities $b_j/b$.
+Eligibility is unchanged on restoring the labels.
+
+It remains to realize the whole range of pair selections. For
+$0\le t\le2/3$ omit the $AB$ rows. It suffices to meet demands
+$t(a,b,c)$ using $AA,BB,CC,AC,BC$. An allocation by type lifts to
+the labelled circles by using the same fractions in every row of
+the given type and choosing either of two $B$ indices fairly when
+both occur. Such allocation probabilities are realized by the common
+angle difference, as in Section~\ref{sec:torus}. At $t=2/3$ give $AA$ to $A$ and $BB$ to
+$B$. Fill their remaining demands from $AC$ and $BC$, respectively,
+since $a,b\le2/3\le2c$. All unused rows contain $C$, and the total
+available before allocation is $1-2ab\ge 7/9$. Thus $C$ also receives
+its demand. Scale down for smaller $t$.
+
+In a full selection reverse the decisions if necessary so $s\le b/2$.
+The ratios of indivisible supplies to label masses are then
+$2s\le b\le2/3$ at $A$, and either $0$ or $2a$ on a $B$-circle.
+Keeping the indivisible decisions and reducing the divisible supply
+to each label realizes every $t\ge\max\{2/3,2a\}$.
+
+Only the case $a>1/3$ needs an intermediate allocation. Then
+$b<1/3<a$ and $b\le2(1-2a)$ by the partition condition. At
+$t=2a$ send every $AB$ row to $A$. Give $A$ its remaining demand
+$2a(a-b)$ first from $AA$ and then from $AC$. At most
+$(a^2-2ab)_+\le2ac$ is required from $AC$. Give $B$ its entire
+$BB$ supply and $b(2a-b)$ from $BC$, possible since $2a\le b+2c$.
+The supply left for $C$, less its demand $2ac$, is
+\[
+        (1-a)^2-2ab-(a^2-2ab)_+\ge0 .
+\]
+Indeed it is $1-2a$ if $a\ge2b$, and otherwise is at least
+$(1-3a)^2$ by $b\le2(1-2a)$. Keep the $AB$ decisions and scale down
+the remaining allocations to reach every $t$ between $2/3$ and
+$2a$, since $2b<2/3$. Apply Corollary~\ref{cor:finite}.
+
+Finally, membership in NP follows by giving the partition. For
+positive integers $u_j$ in an instance of \textsc{Partition}
+\cite{Karp}, set $b_j=2u_j/(9\sum_i u_i)$, $a=4/9$ and $c=1/3$.
+Then $L=1/9=b/2$, so the condition is exactly equal partition. The
+encoding length is polynomial in the input length.
+\end{proof}
+
+In this reduction, if $\epsilon$ is the minimum of
+$|s-1/9|$ over the subset sums, \eqref{eq:star-error} and
+Theorem~\ref{thm:profile} give
+\[
+ \lim_{\lambda\downarrow0}\frac{d_G(\lambda,1)}{p_2}
+                         =\epsilon(1/9+\epsilon).
+\]
+Thus infeasibility can have an arbitrarily small leading error.
+For instance two $B$-circles of masses $1/9\pm\epsilon$ with
+$0<\epsilon<1/9$ give this value.

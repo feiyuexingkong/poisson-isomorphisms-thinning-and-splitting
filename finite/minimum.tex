@@ -1,0 +1,363 @@
+\section{The least input intensity}\label{sec:minimum}
+
+We finally let the proportion vary. In this section all masses
+are multiplied by $e^{a+b}$. Write $\lambda=a+b$ and
+\[
+   G(a,b)=\cosh a\cosh b+1+a+b-e^a-e^b,\qquad
+   g(b)=\frac{b}{e^{b/2}-1}.
+\]
+Let $b_\circ$ be the root of $G(g(b),b)=0$ on $(0,\log4)$,
+$a_\circ=g(b_\circ)$ and $\lambda_\circ=a_\circ+b_\circ$.
+
+\subsection{Two necessary inequalities}
+
+\begin{lemma}\label{lem:parity}
+The parities of $I$ and $J$ are independent in every split. For
+$0<\lambda<3$ a split requires both
+\[
+                 a\ge g(b),\qquad G(a,b)\ge0 .
+\]
+\end{lemma}
+\begin{proof}
+The expectations of $(-1)^I,(-1)^J,(-1)^{I+J}$ are
+$e^{-2a},e^{-2b},e^{-2(a+b)}$, respectively. The last is the
+product of the first two, which implies independence for two
+binary variables. In our scaled units the mass of both counts
+being even is therefore $\cosh a\cosh b$.
+
+The whole-input cutoffs in \eqref{eq:dom}, before taking floors,
+are $\lambda/F(b/\lambda)$ and $\lambda/F(a/\lambda)$, where
+$F(x)=-\log(1-x)/x$ is increasing and greater than one. Both
+cutoffs are below three and the first is larger or equal.
+Singletons alone cannot meet the two demands in \eqref{eq:empty},
+since $e^a+e^b-2>\lambda$. Thus side $A$ must be eligible for
+an entire pair, giving $e^ba^2\ge\lambda^2$, or $a\ge g(b)$.
+The total mass of whole pairs is exactly
+$u=e^a+e^b-2-\lambda$. These pairs and the empty input use
+$1+u$ of the even-even mass. This proves $G(a,b)\ge0$.
+\end{proof}
+
+At $(a,b)=(1.7,1)$ the one-point condition \eqref{eq:criterion}
+holds, yet $G(a,b)<-0.12$. Indeed $K=2$ and
+$V\ge r_1-(-\Delta_3)_+-\E(I-3)_+>0.12$.
+This illustrates the need for a large-intensity hypothesis
+in Theorem~\ref{thm:limit}.
+
+\begin{lemma}\label{lem:root}
+The root $b_\circ$ exists and is unique. No positive total below
+$\lambda_\circ$ is feasible. At this total equality forces
+$(a,b)=(a_\circ,b_\circ)$ in the ordering $a\ge b$.
+\end{lemma}
+\begin{proof}
+The function $g$ decreases, while
+$g(b)+b=b/(1-e^{-b/2})$ increases from $2$. In particular
+$-1<g'(b)<0$. At fixed total and $a>b$, $G$ increases with
+$b$ since
+\[
+       G_b-G_a=e^a-e^b-\sinh(a-b)>0 .
+\]
+On the curve $a=g(b)$ for $0<b\le\log4$, we have
+$a\ge\log4\ge b$, and
+$G_b=\sinh b\,(\cosh a-1-\tanh(b/2))>0$.
+It follows that $G(g(b),b)$ increases strictly. Its limit at zero
+is $2-\sinh2<0$, and at $\log4$ it is positive.
+If $2<\lambda\le\lambda_\circ$, let $b'$ satisfy
+$g(b')+b'=\lambda$. Lemma~\ref{lem:parity} gives $b\le b'$,
+and hence $0\le G(a,b)\le G(g(b'),b')\le0$.
+Equality forces $b=b'=b_\circ$. Totals at most two are excluded
+by the same cutoff argument.
+\end{proof}
+
+To prove attainability and to cover every larger total, it remains
+by Theorem~\ref{thm:main} to construct splits on two short segments:
+\begin{align}
+ (a,b)&=t(a_\circ,b_\circ),\qquad 1\le t\le 1.075,
+                                                  \label{eq:lowray}\\
+ (a,b)&=(0.7\lambda,0.3\lambda),\qquad
+                   3.586\le\lambda\le4.159 .       \label{eq:midray}
+\end{align}
+The first reaches beyond $2\log4$, giving in particular a second
+feasible proportion at $2\log4$ as claimed above.
+The second covers the gap
+$(2c_*,2\log8)$. The construction on the first segment must
+allow a location-dependent decision on a singleton. We keep track
+of the two possible singleton decisions as colors.
+
+\subsection{A common tail construction}
+
+Use $N=5$ in \eqref{eq:lowray} and $N=8$ in \eqref{eq:midray}.
+For each $n>N$ allow just three pairs of output sizes:
+\[
+          (n-1,1),\qquad (1,n-1),\qquad (h_n,k_n),
+                \qquad k_n=n-h_n .
+\]
+In the first case take $h_n=\lceil n/2\rceil$ except that
+$h_n=n/2+1$ when $4\mid n$. In the second take
+$h_n=\lfloor(7n+5)/10\rfloor$. Both middle sizes lie between
+$2$ and $n-2$. On the first segment no cell in this tail has
+both counts even.
+
+\begin{lemma}\label{lem:threearms}
+This allocation can fill every antidiagonal above $N$ and
+every row and column at indices at least $N$. The remaining
+demands at indices $1,\ldots,N-1$ are determined by the recursion
+below. All splits in the tail can use uniform positions.
+\end{lemma}
+\begin{proof}
+Use $z_n$ for the middle mass and put
+\begin{align}
+ U_n&=Q_{n-1}-\sum_{m>n:h_m=n-1}z_m,&
+ W_n&=R_{n-1}-\sum_{m>n:k_m=n-1}z_m,\notag\\
+ z_n&=P_n-U_n-W_n . \label{eq:armrec}
+\end{align}
+Here $U_n,W_n$ are the first and second cell masses. Substitution
+of the first line gives an increasing map in the variables $z_m$.
+It maps the box $0\le z_n\le P_n$ to itself once
+\begin{equation}\label{eq:arms}
+ Q_{n-1}+R_{n-1}\le P_n,\quad
+ \sum_{m:h_m=i}P_m\le Q_i,\quad \sum_{m:k_m=i}P_m\le R_i
+               \qquad(n>N,\ i\ge N)
+\end{equation}
+are verified. Iterating from zero gives a limiting solution.
+All sums at a fixed index are finite. Use uniform assignments of
+the points for each pair of sizes by Lemma~\ref{lem:roles}.
+
+For details of the bounds put $\alpha=a/\lambda$, $\beta=b/\lambda$.
+The first ratio is $n(e^b\alpha^{n-1}+e^a\beta^{n-1})/\lambda$.
+It decreases in $n\ge N+1$ and increases with $\lambda$ on
+each segment. The other two numerators are bounded by
+\[
+        \frac{P_m}{1-\lambda/(m+1)}
+\]
+with the following lower bounds on $m$, respectively:
+\[
+ \begin{array}{c|cc}
+       & h_m=i & k_m=i\\\hline
+  N=5  & 2i-2 & 2i\\
+  N=8  & \lceil(10i-5)/7\rceil & \lfloor(10i-5)/3\rfloor+1 .
+ \end{array}
+\]
+Dividing by $Q_i$ or $R_i$, the bound increases with $\lambda$
+since $m-i$ exceeds the opposite intensity. When the index $i$
+is advanced by $d$ and $m$ by $s$, the ratio of the new bound to
+the old one is at most $(\lambda/(m+1))^{s-d}/\xi^d$, with
+$\xi=\alpha$ or $\beta$. This uses $m\ge i$ in the factorials.
+Take $(d,s)=(1,2)$ for each side when $N=5$, and $(7,10),(3,10)$
+respectively when $N=8$. These ratios are below one.
+At the first $d$ indices starting at $N$ the bounds are below
+one as well, using $\lambda\le2.774,4.159$ respectively.
+These finite comparisons are included in \texttt{minimum.py}.
+\end{proof}
+
+Write $\widetilde Q_i,\widetilde R_i$ for the residual demands.
+At $2\le i<N$ subtract the middle masses in the corresponding
+row or column. The first row and column follow from the total
+$\sum_{n=0}^N P_n$ and $\widetilde Q_0=Q_0,\widetilde R_0=R_0$.
+We verify nonnegativity of these demands by supplying them in
+the following constructions.
+
+\subsection{A location-dependent singleton rule}
+
+Consider \eqref{eq:lowray}. Put
+\[
+ x=1-(e^b-1)/\lambda,\quad
+ u=e^a+e^b-2-\lambda,\quad w=P_2-u,\quad
+ \rho=\frac{w}{2x(1-x)P_2}.
+\]
+Call a point red if a designated uniform coordinate is below $x$,
+and blue otherwise. Use separate coordinates for ordering, for
+choices and for a pair test. Give a red singleton to $A$ and a
+blue singleton to $B$. On input size two split a pair if it is
+mixed in color and its test sum modulo one is below $\rho$.
+Call this event $E$. Give the blue point to $A$ and the red point
+to $B$ on $E$. Otherwise give the entire pair to $A$.
+Thus $E$ has mass $w$, the whole pairs have mass $u$, and
+the empty-output demands are correct.
+
+At size two on side $A$ the whole pairs already supply
+$P_2\ind_{E^c}$ as density relative to $\nu_2$. We need
+$P_2\ind_E$ and a uniform mass of $Q_2-P_2$.
+For the latter use ordinary uniform splits with masses
+\begin{equation}\label{eq:twos}
+ e_{22}=G(a,b)\quad\text{at }(2,2),\qquad
+ e_{21}=Q_2-P_2-e_{22}\quad\text{at }(2,1).
+\end{equation}
+The term $e_{22}$ uses all the remaining probability of two even
+counts. The tail of Lemma~\ref{lem:threearms} involves no count
+of two on side $A$ on this segment.
+
+For the term $P_2\ind_E$ we use trials. On a trial choose a
+uniform mixed pair given the input colors. Test it as above.
+Upon success give that pair to $A$ and all remaining points to
+$B$. Upon failure separate the two distinguished points and fill
+the remaining roles using only colors. Given the colors, success
+has probability $\rho$. The pair on success has law $\nu_2$
+conditioned on $E$. Its complement has the uniform law conditional
+on its color counts. On failure each side sees only one distinguished
+point, so each has the uniform law given its color counts. These
+assertions hold with auxiliary uniform roles and hence by
+Lemma~\ref{lem:roles} for the deterministic implementation. More
+explicitly, in each color class make all choices symmetrically in
+the auxiliary ordering. Conditional on the colors the unobserved
+test summand is uniform. The same reasoning applies to the two
+singletons obtained by separating a mixed input pair on $E$.
+
+Here is the finite system for choosing the roles. Set
+$B_{i,d}=\binom id x^d(1-x)^{i-d}$. A variable labelled
+$(n,k;i,d)$ uses inputs with $n$ points, $k$ of them red.
+For $i>0$ assign $i$ points to $A$, $d$ red, by uniform roles
+within colors. For $i<0$ run a trial as above. On failure give
+$|i|$ points to $A$, $d$ red. On success the allocation to $A$
+is always $(2,1)$ in size and red count. The contribution of
+a trial to the output equations is weighted by $1-\rho$ on
+failure and by $\rho$ on success. The complementary size and
+red count determine the entry on side $B$. All variables are
+branch masses, before testing.
+
+The only variable for $n=2$ is $(2,1;1,0)$, with value $w$.
+For $3\le n\le5$ the input equations have right sides
+$P'_n B_{n,k}$, where $P'_3=P_3-e_{21}$, $P'_4=P_4-e_{22}$
+and $P'_5=P_5$. The output equations at sizes one through four
+have the following right sides.
+\begin{itemize}
+\item Side $A$ at size two requires only the trial successes,
+of total mass $w$ and red count one. For every other size use
+$\widetilde Q_i B_{i,d}$, less $x\lambda$ for a red singleton.
+\item On side $B$ use $\widetilde R_i B_{i,d}$ after deducting
+$e_{21}$ from $\widetilde R_1$ and $e_{22}$ from $\widetilde R_2$
+before multiplying. Deduct $(1-x)\lambda$ for a blue singleton.
+\end{itemize}
+These equations give the full uniform laws. In particular the
+successful mixed pairs receive mass $w=P_2\nu_2(E)$ with exactly
+the required conditional law. For all other contributions
+the prescribed binomial proportions combine conditional uniform
+laws into the unconditional uniform law.
+
+Use the $37$ columns in the list \texttt{LOW} in
+\texttt{minimum.py}. The five output equations for $(A,1,0)$,
+$(A,1,1)$, $(A,3,0)$, $(A,4,0)$ and $(B,1,0)$ can be omitted.
+Indeed the two mass totals, the total point count, the total red
+count and the total number of even output counts give five
+identities independent on those five coordinates. For the last
+identity each remaining branch has no two even counts, and
+therefore has one even count exactly when $n$ is odd.
+Equation~\eqref{eq:twos} ensures this identity on the right sides:
+the even-even mass is already exhausted. The red-count identity
+uses $x$ times the total count before the color-dependent assignments.
+The resulting square system has a strictly positive solution by
+the verification below.
+
+\subsection{The second segment}
+
+On \eqref{eq:midray} the only endpoint masses are
+\[
+ u_1=\lambda,\quad v_2=e^b-1,\quad u_2=P_2-v_2,\quad
+ u_3=e^a-1-\lambda-u_2 .
+\]
+Every input pair is sent intact. Use the tests of
+Theorem~\ref{thm:trial} for partial rows two and three and
+partial column two. A variable is either an ordinary cell mass,
+a success mass for one of these three trials, or unused reservation
+capacity. There are three equations for the total success masses
+$P_2-u_2,P_3-u_3,P_2-v_2$. At each $3\le n\le8$, the ordinary
+and success masses at size $n$ sum to the proper input mass.
+There is also a capacity equation at each such $n$: the success
+masses divided by their success probabilities, plus unused capacity,
+sum to the same proper input mass. The three divisors in the
+order above are
+\[
+                1-u_2/P_2,\qquad 1-(u_3/P_3)^2,\qquad
+                1-v_2/P_2.
+\]
+The remaining equations give row and column sums
+$\widetilde Q_i,\widetilde R_j$ for $1\le i,j\le7$ less the
+endpoint contributions. Omit the equations for rows one and two
+and column one by the two mass identities and the total point
+count. The list \texttt{MID} gives two supports of size $26$,
+changing at $\lambda=3.76$. Nonnegativity below therefore
+verifies \eqref{eq:success} for both supports.
+
+\subsection{Arithmetic certificate}
+
+The file \texttt{minimum.py} contains all the data and integer
+operations for this verification. We detail the bounds so that
+each certificate can be checked without a linear programming
+solver. All decimal endpoints denote exact rationals.
+
+The root $b_\circ$ lies in $[1.0654570473786,1.0654570473787]$
+by the signs of $G(g(b),b)$. Evaluate the inputs and the matrices
+on the closed intervals in Table~\ref{tab:minimum}, with uniform
+subdivision. Use interval arithmetic rounded outwards to multiples
+of $10^{-34}$. For $0\le z\le5$ sum the exponential series through
+degree 59, adding one last term of degree 59 to the upper bound
+for the remainder. This suffices by the successive ratios from
+degree 60 onward. For \eqref{eq:armrec} use
+\[
+            0\le\sum_{n>45}z_n\le 2P_{46}.
+\]
+Subtract an interval $[0,2P_{46}]$ from each possibly affected
+row and column and apply \eqref{eq:armrec} downwards from 45.
+This encloses the infinite allocation on all needed indices.
+Demand at index one is computed by total mass.
+
+For \eqref{eq:lowray} both quantities in \eqref{eq:twos} vanish
+at $t=1$. Check their first derivatives are positive on each box,
+and check $0<x,\rho<1$ and $u,w>0$. For \eqref{eq:midray}
+check positivity of $u_2,u_3,v_2$ and the three success totals.
+For each square system perform Gaussian elimination, using only
+pivots whose intervals exclude zero. Interval back substitution
+encloses the unique solution. The following positive lower bounds
+include every solution coordinate and every extra sign check.
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Parameter & Subintervals & Unknowns & Lower bound\\
+\midrule
+$t\in[1,1.075]$ & $4096$ & $37$ & $0.00082474$\\
+$\lambda\in[3.586,3.76]$ & $2048$ & $26$ & $0.00407245$\\
+$\lambda\in[3.76,4.159]$ & $4096$ & $26$ & $0.00640908$\\
+\bottomrule
+\end{tabular}
+\caption{Interval certificates for covering all larger totals.}
+\label{tab:minimum}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:minimum}]
+Lemma~\ref{lem:root} gives the lower bound and uniqueness.
+The two segments and Theorem~\ref{thm:main} cover the full
+half-line $[\lambda_\circ,\infty)$. This proves the assertion
+about total intensity.
+
+For the local characterization it remains to vary $a,b$ freely
+near $(a_\circ,b_\circ)$. Necessity is Lemma~\ref{lem:parity}.
+For sufficiency put $D_2=Q_2-P_2\ge0$ and $F=G(a,b)\ge0$.
+Both vanish at the critical point. We modify the first segment
+construction, since we no longer know that $D_2\ge F$.
+Use the full uniform mass $D_2$ at $(2,1)$.
+Among four-point inputs with two red points use mass $F/\rho$
+for an extra mixed-pair trial. On success this supplies mass $F$
+at $(2,2)$, one red point per side. On failure send just the
+blue member of the tested pair to $A$ and the rest to $B$.
+These are valid ordinary assignments conditional on their colors.
+The success mass still needed from the original trials is $w-F$.
+
+Deduct these fixed contributions from the input and output equations
+and use exactly the same $37$ columns. The five consistency identities
+still hold because the even-even mass, the colors and all total
+counts are accounted for. The matrix and right side are continuous
+at $(a_\circ,b_\circ)$. For the tail this follows by the same
+recursion, or by expanding it into a convergent series as explained
+below. At that point the matrix is invertible, all solution
+coordinates are strictly positive, and $0<x,\rho<1$. Thus the
+solution stays positive in a neighborhood, proving sufficiency.
+
+For continuity of the tail, expand \eqref{eq:armrec} by repeated
+substitution. Each term from index $m$ reaching a fixed lower index
+has at most two choices per step and strictly decreasing indices
+in the downward direction. The sum of the absolute contributions
+from that index is at most $2^{m+1}P_m$, summable locally uniformly.
+The inequalities in \eqref{eq:arms} have strict margins by the same
+finite tests. This justifies the neighborhood used above.
+\end{proof}

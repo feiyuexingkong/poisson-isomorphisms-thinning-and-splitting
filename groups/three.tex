@@ -1,0 +1,105 @@
+\section{Three colors admit two marked outputs in a fixed block}
+\label{sec:three}
+
+For two colors, \eqref{eq:errors} rules out marking even one side
+using a finite block alone. With three colors, two sides can be
+marked within the block.
+
+\begin{theorem}\label{thm:three}
+Fix positive rates $a,b,c$ and a space $(S,\nu,K)$ as in
+Section~\ref{sec:cut}. For all sufficiently large $t$, an input
+of intensity $t(a+b+c)\nu$ admits a $K$-equivariant deterministic
+partition into a Poisson process of intensity $ta\nu$ and two
+individually marked Poisson processes of intensity measures
+$tb\nu\otimes du,tc\nu\otimes du$. No independence between these
+three marginals is required. In a finite block no deterministic
+partition of a Poisson process can give every color independent
+uniform marks within its own marginal, even for countably many
+colors.
+\end{theorem}
+
+\begin{proof}
+Write $A=ta,B=tb,C=tc$. Start with the independent table
+$W_{ijk}=A^iB^jC^k/(i!j!k!)$, omitting the common exponential
+factor. Preserve each of the three one-dimensional marginals and
+the distribution of $i+j+k$. The third coordinate allows changes
+using only four cells.
+
+First eliminate all three axes above $m$. For $n>m$ subtract
+$W_{n00}$ from $(n,0,0),(n-1,1,1)$ and add it to
+$(n-1,1,0),(n,0,1)$. Do the cyclic variants on the other axes.
+These preserve all four projections. The available interior mass
+divided by the subtraction is $nBC/A$, uniformly large for large
+$t$, and similarly for the other axes. The three kinds of
+interior subtractions are distinct since $n-1\ge2$.
+
+Put $h=m+1$. For $i+j+k\le m$ with $k>0$, transfer the entire
+mass $W_{ijk}$ by
+\[
+\begin{array}{c|cc}
+    - &(i,j,k)&(i+k,j+h,0)\\
+    + &(i+k,j,0)&(i,j+h,k).
+\end{array}
+\]
+Each auxiliary subtraction uses a cell of order $t^{i+j+k+h}$
+to pay an amount of order $t^{i+j+k}$. There are only finitely
+many such subtractions, all from cells with two positive coordinates.
+For $i+j\le m$ and $j>0$, transfer the resulting entire mass at
+$(i,j,0)$ by
+\[
+\begin{array}{c|cc}
+    - &(i,j,0)&(i+j,0,h)\\
+    + &(i+j,0,0)&(i,j,h).
+\end{array}
+\]
+All four projections are again unchanged, and no large axis
+entry is restored. For explicit sufficient conditions take
+$hBC\ge A$ and its cyclic permutations, and
+\begin{align*}
+ \frac{j!\,B^h}{(j+h)!}
+    &\ge (1+C/A)^p-1 &&(p\ge1,\ j\ge0,\ p+j\le m),\\
+ \frac{C^h}{h!}
+    &\ge ((A+B+C)/A)^n-((A+C)/A)^n &&(1\le n\le m).
+\end{align*}
+Indeed, in the first transfer sum all charges to $(p,j+h,0)$
+over $i+k=p$, $k>0$. In the second the low diagonal before
+transfer has weights $(A+C)^iB^j/(i!j!)$. Sum all charges to
+$(n,0,h)$ over $i+j=n$, $j>0$. Comparing with the original
+weights gives the displayed bounds. The two families of charged
+cells are disjoint and the axis changes subtract from neither.
+
+Thus inputs of size at most $m$ go entirely to the first color.
+At every larger size choose counts according to the table and a
+uniform assignment with those counts. Each color sees a proper
+subset. Purify the final assignment on $C_n$ and use the spare
+uniform of Section~\ref{sec:spare}. Its iid digits, rearranged
+into independent uniforms, supply marks at the assigned positions
+in canonical order for the last two colors. Given the decision
+and the full ordered list of points of either such color, the
+uniform is still fresh. Its marked marginal therefore has exactly
+the requested law. For the first color small inputs are received
+intact with constant probability one. No endpoint correction is
+needed.
+
+Finally, on input size one, some color receives the entire
+singleton with positive probability. Its mark would be a function
+of its location there, a null event for the prescribed marked
+marginal.
+\end{proof}
+
+\begin{corollary}\label{cor:many}
+On a nondiscrete group with arbitrarily large compact open subgroups, for
+any finite or countably infinite list of at least three positive
+rates with finite sum, a single bounded window suffices to split
+into Poisson processes at these rates, with all but one designated
+color individually marked. The remaining colors can be arranged
+in two nonempty classes with joint independence within each class.
+\end{corollary}
+\begin{proof}
+Group the rates into the designated color and the two classes.
+Apply Theorem~\ref{thm:three} on sufficiently large cosets,
+using $t$ equal to their volume. Split the independent uniforms
+in each marked class into a label with the prescribed relative
+probabilities and a fresh uniform. Independent marking of a
+Poisson process gives the assertion~\cite[Chapter~5]{LP}.
+\end{proof}

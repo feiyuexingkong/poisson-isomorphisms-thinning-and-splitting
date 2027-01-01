@@ -1,0 +1,168 @@
+\section{Selecting from an unordered sample}\label{sec:selection}
+
+We first treat fixed sample sizes. There are two different issues. For
+three or more points an invariant labelling is available almost surely,
+but using a fixed part of the resulting list can bias the output. For
+two points a labelling may exist only on a proper subset of the
+sample space. The proofs below deal with both effects.
+
+\subsection{Three or more points}
+
+\begin{proposition}\label{prop:order}
+Assume \eqref{eq:diffuse} and let $n\ge3$. On an invariant conull set
+of unordered $n$-point configurations there are a Borel equivariant
+ordering and an invariant Borel function $U$ with the following
+property. Conditionally on any $n-1$ of the labelled input coordinates, the
+permutation of the original labels in that order and $U$ have the
+product of the uniform laws on $\mathfrak S_n$ and $[0,1]$ almost
+surely.
+In particular, for each $0\le m<n$, the first $m$ points in the order
+have law $\nu^m$ and are independent of $U$.
+\end{proposition}
+
+\begin{proof}
+Almost surely the $\binom n2$ values of $r(x_i,x_j)$ are distinct.
+Two different edges have a vertex belonging to exactly one of them.
+Condition on all coordinates except that vertex and use
+\eqref{eq:diffuse}. A permutation preserving the labelled array fixes
+each unordered edge, hence every vertex by intersection of two
+incident edges. Thus there is a unique labelling minimizing the
+array lexicographically. Let $F$ be the Borel set of tuples in this
+labelling, excluding coincidences and ties. The set $F$ is invariant
+under $G$, and its $n!$ coordinate permutations are disjoint and
+cover a conull set.
+
+Partition $F$ into $n!$ invariant cells indexed by
+$\sigma\in\mathfrak S_n$, each with $1/n!$ of every deletion
+marginal of $F$. This follows by applying Theorem~\ref{thm:cut}
+to the remaining set, taking the fraction reciprocal to the number
+of remaining cells. Bisect each cell recursively as in the proof of
+that theorem to define $U$. On the cell indexed by $\sigma$, output
+the tuple in the order $\sigma(1),\ldots,\sigma(n)$ relative to the
+minimizing labelling.
+
+To check the effect of sorting, let $F_\pi$ be the set where the
+minimizing labelling lists the original labels in order $\pi$.
+For a prescribed final order $\rho$ and a length-$k$ bit string $b$,
+the event specifying $\rho,b$ inside $F_\pi$ is the pullback of
+the cell for $\pi^{-1}\rho,b$. Denote the event specifying
+$\rho,b$ over all of $S^n$ by $E_{\rho,b}$. Permuting coordinates
+just permutes the deletion marginals. Thus for every $i$,
+\[
+ \int_{E_{\rho,b}}\phi(x_{-i})\,dM
+    =\frac{2^{-k}}{n!}\sum_\pi\int_{F_\pi}\phi(x_{-i})\,dM
+    =\frac{2^{-k}}{n!}\int\phi(x_{-i})\,dM.
+\]
+The conditional assertion follows by the binary cylinder sets.
+For each fixed $\rho$ and $m<n$ choose an index omitted from
+$\rho(1),\ldots,\rho(m)$. Apply the identity to tests on these $m$
+coordinates and sum over $\rho$ to obtain the last assertion.
+The ordering and $U$ depend only on the input set because the
+minimizing labelling does.
+\end{proof}
+
+Taking $m=n-1$ proves the analogue of
+\cite[Proposition~12]{AHS} for all $n\ge3$ in this setting. More
+generally, given any probability distribution on
+$\{0,\ldots,n-1\}$, partition the range of $U$ accordingly. Keep the
+corresponding number of initial points and forget their order.
+The positions have the required product law conditionally on the
+chosen number. On the exceptional invariant set use the empty output.
+
+\subsection{Balancing the choices on pairs}
+
+\begin{lemma}\label{lem:pairs}
+Under \eqref{eq:diffuse}, for each $0\le t\le1-\tau$ there is an
+equivariant rule on unordered pairs returning either the empty set or
+one of the two points, with singleton subprobability measure $t\nu$.
+No equivariant rule can return a singleton more often.
+\end{lemma}
+
+\begin{proof}
+Take an orientation $D$ attaining \eqref{eq:tau} and write
+$A=D\cup D^\top$, $N=S^2\setminus A$. Put
+\[
+                    u(x)=\int\ind_N(x,y)\,d\nu(y).
+\]
+The function $u$ is invariant and $\int u\,d\nu=\tau$.
+On $N$ we have $u(x)=u(y)$ almost everywhere. Otherwise adding
+$N\cap\{u(x)<u(y)\}$ to $D$ would enlarge the oriented set by
+positive measure.
+
+Consider the fractional probability of choosing $x$ on $A$ given by
+\begin{equation}\label{eq:balance}
+                w(x,y)=\frac{1+u(x)-u(y)}{2}.
+\end{equation}
+It lies in $[0,1]$ and $w(y,x)=1-w(x,y)$. The contribution at $x$
+from the two possible orders is
+\begin{align}
+ 2\int \ind_A(x,y)w(x,y)\,d\nu(y)
+ &=1-u(x)+\int \big(u(x)-u(y)\big)\,d\nu(y)\notag\\
+ &=1-\tau \quad\text{for almost every }x .\label{eq:uniform-winner}
+\end{align}
+The first equality uses the vanishing of the difference on $N$.
+A fair choice on $A$ alone would instead give density $1-u(x)$.
+
+Apply Theorem~\ref{thm:cut} to $B=D$ and $h=\ind_D w$ to obtain
+$C\subseteq D$. On $C$ choose the first point and on $D\setminus C$
+choose the second, reading the pair in the order specified by $D$.
+Both coordinate marginals are preserved, so for any bounded Borel
+$\phi$ the unnormalized singleton integral is
+\[
+ 2\int_D \big[w(x,y)\phi(x)+(1-w(x,y))\phi(y)\big]\,d\nu^2
+   =2\int_A w(x,y)\phi(x)\,d\nu^2
+   =(1-\tau)\int\phi\,d\nu .
+\]
+The winning order is now represented by
+$C\cup(D\setminus C)^\top$. When $\tau<1$, take a further invariant
+cut of this set of fraction $t/(1-\tau)$ preserving the first
+marginal. Keep its first point, and return the empty set on
+all remaining unordered pairs. If $\tau=1$, return the empty set
+everywhere. The upper bound follows directly from the definition of
+$\tau$, by putting the chosen point first wherever a singleton is
+returned.
+\end{proof}
+
+\subsection{Passing from selections to a thinning}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $L_n$ be the Borel set of $n$-point configurations retained in full.
+If $\pi_n$ is the law of $n$ unordered independent points, the input
+contributes $p_n\pi_n(L_n)$ to the output probability of $L_n$,
+whose prescribed value is $q_n\pi_n(L_n)$. At an excess count this
+forces $\pi_n(L_n)=0$. Thus input counts up to $j$ and any excess
+count $j+1$ must output at most $j$ points almost surely. At an
+excess count of two, a fraction at least $\tau$ must give the empty
+set, by the upper bound in Lemma~\ref{lem:pairs}, which does not use
+\eqref{eq:diffuse}. This proves necessity.
+
+For sufficiency associate to each input a capacity $C$ for its
+output size, as follows.
+\begin{itemize}[leftmargin=1.6em]
+\item At a nonexcess count $n$ set $C=n$.
+\item At an excess count $n\ne2$ set $C=n-1$. Inequality
+\eqref{eq:empty} excludes $n=0$ here.
+\item At an excess count of two give mass $\tau p_2$ capacity zero
+and mass $(1-\tau)p_2$ capacity one.
+\end{itemize}
+The capacities are used only to calculate masses. Their cumulative
+inequalities $\Pr(C\le j)\le Q_j$ are exactly
+\eqref{eq:counts} and \eqref{eq:empty}. First match every nonexcess
+input count $n$ to output count $n$ in full. This subtracts the same
+mass from both sides of every cumulative inequality. Arrange the
+remaining input masses on an interval by increasing capacity,
+breaking ties by input count. Arrange the remaining output masses
+on the same interval by increasing count. At each common quantile
+away from endpoints, the requested count is at most the capacity.
+Intersection lengths therefore give a table of feasible masses.
+
+Return the input unchanged at nonexcess counts. At an excess count
+of one return the empty set. At an excess count of two the table
+requests a singleton with conditional probability at most $1-\tau$,
+so Lemma~\ref{lem:pairs} applies. For each larger excess count use
+Proposition~\ref{prop:order} with the conditional distribution in
+the corresponding row of the table. In every case the output
+locations given their number have the desired law. These rules are
+Borel on the separate count classes and hence on their countable
+union. The quantile matching uses no auxiliary randomness.
+\end{proof}

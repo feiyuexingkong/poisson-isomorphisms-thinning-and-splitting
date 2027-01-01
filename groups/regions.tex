@@ -1,0 +1,106 @@
+\section{Choosing regions in a homogeneous space}\label{sec:region}
+
+We now give a second construction. It needs neither a compact open
+subgroup nor a word metric. It also applies to certain quotient
+spaces in Question~1 of Wilkens~\cite[p.~2165]{W}, attributed there
+to Bowen. We use the idea of resampling selected regions as in
+Holroyd, Lyons and Soo~\cite[Proposition~16]{HLS} and
+Wilkens~\cite[Proposition~4.1]{W}. The rule for finding the regions
+will be different.
+
+Let $M$ be an unbounded proper metric space with a continuous
+transitive isometric action of a locally compact second countable
+group $G$. Assume that $\lambda$ is a nonatomic invariant Radon
+measure of full support. Fix $o\in M$. We use the following
+assumption.
+\begin{description}[leftmargin=1.3em,style=nextline]
+\item[Finite frames.]
+For some $l\ge2$ and $u<\infty$, there is an invariant Borel
+family of unordered $l$-point sets $Q$ of diameter at most $u$
+and a Borel function $f$ on the family with values in $G$ such
+that
+\[
+                 f(gQ)=gf(Q),\qquad f(Q)o\in Q.
+\]
+The ordered tuples representing this family have positive
+$\lambda^l$-measure in a bounded region.
+\end{description}
+Such a space has infinite measure, by using disjoint balls of
+a fixed radius. Properness and transitivity imply separability
+here. Write $v(r)$ for the measure of a radius-$r$ ball.
+We use closed balls, except when referring to open covers.
+
+\begin{lemma}\label{lem:reservoir}
+For any $r>0$ there is an equivariant Borel choice of infinitely
+many disjoint radius-$r$ balls, each with a frame from input
+points outside the chosen balls. The choice is locally determined
+within a fixed deterministic distance. Conditional on the chosen
+balls, their frames and the exterior configuration, the inputs
+in these balls are independent Poisson processes at the original
+intensity. In frame coordinates the balls all have the same
+deterministic shape and location.
+\end{lemma}
+\begin{proof}
+Choose $L>\max(u,2r)$ and then $R>L$ sufficiently large.
+A candidate consists of a set $Q$ as above and one further
+input point at distance in $(L,R)$ from every point of $Q$.
+The latter point is unique within the tuple, since $l\ge2$.
+The anchor is $q=f(Q)o$. The entire candidate lies within $R$
+of $q$. Every member of a candidate has a partner in that
+candidate at distance greater than $2r$ and at most $R$.
+Such tuples have positive product measure in some bounded region.
+Indeed the extra point can be taken in an open ball far from
+the bounded region in the frame assumption, then $R$ enlarged.
+
+Choose a fixed $w\in M$ so distant that $d(o,w)>2R+r$.
+Associate to the candidate the ball $D=f(Q)B(w,r)$ and its
+enlargement $D^+=f(Q)B(w,r+R)$. The enlargement misses the
+candidate and is contained in $B(q,b)$ with
+$b=d(o,w)+r+R$. Keep a candidate only if no other candidate
+has anchor within $2b$ of its anchor, including a second
+candidate with the same anchor. Of these separated candidates
+select precisely those for which $D^+\setminus D$ is empty
+of input points. This is a finite-range Borel test on actual
+tuples of points, and the enlargements of the separated
+candidates are disjoint.
+
+No point in a selected $D$ belongs to any candidate. Its necessary
+partner would have to be outside $D$ but in $D^+$. The same
+argument holds after \emph{any} replacement of the configuration
+in $D$. Hence the whole candidate list stays fixed. The tests
+of the empty regions of separated candidates stay fixed too.
+This proves stability of all choices under a replacement,
+including simultaneous replacements in the selected balls.
+
+To see positive probability, take a bounded region of positive
+product measure of the indicated tuples. Require exactly the
+tuple there and no other points in a sufficiently large bounded
+neighborhood containing all competitors and the enlargement.
+More explicitly, take a ball containing the tuple region, then
+a concentric ball larger by $2b+2R$. Conditional on exactly
+$l+1$ points in the latter, their positions give a qualifying
+tuple in the former with positive probability. There is only
+one candidate on those $l+1$ points. Disjoint translates of the
+larger ball give infinitely many independent opportunities.
+
+For the conditional law, enumerate the selected candidates by
+their anchors in bounded shells, breaking ties by a Borel order.
+This enumeration is used only in the proof. Fix an index $j$.
+Sum over ordered tuples of $l+1$ distinct input points representing
+the $j$th candidate, using a fixed Borel order to count each
+tuple once. Apply the multivariate Mecke identity~\cite[Theorem~4.4]{LP}
+to this sum. On its integral side the inserted tuple and hence
+its proposed $D$ are fixed. With the exterior of $D$ fixed, the
+indicator that the inserted tuple is selected with index $j$ is
+constant as the interior varies. Indeed if true for one filling,
+stability makes it true for all fillings. On that event the other
+balls, their frames and every point outside $D$ are fixed.
+
+Thus in any such integral a bounded test of the configuration in
+$D$, expressed in its frame, can be replaced by its expectation
+under an independent Poisson process on $B(w,r)$. This remains
+true after multiplication by a bounded test of all the fixed
+data just listed. The inserted points are outside $D$. Applying
+Mecke back and repeating for finitely many indices proves the
+claimed conditional product law.
+\end{proof}

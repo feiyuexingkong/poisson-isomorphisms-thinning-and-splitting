@@ -1,0 +1,47 @@
+\section{Why every symmetry preserves the blocks}\label{sec:blocks}
+
+\begin{proof}[Proof of Theorem~\ref{thm:exact}]
+Use the rule of Section~\ref{sec:symmetry} on $H$ and copy it to
+every left coset as in the proof of Theorem~\ref{thm:window}.
+Every element of $\mathcal W(H,K)$ is a symmetry. We show that
+a symmetry $T$ cannot mix proper pieces of two cosets.
+
+Let $C,D$ be cosets and $E=C\cap T^{-1}D$. The output on $E$
+is determined almost surely both by the input on $C$ and by the
+input on $T^{-1}D$. The second assertion follows by applying
+the rule to $TX$ and using the symmetry. The two input restrictions
+are conditionally independent given the input on $E$, since the
+two differences are disjoint. Consequently the output on $E$ is
+determined by $X|_E$ alone. Indeed, for each event in a countable
+generating class of output events the conditional probability equals
+its square. The configuration spaces are standard Borel.
+
+When $E$ contains at most $m$ points, all of them must therefore
+go to $A$ almost surely. To see this, condition on $X|_E$ and
+consider the event that $C\setminus E$ is empty. This event has
+positive conditional probability, and on it the rule gives the
+entire input in $C$ to $A$.
+
+As $D$ varies, the sets $E$ partition $C$ into countably many
+pieces. If at least two pieces had positive measure, then on input
+size $m+1$ in $C$ the entire sample would have to go to $A$
+whenever it meets two pieces. Label the $m+1$ points in uniform
+random order for this argument. The first $m$ meet two pieces
+with positive probability since $m\ge2$. This contradicts the
+strictly smaller than one conditional probability in
+Theorem~\ref{thm:compact}. Thus $T$ maps each block into a single
+block up to null sets. Equal finite block measures and invertibility
+make this a permutation of the blocks.
+
+After identifying source and destination blocks with $H$, the
+restriction is a symmetry of the compact rule almost surely.
+Section~\ref{sec:symmetry} puts it in $K$ modulo null sets.
+All assertions about an arbitrary symmetry are unchanged if its
+block restrictions are defined only on conull sets, since the
+argument in Lemma~\ref{lem:detect} uses only samples of law $\nu$.
+This proves the claimed equality.
+\end{proof}
+
+This determination of the symmetry group concerns one chosen
+factor. A different factor may have other symmetries. The next
+obstruction applies to every factor.

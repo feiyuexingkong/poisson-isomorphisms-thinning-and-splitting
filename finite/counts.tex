@@ -1,0 +1,84 @@
+\section{Clearing the ends of the Poisson table}
+\label{sec:counts}
+
+Let $a,b>0$ be the two output intensities, $\lambda=a+b$.
+Throughout this section multiply all probabilities by $e^\lambda$,
+so that the table of independent counts has entries
+\[
+ W_{ij}=\frac{a^ib^j}{i!j!},\quad
+ P_n=\frac{(a+b)^n}{n!},\quad
+ Q_n=e^b\frac{a^n}{n!},\quad R_n=e^a\frac{b^n}{n!}.
+\]
+We use the six-entry perturbations of Holroyd, Lyons and
+Soo~\cite[Lemma~12]{HLS} in a different direction. The task is to
+remove an entire infinite tail from each axis while preserving the
+two marginals and every antidiagonal sum.
+
+For $c>0$ put $L_i(c)=\sum_{j\ge i}c^j/j!$ and
+$M_i(c)=L_i(c)/(c^i/i!)$.
+Fix $k\ge3$. For each $i\ge k+1$ perform the following change
+with coefficient $L_i(a)$.
+\begin{equation}\label{eq:trade}
+\begin{array}{c|ccc}
+ \text{decrease}&(i,0)&(i-1,2)&(i-2,1)\\
+ \text{increase}&(i-1,0)&(i-2,2)&(i,1)
+\end{array}
+\end{equation}
+The three row indices, column indices and index sums are preserved
+as multisets. The total variation of the series of changes is finite
+since $\sum_i L_i(a)<\infty$. The resulting axis has mass zero at
+$i>k$ and mass $L_k(a)$ at $k$. Perform the transposed changes
+with $b$ and cutoff $l\ge3$. The two families of decreased interior
+entries are disjoint. It is enough in each direction that
+\begin{equation}\label{eq:tailtest}
+ M_{k+1}(a)\le
+ \min\left\{\frac{(k+1)b^2}{2a},\frac{k(k+1)b}{a^2}\right\}.
+\end{equation}
+Indeed $M_i(a)$ decreases with $i$, whereas the available ratios
+$W_{i-1,2}/W_{i0}$ and $W_{i-2,1}/W_{i0}$ increase. 
+
+\begin{theorem}\label{thm:large}
+Let $a\ge b\ge3\sqrt a$ and $a>0$. There is a deterministic split
+of a Poisson process of intensity $a+b$ on $[0,1]$ into processes of
+intensities $a$ and $b$. In particular every fixed proportion
+$0<\theta<1$ is attainable for all sufficiently large input intensities.
+\end{theorem}
+\begin{proof}
+Take $k=\lfloor a\rfloor$, $l=\lfloor b\rfloor$.
+Both are at least nine. For either $(c,d)=(a,b)$ or $(b,a)$
+we have $d\ge3\sqrt c$. With $m=\lfloor c\rfloor$ and
+$J=\lceil\sqrt c\rceil$,
+\[
+ M_{m+1}(c)\le J+c/J\le 2\sqrt c+1.
+\]
+In the defining series the first $J$ terms are bounded by one.
+Thereafter, starting with the ratio from term $J$ to term $J+1$,
+the ratios are at most $c/(c+J)$. This proves the estimate.
+The two right-hand bounds in \eqref{eq:tailtest} are at least
+$d^2/2$ and $dm/(m+1)$, respectively. Each exceeds $2\sqrt c+1$.
+
+Following both tail changes, transfer mass $b$ as follows.
+\begin{equation}\label{eq:single}
+\begin{array}{c|ccc}
+ \text{decrease}&(0,1)&(1,h)&(h,0)\\
+ \text{increase}&(1,0)&(0,h)&(h,1)
+\end{array}
+\end{equation}
+Here $h=2$. The three available masses are $b,ab^2/2,a^2/2$,
+so the transfer is feasible and every singleton goes to $A$.
+The table still satisfies \eqref{eq:table} after normalization.
+
+For any possible positive endpoint of size $n\le m$ on the side
+with intensity $c$, the ratio of its target count mass to the input
+mass is at least
+\[
+ \exp\{d-c\log(1+d/c)\}
+ \ge\exp\{d^2/(2(c+d))\}\ge e^{9/4}>3 .
+\]
+The inequalities follow by integrating $t/(c+t)$ on $[0,d]$ and
+using $c\ge9$, $d\ge3\sqrt c$. Hence each cost in
+\eqref{eq:budget} is at most $1/2$. Apply Corollary~\ref{thm:real}.
+\end{proof}
+
+
+

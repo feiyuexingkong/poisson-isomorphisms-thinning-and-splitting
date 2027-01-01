@@ -1,0 +1,52 @@
+\section{Why no inverse can be finitary}\label{sec:negative}
+
+\begin{lemma}\label{lem:transfer}
+Let $F$ be a common finitary factor at two positive intensities
+$r,r'$. For bounded Borel sets $B,C$, the laws of
+\[
+                     (X|_B,F(X)|_C)
+\]
+at the two intensities are mutually absolutely continuous.
+\end{lemma}
+\begin{proof}
+Draw $X$ at intensity $r'$ and an independent $X^0$ at intensity
+$r$. Let $X_n$ agree with $X$ on the ball of radius $n$ and with
+$X^0$ outside. Its law is absolutely continuous with respect to
+$\PP_r$ because the two input laws on a bounded ball are equivalent.
+Hence every null event for the displayed pair under $\PP_r$
+is avoided by the pair from $X_n$ for all $n$ almost surely.
+These pairs eventually agree exactly with the one from $X$.
+Indeed $B$ is eventually inside the ball. Cover $C$ by finitely
+many translates of the unit ball. The coding windows at the
+corresponding translates of $X$ are finite almost surely, and
+equivariance holds there for $X$ and all the $X_n$.
+This proves one direction. Exchange $r$ and $r'$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:negative}]
+Suppose $G$ is a finitary inverse at $r$ and let $B$ be the unit
+ball. In the coupling of Lemma~\ref{lem:transfer} we have
+$G(F(X_n))=X_n$ for every $n$ almost surely. The law of $F(X)$
+is the same target law, so the coding window of $G$ at $F(X)$
+is finite almost surely. The outputs $F(X_n)$ eventually agree
+with $F(X)$ on every fixed integral ball, simultaneously.
+Consequently $G(F(X))|_B=X|_B$ almost surely. Its law must have
+both intensities, a contradiction.
+
+For the second assertion, if the conditional probability of
+$X(B)=0$ vanishes on a positive-probability event $A$ in the
+output window $C$, then Lemma~\ref{lem:transfer} transfers
+$\Pr(A,\,X(B)=0)=0$ to every positive intensity $u$.
+The common probability of $A$ is at most $1-e^{-u\vol(B)}$.
+Let $u\downarrow0$. Likewise a zero conditional probability of
+$X(B)>m$ would bound the probability of the corresponding event
+by $\Pr(\Poi(u\vol(B))\le m)$ for every $u>0$.
+Now let $u\to\infty$.
+\end{proof}
+
+The obstruction uses equivalence on bounded input windows.
+It does not require independent increments of the output.
+It also explains why the recovery by increasingly large
+ancestors differs from a finite decoding rule. A finite initial
+segment of correct guesses gives no certificate that they will
+stay correct.

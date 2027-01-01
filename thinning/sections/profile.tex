@@ -1,0 +1,73 @@
+\section{The two-point approximation problem}\label{sec:profile}
+
+We now drop \eqref{eq:diffuse}. A two-point input can carry too
+little randomness even when it can be oriented almost surely.
+We quantify this obstruction using total variation distance
+$d_{\rm TV}(P,Q)=\sup_E|P(E)-Q(E)|$. Write $\Pi_\lambda$ for the
+Poisson law of intensity $\lambda\nu$, and identify $\nu$ with the
+law of a singleton. Put
+\[
+ U=U(\lambda)=\lambda-\log(1+\lambda),\qquad
+ R_t=(1-t)\delta_\varnothing+t\nu,\qquad 0\le t\le1.
+\]
+When $0<\lambda\le1$, the unrestricted targets below $\lambda$
+form exactly $[0,U]$. Indeed every positive count is an excess count,
+and one can apply \cite[Theorem~1(ii)]{AHS} with $k=0$.
+
+Let $D_G(t)$ be the infimum of $d_{\rm TV}(\mathcal L(C),R_t)$ over
+equivariant rules $C$ on two independent points returning at most
+one point. Let $d_G(\lambda,t)$ be the infimum of
+$d_{\rm TV}(T_\#\Pi_\lambda,\Pi_{tU})$ over all equivariant thinnings.
+These definitions use no auxiliary randomness.
+
+\begin{theorem}\label{thm:profile}
+Uniformly over all actions and $0\le t\le1$,
+\begin{equation}\label{eq:profile}
+ \frac{d_G(\lambda,t)}{p_2}=D_G(t)+O(\lambda)
+ \qquad\text{as }\lambda\downarrow0.
+\end{equation}
+More precisely, let $H=\Pr\{\mathrm{Pois}(\lambda)\ge3\}$ and
+$e=1-e^{-tU}-tp_2$. For $0<\lambda\le1$,
+\begin{equation}\label{eq:profile-bound}
+ (1-t\lambda/2)(p_2 D_G(t)-H)-e
+ \ \le\ d_G(\lambda,t)\ \le\ p_2D_G(t)+e .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Use the reference law $R_{tp_2}$. Its singleton mass is at most
+that of $\Pi_{tU}$, since
+\[
+ tUe^{-tU}\ge tUe^{-U}\ge tp_2,\qquad
+ U=\int_0^\lambda \frac{x}{1+x}\,dx
+       \ge\frac{\lambda^2}{2(1+\lambda)}.
+\]
+Consequently its distance from $\Pi_{tU}$ is $e$. Applying a
+two-point rule and sending every other count to the empty set
+proves the upper bound.
+
+For the lower bound let the output of a thinning have distance $d$
+from $R_{tp_2}$. Write $L$ for the set of points retained on
+singleton input. Testing the singletons in $L$ gives
+$d\ge(p_1-tp_2)\nu(L)$. Send all singleton inputs to the empty set.
+This can reduce overlap with the reference law by at most
+$tp_2\nu(L)$, its mass on the singletons in $L$. Here overlap is the
+integral of the minimum of the two densities with respect to their
+sum, equal to one minus total variation distance. Sending every
+two-point output to the empty set costs nothing in overlap. Sending
+all inputs of size at least three there costs at most $H$. The
+modified rule acts only on two-point inputs and therefore
+\[
+ p_2D_G(t)\le d+tp_2\nu(L)+H
+                  \le\frac{d}{1-t\lambda/2}+H .
+\]
+The triangle inequality gives \eqref{eq:profile-bound}. Finally
+$0\le e\le U-p_2=O(\lambda^3)$ and $H=O(\lambda^3)$.
+\end{proof}
+
+At $t=1$, failure to orient a pair costs at least $\tau$ in
+$D_G(1)$. Under \eqref{eq:diffuse}, Lemma~\ref{lem:pairs} gives
+$D_G(t)=(t-1+\tau)_+$ for every $t$. Without this hypothesis the
+dependence on $t$ can be nonmonotone. We first examine the error
+beyond the leading term under \eqref{eq:diffuse}. Section~\ref{sec:torus}
+computes $D_G$ for a family of actions where this hypothesis can fail.

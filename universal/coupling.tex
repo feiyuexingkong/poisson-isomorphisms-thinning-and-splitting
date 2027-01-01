@@ -1,0 +1,60 @@
+\section{Recovering the counts}\label{sec:couple}
+
+For an ancestor $u$ and leaf $i$ below it, start with any integer
+$n\ge0$ at $u$. Read the first $n$ letters of $L_u$, give the
+children the indicated counts, and continue down to the leaves.
+Denote the resulting count at $i$ by $D_{u,i}(n)$. Counts at
+single-child nodes simply pass to the child. By construction
+\begin{equation}\label{eq:identity}
+                 D_{u,i}(N_u)=N_i .
+\end{equation}
+
+\begin{lemma}\label{lem:coupling}
+Conditional on $\mathcal H$, as $n$ increases from zero, the
+successive extra points at $u$ reach independent uniform locations
+in $C_u$ if we take the corresponding successive entries of the
+leaf lists. In particular $D_{u,i}(n)$ is nondecreasing and for
+two integers $n,m\ge0$,
+\[
+  \E\big[|D_{u,i}(n)-D_{u,i}(m)|\mid\mathcal H\big]
+              =\frac{v_i}{v_u}|n-m| .
+\]
+The same assertion holds conditionally on $N_u$.
+\end{lemma}
+\begin{proof}
+Send the $b$th point arriving at a branch to the child given by
+the $b$th letter there. A leaf uses the next entry of its point
+list. At each step the next unused entries are independent with
+their original laws by Lemma~\ref{lem:iid}. Equivalently, condition
+on the word at the parent and interleave the independent iid lists
+from the children. Each visit to a leaf gives one extra point
+there. The product of the probabilities on the path to $i$ is
+$v_i/v_u$. The lists in this argument are independent of the
+actual parent count.
+\end{proof}
+
+For a specified source intensity $r$, put
+$\widehat N_{u,i}(r)=D_{u,i}(\lfloor rv_u\rfloor)$. The crucial
+estimate is
+\begin{align}
+  \Pr(\widehat N_{u,i}(r)\ne N_i\mid\mathcal H)
+     &\le \frac{v_i}{v_u}
+               \E[|N_u-\lfloor rv_u\rfloor|\mid\mathcal H]\notag\\
+     &\le v_i\left(\sqrt{r/v_u}+1/v_u\right).
+       \label{eq:err}
+\end{align}
+The first line uses \eqref{eq:identity} and Lemma~\ref{lem:coupling}
+conditional on $N_u$. The second uses the Poisson variance.
+One can also bound the probability of a wrong point configuration
+by the same expression, since both reconstructions use the same
+initial segment of $L_i$ when their counts agree.
+
+Choose successively higher ancestors of $i$ of volumes at least
+$4^j$, $j\ge1$, using only $\mathcal H$. The bounds in
+\eqref{eq:err} are summable for each fixed geometry. By
+Borel--Cantelli the decoded counts eventually agree with $N_i$.
+Taking the eventual value is Borel. It recovers every leaf
+count almost surely, simultaneously for all leaves. All higher
+counts follow by summation. Reading the lists backwards as in
+Section~\ref{sec:tree} recovers the entire original configuration
+$X$ and every $W_u$. No estimate of $r$ from the records was used.

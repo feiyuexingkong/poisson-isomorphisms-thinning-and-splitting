@@ -1,0 +1,206 @@
+\section{Realizing a table by testing candidate sets}\label{sec:realization}
+
+This section applies to arbitrary input and target count laws $p,q,r$
+on the nonnegative integers. In each process, conditional on the
+count, the positions are independent uniforms. Consider a nonnegative
+table with the required three sums
+\begin{equation}\label{eq:table}
+ \sum_j t_{ij}=q_i,\qquad \sum_i t_{ij}=r_j,\qquad
+ \sum_{i+j=n}t_{ij}=p_n .
+\end{equation}
+The entry $t_{ij}$ prescribes the mass of sizes $(i,j)$. For $i\ge1$
+write $u_i=t_{i0}$, $v_i=t_{0i}$. We call these the endpoint masses.
+We can scale the three laws and the table by any common factor.
+
+\subsection{Random choices with all output coordinates visible}
+
+Split the binary digits of each point into countably many disjoint
+infinite streams, using a fixed convention on dyadic rationals.
+This gives independent uniform coordinates under uniform sampling.
+Use separate coordinates for a tag, a sorting key, a choice variable
+and the tests below. All operations are Borel. Null configurations
+with coincidences can be assigned a fixed partition. Write $\nu_i$
+for the law of $i$ unordered independent uniform points.
+
+For each size $i$, define a symmetric test on $i$ points. Given all
+their tags, the test uses the sum modulo one of one uniform coordinate
+from each point. The coordinate index depends only on the tags and
+$i$, and different sizes use disjoint streams. The sum falls into
+three successive intervals, of lengths
+\[
+      u_i/p_i,\qquad v_i/p_i,\qquad 1-(u_i+v_i)/p_i .
+\]
+On input size $i$ the first two intervals, denoted $E_i^A,E_i^B$,
+send the entire input to the indicated side. The last interval calls
+for both outputs to be nonempty, a \emph{proper split}. Branches of
+mass zero need no specification.
+
+\begin{lemma}[Random roles]\label{lem:roles}
+On a proper split at size $n$, we may describe a rule using a uniform
+ordering of the points, the tags, the tests of sizes $i<n$ and extra
+independent uniforms. A deterministic implementation has the same
+joint count law and the same two marginal point process laws.
+\end{lemma}
+\begin{proof}
+Order by sorting keys. Split the digits of the sum of all choice
+coordinates modulo one into independent uniforms. Use one to permute
+the sorted list uniformly and the rest for the other choices.
+In a fixed auxiliary labelling, condition on the complete points
+in any fixed proper subset $S$, all tags, all sorting keys and all
+test coordinates of sizes below $n$. The sum used for choices and
+the sum for the test at size $n$ remain independent uniforms. Each
+has an unobserved summand, with its index now fixed.
+Consequently the probability that $S$ is assigned to $A$ agrees
+with the description using extra randomness under this conditioning.
+Integrate against an arbitrary bounded function of the full points
+in $S$ and sum over $S$. The same argument applies to $B$. The
+two events giving the entire input to one side are implemented
+directly by the size-$n$ test.
+\end{proof}
+
+An assignment on a branch is called \emph{ordinary} if, given the
+output sizes, each side has uniform positions in that branch.
+An ordinary assignment is obtained by uniform ordering. A useful
+second way is to condition on a test of a distinguished set of
+points and separate those points between the two sides using
+only their roles. Each side misses at least one summand in that
+test. We next do this with several tests at the same time.
+
+\subsection{Tests that remain independent after conditioning}
+
+For each set $S$ of $i\ge2$ points take the least depth at which
+the binary prefixes of its tags are all distinct. Let $K(S)$ consist
+of $i$, this depth and the unordered set of these prefixes. Use
+one separate uniform coordinate at each point for each possible
+key $K(S)$. This is a countable family. For the test on $S$ use
+the sum with key $K(S)$.
+
+\begin{lemma}[Several candidates]\label{lem:group}
+Take $n>i\ge2$, $1\le m\le m_i=\lfloor(i+1)/2\rfloor$.
+Let $\rho=u_i/p_i$ lie in $(0,1)$. In a trial on size $n$ the
+following outcomes can be achieved.
+\begin{enumerate}
+\item With probability $1-\rho^m$, side $A$ receives an $i$-set
+with law $\nu_i$ conditioned on $(E_i^A)^c$. The other side
+receives its complement with law $\nu_{n-i}$.
+\item On failure, any prescribed ordinary proper sizes can be used.
+\end{enumerate}
+The statement also holds with the sides interchanged.
+\end{lemma}
+
+\begin{proof}
+Choose $i+1$ active indices uniformly. There are $i+1$ candidate
+$i$-sets obtained by omitting one active index. Any key occurs at
+most twice. Indeed at the depth of a repeated key the full list
+of $i+1$ prefixes must have one repeated prefix, and only the two
+indices sharing it can be omitted to give that key.
+
+Given all tags, form two groups of sizes differing by at most one
+with no repeated key within either group. Separate the two copies
+of each repeated key, then distribute the remaining candidates.
+Choose a group with probability proportional to its size and a
+uniform $m$-subset of that group. Each candidate is inspected with
+probability $m/(i+1)$, even given the tags. Use tag order to make
+any tie decisions. All inspected sets share at least two points,
+since $i+1-m\ge2$.
+
+Select uniformly among the inspected sets outside $E_i^A$, failing
+if there are none. Given the tags and inspected indices, the tests
+are independent, since they use distinct keys. To check the full
+law, fix an inspected set $S$ and reveal all its original points.
+Every other inspected set includes the active point missing from
+$S$. Its different coordinates keep all the competing tests
+independent and uniform. Hence the probability of choosing $S$
+is a constant times $\ind_{(E_i^A)^c}(X_S)$ under this conditioning.
+The probability of inspecting $S$ was constant given all tags.
+This proves the conditional law on side $A$ after summing over $S$.
+If instead the complete points in $S^c$ are revealed, each inspected
+set still contains at least $i-1$ unseen points. All tests are
+independent uniforms, so the probability of choosing $S$ is now
+constant. This proves uniformity of the complement.
+
+On failure we must also avoid bias from the tags used to
+form the groups. Fix any desired proper sizes. Choose how many
+of the $i+1$ active indices go to each side using just the sizes,
+giving at least one to each. Fill the inactive places uniformly.
+If each side takes at least two active indices, use a uniform
+partition of the active indices. Each inspected set then meets
+both sides, since it omits only one active index.
+
+If one side takes a single active index, choose that index uniformly
+among the $i+1-m$ indices common to all inspected sets. Conditional
+on the tags, each active index is common with probability
+$1-m/(i+1)$, so its chance of being chosen is precisely $1/(i+1)$.
+Again all inspected sets meet both sides. In either case, before
+looking at the tests the proposed assignment has a distribution
+independent of the tags. Conditional on the tags, the roles and
+the complete points proposed for either one side, failure still
+has probability $\rho^m$: each test misses a summand and uses a
+different key. This proves that the failure branch is ordinary.
+Lemma~\ref{lem:roles} implements the rule.
+\end{proof}
+
+\subsection{How much mass to reserve}
+
+Suppose $u_1\in\{0,p_1\}$. Say that row $i$ is partial if
+$0<u_i<p_i$, and similarly for columns. For a partial row set
+$\rho_i=u_i/p_i$ and $s_i=1-\rho_i^{m_i}$, and for a partial column
+use $\sigma_j=v_j/p_j$ and $s'_j=1-\sigma_j^{m_j}$. Outside partial
+indices take $s_i=s'_j=1$ for the corresponding side.
+
+\begin{theorem}[Realization criterion]\label{thm:trial}
+Suppose the table satisfies \eqref{eq:table} and the singleton
+condition above. Assign nonnegative success masses $f_{ij},g_{ij}$
+in the proper cells, with $f$ zero outside partial rows and $g$
+zero outside partial columns. It suffices that
+\begin{align}
+ \sum_{j\ge1} f_{ij}&=p_i-u_i &&\text{on partial rows},\notag\\
+ \sum_{i\ge1} g_{ij}&=p_j-v_j &&\text{on partial columns},\notag\\
+ f_{ij}+g_{ij}&\le t_{ij} &&(i,j\ge1),\label{eq:success}\\
+ \sum_{\substack{i+j=n\\i,j\ge1}}
+       (f_{ij}/s_i+g_{ij}/s'_j)&\le p_n-u_n-v_n &&(n\ge2).\notag
+\end{align}
+Then a deterministic split realizes the table and both marginal
+point process laws.
+\end{theorem}
+\begin{proof}
+Reserve mass $f_{ij}/s_i$ for a row trial and $g_{ij}/s'_j$ for
+a column trial using Lemma~\ref{lem:group}. The last inequality
+allows these reservations on disjoint branches. On each antidiagonal
+the unused mass and failures together have the total mass of
+$t_{ij}-f_{ij}-g_{ij}$. Use the normalized residual proportions for
+ordinary assignments on all these branches.
+
+For a partial row the endpoint density is $p_i\ind_{E_i^A}$ relative
+to $\nu_i$. The row successes add
+$(p_i-u_i)\ind_{(E_i^A)^c}/(1-\rho_i)=p_i\ind_{(E_i^A)^c}$.
+All remaining mass is uniform on this side. This gives density
+$q_i$ everywhere. Full and zero endpoints already have constant
+density, and the same argument applies to the columns.
+\end{proof}
+
+\begin{corollary}\label{thm:real}
+For a partial row define
+\[
+ d_i^A=\frac{p_i-u_i}{(q_i-u_i)(1-\rho_i^{m_i})}
+       \le \frac{p_i}{q_i-u_i}.
+\]
+Use the corresponding definition for $d_j^B$ and set the costs
+at nonpartial indices to zero. A zero denominator gives infinite
+cost. Under the same singleton condition it suffices to have
+$p_i\le q_i$, $p_j\le r_j$ on partial rows and columns, respectively,
+and
+\begin{equation}\label{eq:budget}
+            d_i^A+d_j^B\le1\qquad(i,j\ge1,\ t_{ij}>0).
+\end{equation}
+\end{corollary}
+\begin{proof}
+In each cell reserve fractions $d_i^A,d_j^B$ for the two trials.
+The corresponding success masses satisfy \eqref{eq:success}.
+\end{proof}
+
+When the last row for which $p_i\le q_i$ satisfies equality, the
+row may need all its proper mass for successes. In this case
+Theorem~\ref{thm:trial} allows failures to be paid for by other
+cells on the same antidiagonal. We will use this distinction in
+the analysis of unequal intensities.

@@ -1,0 +1,119 @@
+\section{Introduction}\label{sec:intro}
+
+Given a Poisson process of finite mean, can one delete points to
+obtain a Poisson process of a prescribed smaller mean, using only
+the observed configuration? Independent coin tosses at the points
+would solve the problem immediately if extra randomness were
+available. A deterministic rule faces an obstruction even on the unit
+interval. On a circle there is a further question. Can the rule commute
+with every rotation and reflection?
+
+Angel, Holroyd and Soo~\cite{AHS} characterized deterministic thinning
+without symmetry constraints and proved that rotations of the circle
+impose no additional restriction. They observed that a reflection
+interchanging a pair forces both points to be kept or both deleted.
+They asked for the exact intensity criterion on the circle under all
+isometries and on the two-sphere under rotations or all isometries
+\cite[Questions~1 and~2]{AHS}. A difficulty arises already at a
+fixed sample size. If one deletes a point in a geometrically
+distinguished position, the remaining points can have the wrong joint
+law. For three points on a circle \cite[Remark~4]{AHS} credits
+O.~Gurel-Gurevich with a construction. The general deletion problem
+was left open there.
+
+For the spaces in those two questions, the two-point obstruction is
+the only additional one. To state the result in the Poisson case,
+let $p_j,q_j$ be the input and target count probabilities. In addition
+to unrestricted feasibility, one needs exactly
+\begin{equation*}
+      p_0+p_1\ind_{\{p_1>q_1\}}+p_2\ind_{\{p_2>q_2\}}\le q_0 .
+\end{equation*}
+The second and third terms count configurations forced to disappear.
+The sufficiency proof constructs, from any sample of at least three
+points, an equivariant ordering and an invariant uniform variable.
+Conditionally on any $n-1$ of the $n$ labelled input points, the
+ordering of the labels and the variable have independent uniform
+laws. This supplies any prescribed smaller number of points with
+the correct conditional law.
+
+The general question in \cite[Question~3]{AHS} asks which group
+actions preserve unrestricted feasibility. We give a criterion under
+a conditional diffuseness hypothesis on pairs. Theorem~\ref{thm:main}
+applies to arbitrary distributions of the point count. It covers
+actions in which a positive fraction of pairs can be oriented and a
+positive fraction cannot. Balancing the singleton output on the
+orientable part is then necessary.
+
+When symmetry prevents an otherwise feasible thinning, how close
+can the output come to the target? For the circle and spheres we
+obtain the minimum total variation error by deciding how much of
+the obstructed pair mass to keep in full (Theorem~\ref{thm:price}).
+With several orbits of points, which singleton inputs to keep can
+matter as much as how to treat pairs. We identify the resulting
+third-order correction for small Poisson intensities. Its set of
+subsequential limits can be a nondegenerate interval, even for a
+continuous action of the rotation group on a compact metric space
+(Corollary~\ref{cor:oscillation}).
+
+Without conditional diffuseness, it matters whether an orbit of
+pairs can be divided between several decisions. At low intensities
+the best error in total variation, on the scale of the probability
+of seeing two points, is the error of the two-point problem alone
+(Theorem~\ref{thm:profile}). This approximation is uniform over
+actions. For a finite union of coordinate tori one can compute the
+limiting error by cuts in finite networks. A separate test on triples
+allows us to pass from two points to all sample sizes.
+
+Consider two circles and a torus. Two rotations act together on
+the torus, but each affects only one circle. A pair with one point
+on each circle carries no invariant randomness. Yet every
+unrestricted thinning is possible equivariantly precisely when the
+torus has at least as much mass as each circle
+(Example~\ref{ex:two-circles}). Theorem~\ref{thm:bridge} treats a
+family of such actions. If we replace one circle by labelled copies
+rotating together, the decision can encode exact partition of
+their masses (Theorem~\ref{thm:star}).
+
+There is no general reduction to bounded sample sizes. For every
+odd prime $\ell$, we construct a compact group action for which
+all unrestricted thinnings on samples smaller than $\ell$ remain
+possible. At size $\ell$ a single orbit admits no proper nonempty
+selection. At the unrestricted upper endpoint the minimum error
+in total variation is of order $\lambda^\ell$ as the source mean
+$\lambda$ tends to zero (Theorems~\ref{thm:late}
+and~\ref{thm:late-tv}).
+
+On a union of labelled circles rotating independently,
+almost every pair can be oriented. Nevertheless, a pair on two
+specified circles has a fixed fate throughout its orbit. We compute
+the resulting intervals of feasible intensities in
+Theorem~\ref{thm:bands}. In particular, feasibility can be lost and
+recovered arbitrarily many times as the source intensity increases,
+even along a ray of fixed target-to-source ratio. Theorem~\ref{thm:limit}
+quantifies how much of the unrestricted interval survives as the
+number of circles grows.
+
+\paragraph{Relation to results on prescribed marginals.}
+Replacing a function between zero and one by an indicator while
+preserving its marginals is a classical problem. Kellerer's
+product-space theorem~\cite{Kellerer} and the results of Gutmann,
+Kemperman, Reeds and Shepp~\cite{GKRS} are particularly relevant.
+The linear projection result of the latter gives a route to the circle by passing
+to angle differences. On the two-sphere the analogous use of all
+inner products encounters a singular measure as soon as there are
+four points. We work on the original product space. The alternating
+difference of one invariant objective provides local perturbations
+that preserve every deletion marginal.
+
+The optimization argument is also related to capacity-constrained
+transport. Korman and McCann~\cite{KM} prove uniqueness and saturation
+of the density constraint for suitable costs. Popova~\cite{Popova}
+treats two factors and Borel costs with a sharp nondegeneracy
+condition. For two factors, a cost with almost surely nonzero
+rectangular difference satisfies that condition. Indeed, agreement
+with a sum of one-variable functions on a positive-measure set
+would give zero difference on a positive measure of rectangles.
+Here the constraints for $n$ factors prescribe each joint
+$(n-1)$-coordinate marginal. The proof of Theorem~\ref{thm:cut}
+gives invariant Borel representatives simultaneously for all group
+elements, including when the group is uncountable.

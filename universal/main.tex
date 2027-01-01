@@ -1,0 +1,95 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[letterpaper,textwidth=6.02in,textheight=8.65in,top=1.15in,headheight=15pt,headsep=17pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype,enumitem}
+\usepackage{xcolor,booktabs}
+\usepackage{fancyhdr}
+\usepackage[unicode,colorlinks,bookmarksnumbered,linktoc=all]{hyperref}
+\definecolor{ink}{HTML}{183E55}
+\definecolor{sea}{HTML}{006A67}
+\definecolor{faint}{HTML}{D7E0E3}
+\hypersetup{linkcolor=ink,citecolor=sea,urlcolor=sea,
+  pdfauthor={Caocheng Wang},pdftitle={Source-universal Poisson isomorphisms},
+  pdfsubject={One finitary map from every positive intensity to a fixed target}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Source-universal Poisson isomorphisms}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.24pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1em}
+\setlist{nosep,topsep=4pt,itemsep=2pt}
+\raggedbottom
+\clubpenalty=9000
+\widowpenalty=9000
+\displaywidowpenalty=9000
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newcommand{\G}{\Gamma}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\PP}{\mathsf P}
+\newcommand{\Poi}{\operatorname{Pois}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\Law}{\mathcal L}
+\newcommand{\R}{\mathbb R}
+\newcommand{\M}{\mathcal M}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Sym}{\operatorname{Sym}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\Large\bfseries Source-universal Poisson isomorphisms\par}
+\vspace{7pt}
+{\large Caocheng Wang\par}
+{\small Department of Mathematical Sciences, Tsinghua University\par}
+{\small \href{mailto:wcc23@mails.tsinghua.edu.cn}{\texttt{wcc23@mails.tsinghua.edu.cn}}\par}
+\vspace{3pt}
+{\small 1 January 2027 \quad $\cdot$ \quad Version 1.0\par}
+\end{center}
+
+\begin{abstract}
+Fix a positive intensity $s$. There is a single isometry-equivariant
+finitary map that is an isomorphism from the Poisson process of
+intensity $r$ on $\mathbb R^d$ to that of intensity $s$, for every
+$r>0$. This answers a question of Soo and Wilkens. The inverse is
+allowed to depend on $r$. It cannot be finitary at any intensity.
+Indeed, given the output on any bounded window, the original count
+in a fixed ball has positive conditional probability of being zero
+and unbounded conditional support. For the construction we encode
+the counts in a hierarchy of cells conditionally on their sums.
+A coupling by successive allocations recovers the count of a fixed cell
+when the total in a large ancestor is replaced by its mean
+rounded down. For the map constructed here, the optimal probability
+of an incorrect prediction of the unit-ball output from a radius-$R$
+input window is of order $R^{-d}$.
+\end{abstract}
+
+\input{question}
+\input{hierarchy}
+\input{coupling}
+\input{inverse}
+\input{geometry}
+\input{radius}
+\input{obstruction}
+\section*{AI assistance and formal verification}
+OpenAI Codex was used extensively to explore proofs, develop mathematical
+arguments, prepare this manuscript and formalize results in Lean.
+The accompanying repository contains the Lean sources and instructions
+for independent verification.
+
+\input{references}
+\end{document}

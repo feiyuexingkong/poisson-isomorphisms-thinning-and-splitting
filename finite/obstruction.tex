@@ -1,0 +1,160 @@
+\section{A constraint from the smaller output}\label{sec:obstruction}
+
+We now study unequal intensities $a\ge b>0$. Write $N,I,J$ for
+the input and the two output counts, so $N=I+J$. From here on
+we use probabilities without scaling. Denote the three Poisson
+mass functions by $p_n,q_i,r_j$ in this order. Define
+\[
+  \kappa=\frac{b}{\log(1+b/a)},\qquad K=\lfloor\kappa\rfloor,\qquad
+  F_i=\Pr(N>i)-\Pr(I>i).
+\]
+The last possible whole input for side $A$ has size $K$ by
+\eqref{eq:dom}. In particular $N>K$ forces $J\ge1$.
+
+
+\begin{proposition}\label{prop:necessary}
+For any split and for each $i>K$,
+\[
+  \Pr(I=i,J=1)\ge(-\Delta_i)_+,\qquad
+        \Delta_i=\Pr(N\ge i+2)-\Pr(I\ge i).
+\]
+In particular \eqref{eq:criterion} is necessary. Define
+\begin{align}
+ D&:=\E(N-K)_+-\E(I-K)_+
+          -\Pr(N>K)-\Pr(N>K+1)+r_1 .\label{eq:D}
+\end{align}
+Then $D=V+\sum_{i>K}(\Delta_i)_+$. If $b$ stays bounded and
+$a\to\infty$, $D=b/2+be^{-b}-1+o(1)$ uniformly.
+\end{proposition}
+\begin{proof}
+On $\{I\ge i,N\le i+1\}$, the constraint $J\ge1$ forces
+$I=i,J=1$. This proves the bound. The difference of expected
+positive parts in \eqref{eq:D} is $\sum_{h\ge K}F_h$, so
+$D=r_1+\sum_{i>K}\Delta_i$. This gives the identity.
+Differentiation of Poisson probabilities gives
+\begin{equation}\label{eq:derivative}
+ F_i=\int_0^b \Pr\{\mathrm{Pois}(a+t)=i\}\,dt,\qquad
+ \sum_{i\ge K}F_i=\int_0^b\Pr\{\mathrm{Pois}(a+t)\ge K\}\,dt .
+\end{equation}
+Since $K=a+O(1)$ for bounded $b$, the central limit theorem
+gives the limit uniformly.
+\end{proof}
+
+Put $B(b)=b/2+be^{-b}-1$. This function increases strictly,
+since $B'(b)\ge1/2-e^{-2}>0$. Its unique positive zero is
+$b_0=1.2897636566\ldots$. Near $b_0$ one may use $D$ in
+expansions of $V$, but the exact criterion retains the positive
+part in each summand. Indeed $\Delta_i$ eventually becomes positive,
+because the input has a heavier upper tail. For $b$ near $b_0$
+we have, uniformly for large $a$,
+\begin{equation}\label{eq:gap}
+                 0<D-V\le e^{-c a}
+\end{equation}
+for some $c>0$. To see this, the sign computation in
+\eqref{eq:convex} below places the first positive $\Delta_i$
+above $2a$. The sum of the input tails there is exponentially
+small by the Poisson exponential moment bound, uniformly in
+that neighborhood. For any fixed $a,b$ the convex function in
+\eqref{eq:convex} tends to infinity, so \eqref{eq:criterion}
+always has finite support.
+
+\subsection{The oscillation of the boundary}
+
+\begin{lemma}\label{lem:expand}
+Uniformly for $b$ in compact subsets of $(0,\infty)$, writing
+$\{\kappa\}=\kappa-K$,
+\begin{equation}\label{eq:saw}
+ D(a,b)= B(b)+
+  \frac{(7-2b)/3-(2-b)\{\kappa\}}{\sqrt{2\pi a}}
+  +O(a^{-1}).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For an integer $m$ and $\lambda-m=O(1)$ we use
+\[
+   \Pr\{\mathrm{Pois}(\lambda)\ge m\}
+       =\tfrac12+\frac{\lambda-m+1/3}{\sqrt{2\pi m}}+O(m^{-1}).
+\]
+For completeness integrate the gamma density
+$e^{-u}u^{m-1}/(m-1)!$ from $0$ to $\lambda$. With
+$u=m+z\sqrt m$, Stirling's formula gives the standard normal
+density times
+\[
+   1+(z^3/3-z)/\sqrt m+O((1+|z|^6)/m)
+      \qquad (|z|\le m^{1/12}).
+\]
+The omitted lower tail is exponentially small in $m^{1/6}$ by
+the exponential moment bound for a sum of $m$ independent unit
+exponentials. The integral of the first correction to zero is
+$1/(3\sqrt{2\pi m})$. This proves the expansion.
+
+Apply it at $K$ in \eqref{eq:derivative} and at $K+1,K+2$ in
+\eqref{eq:D}. The coefficient of $1/\sqrt{2\pi a}$ is
+\[
+    (b-2)(a-K)+b/3+b^2/2-2b+7/3 .
+\]
+Using $\kappa=a+b/2+O(a^{-1})$ gives \eqref{eq:saw}.
+\end{proof}
+
+Write $d=(b_0-b)\sqrt a$. Uniformly for bounded $d$ we get
+\begin{equation}\label{eq:phase}
+ \sqrt{2\pi a}\,V
+ =\frac{7-2b_0}{3}-(2-b_0)\{\kappa\}
+     -\sqrt{2\pi}\,B'(b_0)d+o(1).
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:oscillation}, assuming Theorem~\ref{thm:limit}]
+First consider $a$ large and $b$ in a sufficiently small fixed
+neighborhood of $b_0$. In a period where $K$ is fixed, $V$
+decreases strictly with $a$ when $b$ is fixed or $b/a$ is fixed.
+Indeed, with $H$ the first positive index of $\Delta$ as below,
+$\Delta_i\le0$ up to $H-1$ and $\Delta_i>0$ thereafter.
+Where $K,H$ are locally constant, differentiation gives
+\begin{align*}
+   \partial_a V&=\sum_{i=K+1}^{H-1}(p_{i+1}-q_{i-1})
+                     =\Delta_K-\Delta_{H-1},\\
+   \partial_b V&=r_1'(b)+\sum_{i=K+1}^{H-1}p_{i+1}.
+\end{align*}
+The first expression is negative of order $a^{-1/2}$ by
+\eqref{eq:convex}, $K=a+O(1)$ and $H>2a$. The second is
+bounded. Along a ray $db/da=b/a=O(1/a)$ here. Changes of $H$
+preserve continuity, since the changing term vanishes. These
+derivative bounds apply piecewise on every compact subinterval:
+only finitely many indices occur, and the associated tail
+differences are analytic, with identically vanishing terms
+immaterial. An increase of $K$ drops a negative summand and
+produces an upward jump, with the new value attained at the
+jump. Hence a period contributes at most one feasible interval.
+
+Put $s_-=(1+b_0)/(3\sqrt{2\pi}B'(b_0))$ and
+$s_+=(7-2b_0)/(3\sqrt{2\pi}B'(b_0))$. For any sufficiently small
+fixed $\epsilon>0$, all periods lying inside
+\[
+                   s_-+\epsilon<d<s_+-\epsilon
+\]
+start feasible and end infeasible, by \eqref{eq:phase}. For
+$d<s_- -\epsilon$ all points are feasible, and for
+$d>s_++\epsilon$ all are infeasible, in the neighborhood under
+consideration for large $a$. These last assertions follow from
+\eqref{eq:phase} for bounded $d$ and from \eqref{eq:saw},
+\eqref{eq:gap} and $B'>0$ when $|d|$ is large.
+This sandwiches the number of components between the numbers
+of periods in the inner and outer windows up to a bounded
+endpoint error.
+
+For $b=\theta a$ the window $u<d<v$ near $b_0$ has length
+$(v-u+o(1))/\sqrt{b_0\theta}$ in $a$, by substituting
+$a=b_0/\theta-t/\sqrt{b_0\theta}$, for which $d=t+o(1)$.
+The period coordinate $\kappa=\theta a/\log(1+\theta)$ has
+slope tending to one. Outside the neighborhood,
+Theorem~\ref{thm:limit} excludes smaller $b$ and includes larger
+$b$ when $a$ is large. Bounded $a$ give no extra components:
+the last possible whole input for $B$ has size
+$\lfloor a/\log(1+1/\theta)\rfloor=0$ there for small $\theta$,
+contrary to \eqref{eq:empty}.
+
+For $b=b_0-\delta$ the window has length $(v^2-u^2)/\delta^2$
+in $a$, and $\kappa=a+b/2+O(1/a)$ is increasing. Count only
+$a\ge A$ for a fixed sufficiently large $A$ in this case.
+Letting $\epsilon\downarrow0$ gives the two equivalents.
+\end{proof}

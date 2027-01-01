@@ -1,0 +1,124 @@
+\section{The threshold for all larger intensities}\label{sec:away}
+
+To make the limit theorem uniform, we give a shorter construction
+for $b$ in any compact subinterval of $(b_0,\infty)$. It also
+explains the constant $b_0$ by a perturbation of the law of $J$.
+The perturbation transfers probability between the upper and lower
+halves of the large count distribution. Its first moment must vanish
+to allow the crossing equations to hold to leading order.
+
+\begin{lemma}\label{lem:tilt}
+For $b>b_0$ there is a finitely supported sequence $h$ such that
+\[
+ h_0=r_0,\qquad \sum_j h_j=\sum_j jh_j=0,\qquad
+ |h_j|<r_j\quad(j\ge1),\qquad
+ d_j:=\sum_{k=0}^j h_k\le0\quad(j\ge1).
+\]
+The strict inequalities can be taken uniform on the finite support
+locally in $b$.
+\end{lemma}
+\begin{proof}
+For $b>2$ take $h=r_0(1,-2,1,0,\ldots)$.
+For $b_0<b\le2$ observe that
+\[
+    \sum_{j\ge3}(j-2)r_j=b-2+2r_0+r_1>(2-b)r_0 ,
+\]
+where the strict inequality is $2B(b)>0$. Choose a small $\xi>0$
+and a finite collection $0\le h_j<r_j$ for $j\ge3$ with
+$\sum_{j\ge3}(j-2)h_j=(2-b+\xi)r_0$.
+Take $h_2=r_0-\sum_{j\ge3}(j-1)h_j$ and
+$h_1=-(b-\xi)r_0$. These choices give the two zero sums and
+\[
+   (2b-3-2\xi)r_0\le h_2\le(b-1-\xi)r_0 .
+\]
+Both bounds are strictly inside $(-r_2,r_2)$ for sufficiently
+small $\xi$, since $b>b_0>1.28$. The partial sums have the stated
+sign by $d_1<0$ and nonnegativity of $h_j$ for $j\ge3$.
+For local uniformity, keep $h_j/r_0$ fixed as $b$ varies in a
+small neighborhood of the chosen value. This preserves the
+equalities and the required inequalities.
+\end{proof}
+
+\begin{proposition}\label{prop:compact}
+On each compact subinterval of $b>b_0$, splitting is possible
+for all sufficiently large $a$, uniformly in $b$.
+\end{proposition}
+\begin{proof}
+Work locally in $b$ as in Lemma~\ref{lem:tilt}. Take $\epsilon>0$
+so small that $r_j+s h_j>0$ for $j\ge1$ and
+$-1\le s\le1+\epsilon$, with uniform slack on the finite support.
+Require also $(2+\epsilon)e^{-b}<1$. Choose Lipschitz functions
+$f,g$ with values in $[0,1]$. For constants $T$ large and
+$\delta>0$ small, let $f$ equal one on $[-T,-3\delta]$
+and vanish outside $[-T-1,-2\delta]$. Let $g$ vanish to the
+left of $-2\delta$ and equal one on $[-\delta,\infty)$.
+Use linear interpolation. Put $z_i=(i-a)/\sqrt a$ and set
+\[
+     s_i=u f(z_i)-g(z_i),\qquad
+     u=\frac{\sum_i q_i g(z_i)}{\sum_i q_i f(z_i)},\qquad
+     C_i=q_i s_i .
+\]
+By the central limit theorem $u\le1+\epsilon$ for large $a$,
+on choosing $T$ large and $\delta$ small first. We have $C_0=0$
+and $\sum_i C_i=0$.
+
+With $d_{-1}=0$ use the table
+\begin{equation}\label{eq:tilt}
+            t_{ij}=q_i r_j+C_i d_j-C_{i+1}d_{j-1}.
+\end{equation}
+It preserves the row sums since $\sum d_j=0$ by the two moment
+identities, the column sums by the properties of $C$, and the
+antidiagonal sums by telescoping. The endpoints on the large
+side are $q_i r_0(1+s_i)$, vanishing for $i\ge a-\delta\sqrt a$.
+In the transition region $|i-a|\le(T+2)\sqrt a$ and $j\ge1$,
+\[
+          t_{ij}/q_i=r_j+s_i h_j+O(a^{-1/2}).
+\]
+This is positive by the uniform slack wherever a change is made.
+On the upper plateau the expression is
+$r_j-d_j+(a/(i+1))d_{j-1}$. For $j=1$ it is positive since
+$d_1\le0$. For $j\ge2$ and $i\ge a$ it is at least $r_j-h_j$.
+All lower rows outside the transition are unchanged.
+
+The table still has product entries in its first five rows.
+Apply the transposed change \eqref{eq:trade} with cutoff three,
+then \eqref{eq:single} with $h=2$, multiplying both by
+$e^{-(a+b)}$ to return to probabilities. The transposed condition
+\eqref{eq:tailtest} holds since $b$ is bounded away from zero and
+infinity and $a\to\infty$. In the scaled units of
+Section~\ref{sec:counts}, cell $(1,2)$ has mass $ab^2/2-L_4(b)$
+before the singleton change, and $(2,0)$ has mass $a^2/2$.
+Both exceed $b$ for large $a$. Only rows zero, one and two have
+changed, all singletons go to $A$, and only columns two and three
+can have partial endpoints.
+
+For $i\le a/4$ the cost bound of Section~\ref{sec:complete}
+applies. For $i>a/4$ with a positive endpoint, $\rho_i$ is bounded
+away from one: on product rows use $(1+b/a)^{-i}$, and in the
+transition region use $(2+\epsilon)e^{-b+o(1)}$. Further,
+$p_i/q_i\le\exp(-b\delta/\sqrt a)$ since $i<a-\delta\sqrt a$.
+Thus the exponentially small trial failure probabilities are
+absorbed on each row separately. Use \eqref{eq:shortcost} for
+the two column trials. This proves the claim locally, and a
+finite subcover gives uniformity.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:limit}]
+Necessity holds at all intensities by Proposition~\ref{prop:necessary}.
+Section~\ref{sec:complete} proves sufficiency in some neighborhood
+of $b_0$ when $a$ is large. In this neighborhood
+\eqref{eq:saw} and \eqref{eq:gap} give $V>0$ for $b\ge b_0$,
+including $b=b_0$, since the first correction is uniformly
+positive there. Below $b_0-\epsilon$, for each fixed $\epsilon>0$,
+$V\le D<0$ uniformly for large $a$. For $b$ in any compact
+interval strictly above $b_0$ apply Proposition~\ref{prop:compact}.
+
+It remains to handle $b\ge4$. If $b\ge3\sqrt a$, apply
+Theorem~\ref{thm:large}. Otherwise divide $[0,1]$ into
+$m=\lfloor b/2\rfloor$ intervals of equal length. On rescaling
+each interval the intensities become $a/m,b/m$, where
+$2\le b/m\le4$ and $a/m\ge2\sqrt a/3$. Apply
+Proposition~\ref{prop:compact} on each interval. The input
+restrictions are independent, so the outputs on each side together
+form the required Poisson process.
+\end{proof}

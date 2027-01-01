@@ -1,0 +1,101 @@
+\section{Realization on a compact space}\label{sec:realize}
+
+\begin{theorem}\label{thm:compact}
+Let $(S,\nu,K)$ admit the statistic on $m$ coordinates in
+Section~\ref{sec:cut}. Under \eqref{eq:scale} there is a
+$K$-equivariant deterministic splitting of $\PP((a+b)\nu)$
+into processes of laws $\PP(a\nu)$ and $\PP(b\nu)$.
+It sends all inputs of size at most $m$ to $A$. The event of
+sending the whole input to $A$ on $m+1$ independent points
+has constant conditional probability strictly less than one given
+any $m$ of the points.
+\end{theorem}
+
+\begin{proof}
+Use Lemma~\ref{lem:table}. At input size $n$, the desired event
+of sending all points to $A$ has probability $u_n/P_n$.
+Write $E_n$ for its actual support. Write $F_n$ for the analogous
+event for $B$. We construct these sets and the splitting recursively
+in increasing $n$. For $n\le m$ the rule is already specified.
+The empty configuration gives two empty outputs.
+
+A cell $(i,j)$ is proper if $i,j>0$. Call a decision ordinary
+if its two outputs have, separately, the laws of unordered
+independent points of the indicated sizes. We first describe
+random choices on a labelled sample. Uniform subsets and orders
+in this description can equivalently be drawn from any ordering
+of the same points. Thus all the probabilities can be expressed
+as invariant Borel functions on $C_n$.
+
+At $n>m$ choose the two endpoints with constant probabilities
+$u_n/P_n,v_n/P_n$, and a proper cell $(i,j)$ with probability
+$t_{ij}/P_n$ for each $i+j=n$. In each proper cell make the
+following reservations.
+\begin{itemize}[leftmargin=1.6em]
+\item If $0<u_i<P_i$, reserve the fraction $P_i/(Q_i-u_i)$
+for a trial on side $A$.
+\item If $0<v_j<P_j$, reserve the fraction $P_j/(R_j-v_j)$
+for a trial on side $B$.
+\end{itemize}
+Each fraction is less than $1/2$ by Lemma~\ref{lem:table}(ii).
+On the unused fraction choose an ordinary uniform subset.
+
+In an $A$ trial, choose a uniform subset of size $i$. If its
+configuration lies outside $E_i$, give it to $A$ and its complement
+to $B$. Otherwise split this tested subset between the two sides,
+keeping the final sizes $(i,j)$. For instance send all but one
+of its points to $A$, and one of the $j$ other points to $A$,
+choosing these roles uniformly. We have $i>m$, so neither side
+sees the full tested subset in this case. By induction the event
+$E_i$ has conditional probability $u_i/P_i$ given any proper
+subset of those $i$ points. Hence the failed trial is ordinary.
+On success the complement is uniform by independence. The $B$
+trial uses $F_j$ in exactly the same way.
+
+For this input size combine the probabilities for each of the
+finitely many final assignments. Apply Lemma~\ref{lem:purify}
+on $C_n$ and extend by relabelling. On the exceptional set take
+the whole configuration for $A$. The resulting actual endpoint
+events $E_n,F_n$ have the claimed constant conditional probabilities
+given any proper subset. For each proper assignment, the full
+positions on either side are a test of a proper subset, so their
+marginal contributions agree with the randomized description.
+The outcome used by the deterministic rule need only specify the
+final subset. There is no requirement to reproduce the joint law
+of the two outputs or any of the auxiliary trials.
+
+It remains to sum these contributions. Denote by $\nu_i$ the
+law of $i$ unordered independent $\nu$-points. For $0<u_i<P_i$
+the endpoint contributes density $P_i\ind_{E_i}$ on side $A$
+relative to $\nu_i$. Trials for this row use total mass
+\[
+             \sum_{j>0}t_{ij}\frac{P_i}{Q_i-u_i}=P_i .
+\]
+The accepted candidates contribute density $P_i\ind_{E_i^c}$.
+Every other contribution to the row is uniform. Thus the density
+is exactly $Q_i$. If $u_i=0$ or $P_i$, the endpoint density is
+already constant. The column argument is identical. The two
+zero counts follow directly from \eqref{eq:sums}.
+
+All operations are Borel on each count stratum, and the assignments
+are $K$-equivariant on every input. The last assertion follows from
+$u_{m+1}<P_{m+1}$ and the conditional probability just proved.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:window}]
+Use $S=H$ with normalized Haar measure, and $K=H$ acting on the
+left. With $a=\alpha\lambda(H)$ and $b=\beta\lambda(H)$ we have
+$b\ge3\sqrt a$ by \eqref{eq:volume}. Taking $m=2$ satisfies
+\eqref{eq:scale}. Transport the same rule to each left coset.
+The choice of coset representative does not matter, by
+$H$-equivariance. There are countably many cosets, and each
+compact set meets only finitely many. The resulting rule is Borel
+and $G$-equivariant. The inputs on the cosets are independent.
+For each output, combining its independent restrictions gives the
+required Poisson law on $G$.
+
+For any compact set $C$, the input on $CH$ determines the output
+on $C$. With $C$ the closed unit ball at the identity, $CH$ is
+compact and hence inside a ball of deterministic finite radius.
+Left translation gives the same bound at every center.
+\end{proof}

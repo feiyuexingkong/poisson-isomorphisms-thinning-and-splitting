@@ -1,0 +1,127 @@
+\section{Sharp window bounds for the construction}\label{sec:radius}
+
+All constants in this section may depend on $r,s,d$. We first
+control the part of the forward map acting on $(X,Y)$. Heights
+are uniform conditionally on the public data of $Y$. In
+particular the chance that a site in $B_2$ survives level $k$
+is at most $q_k$, since there is at most one such site.
+
+\subsection{Upper bound}
+
+Take $R$ large and $K$ such that $4^K\le R<4^{K+1}$. Pay
+$q_{K+1}$ for a site in $B_2$ reaching level $K+1$. If there
+is a site in $B_2$ with last level $k\le K$, define
+\[
+       a_j=\frac R{100}\,2^{j-k}\quad (0\le j\le k),
+       \qquad u=R^d q_k .
+\]
+Use the following certificate for this $k$. For each $j\le k$
+cover $B_R$ by a deterministic net of mesh $a_j/4$ and require
+a level-$j$ site within $a_j/2$ of each net point. Nets can be
+chosen inside $B_R$ with at most $C 2^{d(k-j)}$ points.
+The certificate checks only finitely many local tests. In
+particular $a_0\ge\sqrt R/100$.
+
+At level $j$ every point of $B_R$ is now within $a_j$ of a
+level-$j$ site. For any such site centered in $B_{R/2}$ the
+sphere of radius $2a_j$ certifies its Voronoi cell. All its
+children at the preceding level are within $2a_j$, and all
+comparisons needed for the cell are within $4a_j$ of its
+center. Recursing from a site in $B_2$ stays inside $B_{R/2}$,
+since $\sum_{j=0}^k 4a_j<R/10$. This controls the entire
+descendant tree, regardless of its branching. It includes the
+leaf cells and all the data from $X$. The fixed cost of
+recognizing sites fits inside $B_{2R}$. In the absence of a
+site in $B_2$ the output in $B_1$ is unchanged.
+
+For a specified net point the probability of a failed test
+\emph{and} a site in $B_2$ reaching level $k$ is bounded by
+\[
+       C q_k\exp(-c q_j a_j^d).
+\]
+Indeed one can make the independent trials for
+\eqref{eq:holes} after discarding those meeting $B_{100}$.
+There are still at least $c_0a_j^d$ trials for all large $R$,
+and they are independent of all data used by the central
+site test, including its height. The net is deterministic for
+each $R,k,j$. With $\ell=k-j$ we have
+$q_j a_j^d=100^{-d}u2^{d\ell}$. Summing over the nets costs
+at most
+\[
+       C q_k\sum_{\ell=0}^k
+             2^{d\ell}\exp(-cu2^{d\ell}) \le C' q_k u^{-2}.
+\]
+Here $e^{-t}\le 2/t^2$ for $t>0$. Thus the failure probability
+is at most
+\begin{equation}\label{eq:sum}
+       q_{K+1}+C R^{-2d}\sum_{k=0}^K4^{dk}
+                      \le C'R^{-d}.
+\end{equation}
+The locally checked covering event for $\Psi_s$ determines
+$(X,Y)$ on $B_{2R}$ from $X^0$ on $B_{4R}$ except at cost
+$C\exp(-cR^d)$. Test both stages at dyadic scales and take
+$W$ to be four times the first successful scale, or infinity
+if none succeeds. Each success is a Borel sufficient certificate
+for all completions. The last available dyadic test gives
+$\Pr(W>R)\le C R^{-d}$ after changing constants. Evaluating
+the map on the input completed by the empty configuration
+outside $B_R$ proves $e_R(F_s,r)\le\Pr(W>R)$.
+
+\subsection{A swap of two distant allocations}
+
+Choose $k$ by $4^{k-1}<R\le4^k$, so $q_k$ is comparable to
+$R^{-d}$. Fix a unit vector $e$ and use two test regions
+\[
+                 A_\pm=B(\pm4Re,R/4).
+\]
+There is a probability bounded below uniformly in large $R$
+that there is a site $y$ in $B_{1/2}$ and at least $c_1R^d$
+sites in each test region, before looking at heights. Indeed
+the first event has positive probability. The latter two have
+probabilities tending to one by the independent local trials
+with $q=1$. Separation bounds the number $N$ of sites in
+$B_{12R}$ by $C_1R^d$.
+
+Given these public data, require $y$ to survive level $k$.
+In each $A_\pm$ require precisely one site $y_\pm$ with height
+in $[q_k,q_{k-1})$. Require all remaining sites of $B_{12R}$
+to have height at least $q_{k-1}$. Writing $n_\pm$ for the
+numbers in the test regions, the conditional probability is
+\[
+       q_k n_+ n_- (q_{k-1}-q_k)^2
+                        (1-q_{k-1})^{N-3} \ge c_2 R^{-d}.
+\]
+The last factor is bounded below since $Nq_{k-1}$ is bounded
+and $q_{k-1}\to0$. Denote the resulting geometry event by $A$.
+Both $y_+$ and $y_-$ are then children of $y$ at level $k$.
+They are closer to $y$ than to any site outside $B_{12R}$.
+
+Conditionally on $Y$, on $A$ interchange by translation the
+restrictions of $X$ to $B(y_+,1)$ and $B(y_-,1)$, leaving
+the rest fixed. Off $A$ do nothing. The resulting $\widetilde X$
+still has conditional law $\PP_r$ and agrees with $X$ in
+$B_{2R}$. Both unit balls are in the corresponding leaves and
+hence in the two different child regions. With a fixed positive
+conditional probability their counts differ, for example by
+being zero and one. The swap then preserves the parent count
+and changes the child counts. If the local outputs in $B_1$
+agreed, the whole small ball about $y$ would have the same
+occupant. Its code, together with the unchanged geometry, would
+give the same allocation word. At the common parent count
+this would give the same child counts, a contradiction. Both
+samples lie in the required full-measure domains almost surely.
+The probability that the local outputs differ is therefore at
+least $c_3R^{-d}$.
+
+Finally apply $\Psi_s^{-1}$ to $(X,Y)$ and $(\widetilde X,Y)$.
+The resulting two original inputs both have law $\PP_r$.
+Their restrictions to $B_R$ agree except with probability
+$C\exp(-cR^d)$ by the inverse covering test. When these inputs
+agree on $B_R$ and their unit-ball outputs differ, any one
+predictor must err on at least one of the two samples. Hence
+\[
+             2 e_R(F_s,r)\ge c_3 R^{-d}-C\exp(-cR^d).
+\]
+This proves Theorem~\ref{thm:radius}. The argument compares
+two samples with the correct marginal laws, so null-set
+modifications cannot improve this bound.

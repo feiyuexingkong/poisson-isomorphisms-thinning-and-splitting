@@ -1,0 +1,86 @@
+\section{The data on a hierarchy}\label{sec:tree}
+
+For now condition on a geometric structure $\mathcal H$, independent
+of $X$. Its level-zero cells $C_i$ form a countable partition of
+$\R^d$ into bounded Borel sets of positive volumes $v_i$. Each has
+a specified Euclidean frame. At level $k+1$ finitely many level-$k$
+cells are grouped into a parent. A parent may have one child. Its
+region is the union of the children's regions. Children are ordered.
+We use $C_u$ and $v_u$ also for higher nodes. For every leaf $i$
+the volumes of its successive ancestors tend to infinity.
+No requirement that two given leaves eventually have a common
+ancestor will be needed.
+
+The conditional data, in addition to $X$, are independent uniform
+variables $W_u$, one per leaf and one per node with at least two
+children. They are independent of $X$. Our encoder replaces these
+data by independent uniforms $E_u$ at precisely the same nodes.
+Write $N_u=X(C_u)$. At any fixed level $k$ the totals are independent
+Poisson variables of means $rv_u$. Conditional on $N_u=n$, a node
+with children $u_1,\ldots,u_l$ has child counts of law
+\begin{equation}\label{eq:multi}
+      \mathrm{Multinomial}\big(n;v_{u_1}/v_u,\ldots,v_{u_l}/v_u\big).
+\end{equation}
+
+\subsection{Recording a finite list and an infinite continuation}
+
+We use Borel isomorphisms modulo null sets throughout. In particular
+a uniform variable can be split reversibly into a uniform choice
+from $b$ possibilities and an independent uniform remainder using
+the integer and fractional parts of $bW$. We also identify a uniform
+variable reversibly with an infinite iid list from a nonatomic law,
+or from a finite probability vector with at least two positive entries.
+In the latter case the law on infinite lists is nonatomic.
+
+These choices can all be made Borel in the parameters. For clarity,
+embed the space of infinite lists by a fixed Borel injection into
+$[0,1]$. Use the distribution function of the image to encode the
+list and the generalized inverse to recover it. The image law is
+nonatomic. Its distribution function is measurable in the parameters
+by integration of indicators against a probability kernel. The
+inverse uses infima over rational endpoints. The Borel inverse of
+the injection and fixed defaults outside the conull domains finish
+the construction. For point lists we first put the cell in its
+specified frame and use normalized Lebesgue measure there.
+All geometric parameters below are Borel, including the volumes
+by integration. Null exceptions can be discarded simultaneously
+for countably many nodes at any fixed intensity.
+
+\paragraph{Leaf.}
+Given $N_i=n$, order the $n$ points by a Borel injection in the
+cell frame. Use $W_i$ to choose a uniform permutation of this order
+and to append an independent infinite list of uniform points in
+the cell. The resulting list $L_i$ is iid uniform there, with
+a law independent of $n$. Record this list as $E_i$. Given $E_i$
+and $n$ we recover both the unordered configuration and $W_i$.
+Indeed the first $n$ entries give the configuration and its
+permutation, and the tail gives the uniform remainder.
+
+\paragraph{Branch.}
+If $u$ has $l\ge2$ children and counts $n_1,\ldots,n_l$ with
+sum $n$, use $W_u$ to choose uniformly one of the
+$n!/\prod_j n_j!$ words with those multiplicities. Append an
+independent infinite word with iid letters of probabilities
+$v_{u_j}/v_u$, using the uniform remainder. By \eqref{eq:multi},
+conditional on $n$, the resulting word $L_u$ is iid with those
+probabilities. Encode it by $E_u$. Given $E_u$ and $n$ we recover
+the child counts from the first $n$ letters. Their order among
+the possible words and the remaining letters recover $W_u$.
+For a single child the word is constant and no uniform is used.
+
+\begin{lemma}\label{lem:iid}
+Conditional on $\mathcal H$, the $E_u$ are independent uniforms.
+For each node $u$ all the records in its descendant tree, including
+its own, are jointly independent of $N_u$.
+\end{lemma}
+\begin{proof}
+At a leaf this was just proved. Conditional on the child counts,
+all records at and below the children are independent uniforms
+by induction and independence on disjoint regions. Their joint
+law does not depend on those counts. The new word uses only
+the child counts and a fresh independent uniform. Its conditional
+law given the parent total does not depend on that total.
+This proves the assertion on a tree of any finite height. Any
+finite list of nodes lies in a disjoint union of such trees, by
+going to the largest level in the list.
+\end{proof}

@@ -1,0 +1,199 @@
+\section{An isometry-equivariant realization}\label{sec:geometry}
+
+We give the local details of the product step so that the same
+description works in both estimates on the coding radius.
+The role of a site is the role of a special globe in
+Soo and Wilkens~\cite{SW}. We use isolated points next to small
+clusters. The clusters also supply coordinate frames.
+
+\subsection{Sites, frames and independent uniforms}
+
+Set $\delta=1/4$ and $m=\max(3,d+1)$. Given a locally finite
+simple configuration $\xi$, let $D$ consist of points having
+another point of $\xi$ at distance less than one. In $D$ take
+clusters $A$ of exactly $m$ points of diameter less than $1/4$
+with every point of $D\setminus A$ at distance greater than $40$
+from $A$. Require distinct pair distances. Order the points
+$p_0,\ldots,p_{m-1}$ by the lexicographic order of their sorted
+lists of distances to the other points. These lists are distinct
+since two different vertices share only one incident edge.
+Require $p_1-p_0,\ldots,p_d-p_0$ to be linearly independent.
+Gram--Schmidt in this order gives an orthonormal frame with first
+vector $e_1(A)$. The candidate center is $y=p_0+5e_1(A)$.
+All tests are invariant under isometries and the frame transforms
+under reflections as well as rotations.
+
+Different clusters are disjoint and their centers are more than
+$30$ apart. Use $y$ as a site when $B(y,3)$ has exactly one
+point $z_y$, which must lie in $B(y,\delta)$. This point is
+isolated at distance greater than one. Deleting it or moving it
+anywhere within $B(y,\delta)$ leaves $D$ unchanged. All candidate
+centers and frames therefore stay fixed, as does the status
+of every other site. The centers, frames, site tests and their
+occupants in any region are determined within a fixed enlargement
+of that region, say by $60$.
+
+Call the list of sites with their frames and the configuration
+with their occupants erased the public data. For a Poisson
+process of any positive intensity, conditionally on these data,
+the $z_y$ are independent and uniform in their respective small
+balls. Here are details accounting for the random locations of
+the balls. For any nonnegative Borel $g$ and intensity $a$,
+\begin{equation}\label{eq:insert}
+ \E\sum_{z\in\xi}g(z,\xi-\delta_z)
+       =a\int_{\R^d}\E g(z,\xi)\,dz .
+\end{equation}
+For $z$ restricted to a bounded box, condition on the exterior process
+and on the count $n$ in the box. Integrate one of the $n$ iid
+locations and use $n\Pr(N=n)=a\vol(\text{box})\Pr(N=n-1)$.
+Exhaustion gives \eqref{eq:insert}.
+
+If the point removed on the left is a selected occupant,
+the configuration on the right has the same candidate $y$
+and an empty $B(y,3)$. Conversely, inserting any $z\in B(y,\delta)$
+at such a candidate makes it a site without changing the other
+sites or their occupants. Indeed all other points are then
+farther than one from $z$. Thus the domain of integration for
+this candidate is the entire small ball. The public data after
+insertion, the selected center and every other occupant are
+constant over that ball. Applying \eqref{eq:insert} with an
+arbitrary nonnegative test of these variables and a test of $z$
+replaces the latter test by its uniform average in the ball.
+This proves the conditional assertion for any site selected from
+the public data. Enumerate the sites measurably for this argument
+and iterate over finite sublists to obtain independence.
+
+In the frame at $y$, code $z_y-y$ reversibly by a uniform $U_y$
+as in Section~\ref{sec:tree}. Given the public data, the $U_y$
+are iid. The probability that a site occurs in a prescribed ball
+of radius $1/2$ is positive. To see this, choose a small generic
+cluster obeying the strict tests, translate so that its center
+is at the desired location, and place one more point very close
+to this center. Require one point in each of sufficiently small
+disjoint neighborhoods and no others in the surrounding ball
+of radius $100$. Strict inequalities persist under these
+perturbations.
+
+\subsection{Local covering and the product isomorphism}
+
+Retain a site if $U_y<q$, where $0<q\le1$. For constants
+depending on the input intensity and dimension,
+\begin{equation}\label{eq:holes}
+ \Pr\bigl(B(x,t)\text{ contains no retained site}\bigr)
+       \le C\exp(-cqt^d).
+\end{equation}
+For large $t$, pack at least $c_0t^d$ balls of radius $100$
+inside this ball. Their central balls of radius $1/2$ have
+independent success events, each of probability $p q$, where
+$p>0$ is the site probability above. This argument works
+unchanged for any independent uniform coordinate split from $U_y$.
+
+Voronoi cells of the retained sites are almost surely bounded
+and admit finite certificates. If every point on the sphere
+of radius $b$ about $y$ has a competitor at distance less than
+$b$, follow a segment from $y$ to see that the cell lies inside
+that sphere. Only sites within $2b$ can affect it. Strict coverage
+by a finite list is a Borel test by compactness. To see that a
+certificate exists at all sites, cover $B_R$ by a net of mesh
+$R/100$ and apply \eqref{eq:holes} at its bounded number of centers.
+Except with probability $C\exp(-cqR^d)$, every point of $B_R$
+is within $R/40$ of a retained site. This certifies every cell
+centered in $B_{R/2}$, using the sphere of radius $R/10$.
+Use integer $R$ tending to infinity. Ties have zero volume.
+For the product step use open Voronoi cells, omitting the
+bisectors. The generated processes charge no boundary almost surely.
+
+To construct \eqref{eq:adjoin}, take all sites of $X^0$. In
+the site's frame, replace its uniform by a pair consisting of
+a fresh uniform and a Poisson process of intensity $s$ on its
+Voronoi cell. Use a Borel isomorphism modulo null sets for this
+law, which is diffuse because of the uniform coordinate.
+The law is a Borel kernel in the cell. For example, mix the
+laws of iid uniform locations by a Poisson count of mean
+$s$ times its volume. The kernel coding argument in
+Section~\ref{sec:tree} applies. Return the first coordinate to
+the small ball as a replacement occupant and combine the cell
+processes into $Y$. Call the replaced configuration $X$.
+Conditionally on the public data the replacement uniforms have
+their original product law and are independent of $Y$, whose
+conditional law is $\PP_s$. The public data are unchanged and
+the operation inverts cell by cell. It uses $s$ alone.
+
+We record a quantitative locality property. Except on an event
+of probability at most $C\exp(-cR^d)$, the product map on $B_R$
+is determined by the original process on $B_{2R}$. The reverse
+statement holds under the product law. Indeed, on the covering
+event above at scale $2R$ (with a finer fixed mesh if necessary),
+every cell meeting $B_{R+1}$ has its center in $B_{5R/4}$ and
+is certified within $B_{3R/2}$. This leaves room for all the
+fixed neighborhoods used to recognize sites. The same test on
+$X$ suffices in the inverse direction.
+
+\subsection{The nested partition and the forward map}
+
+Now form sites from $Y$ and split each $U_y$ reversibly into
+independent uniforms $(H_y,T_y)$. The public data with all
+$H_y$ adjoined form the geometry $\HH$. The $T_y$ remain iid
+uniforms, independent of $X$. For $k=0,1,\ldots$ let
+\[
+             q_k=4^{-dk},\qquad \mathcal S_k=\{y:H_y<q_k\}.
+\]
+Every site survives only finitely many levels almost surely.
+The leaves are the Voronoi cells of $\mathcal S_0$. Break ties
+by smaller height $H_y$, almost surely distinct. Assign each
+site of $\mathcal S_j$ to its nearest site of $\mathcal S_{j+1}$
+by the same convention. A surviving site is assigned to itself.
+Children are ordered by height. The region of a higher node
+is the union of its descendant leaves. Higher Voronoi cells are
+used only to identify the children.
+
+The covering argument holds simultaneously at all levels.
+Hence there are finitely many children at each node, determined
+by a bounded search. Every leaf contains the unit ball about
+its site. Along an ancestral path the finite sets of descendant
+leaves are nested. If their sizes were bounded, they would
+stabilize. Each ancestor is hosted by a site in this finite set,
+yet every one of those sites eventually disappears. This proves
+divergence of the ancestral volumes.
+
+Each site hosts a leaf and finitely many nodes with at least
+two children. In increasing level order split $T_y$ reversibly
+into that many independent uniforms, one for each record,
+including the leaf. The number depends only on $\HH$. Apply
+the encoder of Section~\ref{sec:tree}. Recombine all its records
+at $y$ to give $T'_y$, recombine $(H_y,T'_y)$ into $U'_y$,
+and place the corresponding occupant back inside the small ball.
+Leave all other points of $Y$ fixed. By Lemma~\ref{lem:iid},
+conditionally on $\HH$ the $T'_y$ have exactly the original
+product law. Thus the result $Y'$ has law $\PP_s$.
+The public data and the heights are recovered from $Y'$.
+Sections~\ref{sec:couple} and~\ref{sec:inverse} supply the inverse
+of \eqref{eq:absorb} at each $r$.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:main}]
+Set $F_s(X^0)=Y'$. To compute its restriction to a bounded
+window, only sites within distance $\delta$ of that window can
+move relevant points. Each hosts finitely many records. For each
+one, finite recursion identifies its descendants, their regions
+and the required counts and positions. Nothing at a node
+requires the records of its ancestors. All searches terminate
+almost surely. The construction uses only local recognition,
+Borel operations on finite sets and lists, integration for cell
+volumes and the Borel codes above. The frames make the rule
+isometry-equivariant. The local product map has the same
+properties, so composition preserves finite determination.
+
+Here and below, use local defaults on exceptional inputs.
+Leave an occupant in place if its computation has no certificate
+or a local test fails. For the product step put no new points
+in an uncertified cell. Only finitely many Voronoi cells of a
+nonempty locally finite set meet a compact set, by comparison
+with any one center. If there are no sites, the added process
+is empty. Use a fixed Borel tie rule if heights coincide and
+reject any malformed local replacement. These conventions give
+locally finite outputs on all inputs. A completed computation
+uses only its own finite certificates, so arbitrary changes
+outside the witnessing window cannot invalidate it. The inverse
+formulas, with a default if they fail to give a configuration,
+are jointly Borel in $r$ and the output.
+\end{proof}

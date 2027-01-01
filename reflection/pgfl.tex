@@ -1,0 +1,66 @@
+\section{Identifying the target process}\label{sec:pgfl}
+
+\begin{proposition}\label{prop:pgfl}
+Let \(a>0\) and \(X\) have law \(\mathcal R(\operatorname{Exp}(a))\).
+For \(s\in\mathbb R\), \(T\ge0\) and any measurable
+\(g:[0,T]\to[0,1]\),
+\begin{equation}\label{eq:pgfl}
+  \mathbb E\prod_{t\in X\cap(s,s+T]}g(t-s)
+  =\exp\!\left(-a\int_0^T(1-g(v))\,dv\right).
+\end{equation}
+In particular \(X\) is a homogeneous Poisson process of intensity \(a\).
+\end{proposition}
+
+\begin{proof}
+By stationarity it suffices to take \(s=0\).
+Write \(W\) for the waiting time to the first point strictly to the right
+of zero and \(Y\) for the sequence of complete gaps following that point.
+Let \(Q\) be the product law of independent \(\operatorname{Exp}(a)\)
+variables indexed by the positive integers. In the stationary suspension
+the gap of length \(x\) containing zero is integrated over all phases
+\(0\le r<x\), with normalizing factor \(a\), the reciprocal mean.
+Thus for nonnegative measurable \(f\) and \(H\),
+\begin{align*}
+  \mathbb E[f(W)H(Y)]
+  &= a\int_0^\infty a e^{-ax}\int_0^x f(x-r)\,dr\,dx
+     \int H\,dQ\\
+  &= \int_0^\infty f(w)\,a e^{-aw}\,dw\int H\,dQ .
+\end{align*}
+The second equality follows by integrating first over \(x>w\).
+Hence \(W\) and the successive gaps in \(Y\) are independent with the
+same exponential law. Denote these waits by \(Z_1,Z_2,\ldots\) and set
+\(S_0=0\), \(S_n=\sum_{j=1}^n Z_j\).
+
+Extend \(g\) by one past \(T\). For \(u\ge0\) put
+\[
+  B(u)=\exp\!\left(-a\int_u^T(1-g(v))\,dv\right).
+\]
+Then \(B(u)=1\) for \(u\ge T\). For \(x\ge0\),
+\[
+  e^{-ax}B(u+x)=B(u)\exp\!\left(-a\int_0^x g(u+v)\,dv\right).
+\]
+The right side is absolutely continuous on compact intervals.
+Its derivative is \(-a g(u+x)e^{-ax}B(u+x)\) almost everywhere.
+Integrating from zero to \(T\) and adding the tail \(e^{-aT}\) gives
+\[
+  B(u)=\int_0^\infty a e^{-ax}g(u+x)B(u+x)\,dx .
+\]
+By independence, iteration yields
+\[
+  B(0)=\mathbb E\left[B(S_n)\prod_{j=1}^n g(S_j)\right].
+\]
+Almost surely \(S_n\to\infty\), so the expression inside the expectation
+eventually equals the product in \eqref{eq:pgfl}. It lies in \([0,1]\),
+and bounded convergence proves the formula.
+
+Finally, enclose disjoint bounded Borel sets \(A_1,\ldots,A_m\) in
+one interval \((s,s+T]\). Take \(g(v)=z_j\) on \(A_j-s\) and \(g(v)=1\)
+elsewhere, with \(0\le z_j\le1\) and the convention \(0^0=1\). For \(N_j=\#(X\cap A_j)\) we obtain
+\[
+  \mathbb E\prod_{j=1}^m z_j^{N_j}
+  =\prod_{j=1}^m\exp\!\bigl(a|A_j|(z_j-1)\bigr),
+\]
+where \(|A_j|\) denotes Lebesgue measure.
+Comparing power series coefficients gives independent Poisson counts
+with means \(a|A_j|\).
+\end{proof}

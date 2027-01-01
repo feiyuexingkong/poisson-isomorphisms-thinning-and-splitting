@@ -1,0 +1,103 @@
+\section{One forward map for every source}
+
+Let $\M$ denote the standard Borel space of locally finite simple
+point measures on $\R^d$, $d\ge1$, and $\PP_r$ the law of a
+homogeneous Poisson process of intensity $r$. The acting group
+consists of all Euclidean isometries. An isomorphism is an
+equivariant measure-space isomorphism modulo null sets. A map is
+\emph{finitary} at a law if almost surely its output on the unit ball
+is determined by the input in a ball of finite, possibly random,
+radius. We use the coding-window convention of Soo and
+Wilkens~\cite{SW}: once a window suffices at an input, all inputs
+agreeing in that window give the same local output.
+
+\begin{theorem}\label{thm:main}
+For every $s>0$ there is a single Borel map $F_s:\M\to\M$ such
+that for every $r>0$ it is a finitary isomorphism
+$(\M,\PP_r)\to(\M,\PP_s)$. There is a jointly Borel choice of
+inverse $G(r,\cdot)$ for $r>0$.
+\end{theorem}
+
+Soo and Wilkens~\cite[Section~4.4, Question~1]{SW} ask for
+one map for two prescribed distinct source intensities. Their
+Theorem~2 gives two finitary directions when the source is fixed.
+Their Proposition~4 gives a single finitary
+isomorphism with finitary inverse
+\begin{equation}\label{eq:adjoin}
+  \Psi_s:\quad \PP_r\ \longrightarrow\ \PP_r\otimes\PP_s
+              \qquad (r>0).
+\end{equation}
+The target on the right still has a component of intensity $r$.
+Holroyd, Lyons and Soo~\cite{HLS} already obtain a fixed target
+from every positive intensity by a finitary factor. Our task is
+to retain invertibility at each source while removing the dependence
+of the target law on the source. The direction in which finitary
+coding is asked for matters.
+
+\begin{theorem}\label{thm:negative}
+Let $F$ be any common finitary factor to the same law from two
+distinct positive intensities. A finitary inverse is impossible
+even at one of the two intensities. If $F$ works for every positive
+intensity, then for any bounded output window $C$ and bounded Borel
+input set $B$ of positive volume, under any $\PP_r$,
+\[
+   \Pr(X(B)=0\mid F(X)|_C)>0,\qquad
+   \Pr(X(B)>m\mid F(X)|_C)>0\quad (m=0,1,\ldots)
+\]
+almost surely.
+\end{theorem}
+
+Theorem~\ref{thm:main} gives isomorphisms in the sense of
+\cite[p.~3055]{SW}, with the forward map finitary as in
+\cite[p.~3056]{SW}. Theorem~\ref{thm:negative} answers the stronger
+variant requiring two finitary directions. The inverse in the
+first theorem can use the whole output and the specified source
+intensity. It cannot infer that intensity from an output whose
+law is always $\PP_s$.
+
+\subsection{How far forward coding looks}
+
+Write $B_R=B(0,R)$ and let $W$ be a sufficient radius for
+the output in $B_1$. For the common map in Theorem~\ref{thm:main}
+we can quantify both the size of $W$ and the cost of truncation.
+For $X^0\sim\PP_r$ put
+\[
+ e_R(F_s,r)=\inf_f\Pr\!\left(f(X^0|_{B_R})\ne F_s(X^0)|_{B_1}\right),
+\]
+where $f$ ranges over Borel predictors and equality is equality
+of point configurations. The predictor may use $r$.
+
+\begin{theorem}\label{thm:radius}
+The map $F_s$ can be chosen with a Borel sufficient radius $W$
+such that, for every $r>0$ and all sufficiently large $R$,
+\[
+       c R^{-d}\ \le\ e_R(F_s,r)\
+        \le\ \Pr(W>R)\ \le\ C R^{-d}.
+\]
+Here $0<c<C<\infty$ may depend on $d,r,s$.
+\end{theorem}
+
+Thus the construction has finite moments of the coding radius
+of every positive order below $d$. Every sufficient radius for
+this map, even after changes on a null set, has infinite $d$th
+moment. The lower bound concerns this map. We do not obtain an optimality result over
+all source-universal isomorphisms.
+
+\subsection{Reduction to a product}
+
+We give a local construction of \eqref{eq:adjoin} with quantitative
+control in both directions. Write $(X,Y)=\Psi_s(X^0)$. It remains
+to construct a common finitary isomorphism
+\begin{equation}\label{eq:absorb}
+             (X,Y)\sim\PP_r\otimes\PP_s
+                \ \longmapsto\ Y'\sim\PP_s .
+\end{equation}
+A part of $Y$ specifies a random nested partition of space and
+the rest supplies independent uniforms. At a merge, condition
+on the total. The allocation to children then has a multinomial
+law independent of $r$. We encode this allocation reversibly
+given the total. The only apparent loss is the count in ever
+larger cells. Section~\ref{sec:couple} shows why it can be recovered.
+The quantitative argument in Section~\ref{sec:radius} uses the
+fact that a single point can carry a record of the allocation
+among several distant children.

@@ -1,0 +1,139 @@
+\section{An exact count table at the threshold}\label{sec:critical}
+
+We prove the sufficient direction near $b_0$, including equality in
+\eqref{eq:criterion}. We work along an arbitrary sequence
+$a\to\infty$, $b\to b_0$ with $V\ge0$. This proves the assertion
+uniformly on some neighborhood of $b_0$ for all large $a$.
+Otherwise there would be counterexamples with $a\ge n$ and
+$|b-b_0|<1/n$.
+
+Write $X_i=t_{i1}$, $Y_i=t_{i2}$, $Z_i=t_{i3}$ and set entries
+with negative indices to zero. The construction has three steps.
+First we use exactly the compulsory singletons $X_i$ on rows $i>K$.
+The most distant input sizes must be treated separately because
+a bound of two on $J$ would eventually contradict the Poisson tails.
+Next we distribute the remaining column masses below $K$.
+Finally a local correction gives the exact input law.
+
+\subsection{Two changes of sign}
+
+Recall that $K$ is the last whole input for side $A$. The second
+cutoff is $H=\min\{h\ge0:\Delta_h>0\}$, where
+$\Delta_h=\Pr(N\ge h+2)-\Pr(I\ge h)$. By \eqref{eq:derivative},
+\begin{equation}\label{eq:convex}
+ \frac{\Delta_h}{q_h}=\frac{f_a(x)}x,\qquad
+ f_a(x)=\int_0^b e^{-t}(1+t/a)^{ax}\,dt-1-x,\qquad x=(h+1)/a .
+\end{equation}
+Indeed $\Delta_h=F_{h+1}-q_{h+1}-q_h$.
+The function $f_a$ is strictly convex, starts below zero and
+tends to infinity. It converges locally uniformly to
+$\int_0^{b_0}e^{(x-1)t}\,dt-1-x$, which is negative at $2$ and
+positive at $3$. Hence $2a<H<3a$ for large $a$, and
+\begin{equation}\label{eq:tailmargin}
+              \Delta_h\ge c_0 q_h/a\qquad(h\ge H+1)
+\end{equation}
+for some $c_0>0$. In fact the derivative at the zero is bounded
+below by the slope of the secant from $1$, and at $h=H+1$
+the argument is at least $1/a$ beyond the zero. By convexity
+the same bound after division by $x$ holds for larger $h$.
+We use no such margin at $H$.
+
+\subsection{The region where one or two points suffice}
+
+For $K<i<H$ set $X_i=-\Delta_i$, and put
+\begin{equation}\label{eq:middle}
+       Y_i=q_i+\Delta_i\quad(K\le i\le H-2),\qquad
+       Y_{H-1}=p_{H+1}.
+\end{equation}
+On these rows $Y_i$ is nonnegative: for $K\le i\le H-2$ use
+\eqref{eq:convex} and $x\ge1$ to bound the integral below by
+$b-o(1)>1$. For $K+2\le n\le H$ the identity
+$X_{n-1}+Y_{n-2}=p_n$ fills the antidiagonal exactly.
+Row $H-1$ has mass $\Delta_H$ still to allocate. Rows $K<i<H-1$
+are complete. Also
+\begin{equation}\label{eq:middlelimits}
+           Y_K/q_K\longrightarrow b_0-1,\qquad
+           X_{K+1}/q_{K+1}\longrightarrow 2-b_0 .
+\end{equation}
+
+\subsection{Closing the far tail without using a singleton}
+
+Put $M=\lfloor a/100\rfloor$. The remaining tail has row masses
+$\Delta_H$ at $H-1$ and $q_i$ at $i\ge H$, and input masses $p_n$
+at $n\ge H+2$. These have equal total mass. In this subsection
+we couple row $i$ and input $n$ and write $j=n-i$ for the column.
+
+\begin{lemma}\label{lem:far}
+The remaining tail has a coupling supported on $j\ge2$ whose
+column masses $m_j$ satisfy
+\[
+             m_j=r_j\ (j>M),\qquad
+             m_j=o(r_j)\ (2\le j\le M)
+\]
+uniformly over the indicated range.
+\end{lemma}
+\begin{proof}
+For $j>M$ reserve arbitrary amounts $0\le z_j\le r_j$ at row $H$
+and input $H+j$. We first check that the two residual laws can be
+coupled with $n\ge i+2$ for every such reservation.
+
+The reserved total is $o(q_H)$ by Stirling's formula, since
+$\sum_{j>M}r_j=\exp[-\Omega(a\log a)]$ whereas
+$q_{H+M}\ge e^{-C a}$. The input masses also suffice.
+Indeed $r_{M+1}=o(p_{H+M+1})$ and the successive ratios of
+$r_j/p_{H+j}$ are $b(H+j+1)/((a+b)(j+1))<1$ for $j>M$.
+For the shifted tail comparison at $h=H$ the two tails both lose
+the same mass. At $h\ge H+1$ the loss on the input side is at most
+\[
+           \sum_{j\ge\max(M+1,h+2-H)} r_j=o(q_h/a)
+\]
+uniformly. Up to $H+M$ this follows from the estimate at $H+M$.
+Thereafter the ratio of this bound to $q_h$ decreases, since
+its next value is at most $(h+1)b/[a(h+3-H)]$ times its present
+value. Now use \eqref{eq:tailmargin}. For $h<H$ the comparison is
+automatic. Thus matching the two residual laws in increasing
+quantile order gives $n\ge i+2$.
+
+Write $\widetilde r_j(z)$ for the column masses of this residual
+coupling. They satisfy
+\begin{equation}\label{eq:tiny}
+         \sup_{z,\,j\ge2}\widetilde r_j(z)/r_j\longrightarrow0.
+\end{equation}
+For each bounded $j$ use the exponentially small total tail mass.
+If $(i,i+j)$ has positive mass, the original input upper tail
+from $i+j$ must exceed the residual row tail from $i+1$, which is
+at least $q_{i+1}/2$. This follows by overlapping the quantile
+intervals from the top. Since $i\ge H-1$, successive input masses
+from $i+1$ decrease by factors of at most $0.6$. Thus
+\[
+       q_{i+1}/2<\Pr(N\ge i+j)
+          \le 3q_{i+1}e^{b(i+1)/a}(0.6)^{j-1}.
+\]
+For $j\ge20$ this implies $i\ge aj/4$, so
+$\widetilde r_j(z)\le\Pr(I\ge aj/4)\le(4e/j)^{aj/4}$.
+Dividing by $r_j\ge e^{-b}(b/j)^j$ proves \eqref{eq:tiny}
+uniformly, since $\log(j/(4e))/\log(j/b)$ is bounded below by
+a positive constant for $j\ge20$.
+
+There is a unique way to top up these large columns by the
+reservations, for this particular residual quantile coupling.
+Indeed \eqref{eq:tiny} shows that
+\[
+       T(z)_j=r_j-\widetilde r_j(z),\qquad j>M,
+\]
+maps $\prod_{j>M}[0,r_j]$ into itself. Give the box the complete
+metric $d(z,z')=\sup_{j>M}|z_j-z'_j|/r_j$. For $j>M$ the
+preceding estimate $i\ge aj/4$ rules out every $i\le H$ in
+the residual coupling. For $i>H$ the row interval in upper-tail
+quantile coordinates stays fixed. Both ends of the input interval
+at $i+j$ move by at most $\sum_{k\ge i+j-H}|z_k-z'_k|$.
+The change in their overlap is at most twice this. Summing over
+$i>H$ gives, with $s=b/(j+1)$,
+\[
+  \frac{|T(z)_j-T(z')_j|}{r_j}
+     \le 2d(z,z')\sum_{k>j}(k-j)\frac{r_k}{r_j}
+     \le \frac{2s}{(1-s)^2}\,d(z,z').
+\]
+This is a contraction uniformly in $j>M$ for large $a$.
+Iterate from zero and restore the limiting reservations.
+\end{proof}

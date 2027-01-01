@@ -1,0 +1,72 @@
+\section{An exact reduction to finitely many sizes}\label{sec:tail}
+Return to equal intensities and scale probabilities by $e^{2c}$.
+In Sections~\ref{sec:up} and~\ref{sec:low} we use a single fixed
+test coordinate for each size, as allowed by Lemma~\ref{lem:roles}.
+The multiple-key construction of Lemma~\ref{lem:group} is not
+needed here.
+Put $y=e^c$, $w_i=c^i/i!$ and $L_i=\sum_{j\ge i}w_j$.
+Thus $P_n=2^nw_n$ and $Q_i=R_i=yw_i$. Use either of the two regimes
+\[
+ \begin{array}{c|cc}
+   &r&N=4r\\ \hline
+   \log4\le c\le c_* &3&12\\
+   \log8\le c\le3 &4&16 .
+ \end{array}
+\]
+Our aim is to make both counts at least $r$ whenever the input
+has more than $N$ points. This reserves all the smaller output
+sizes for the finite part of the construction.
+
+\begin{lemma}\label{lem:tail}
+For all $n>N$ there is a simultaneous allocation of masses $P_n$
+to pairs $(i,j)$ with $i+j=n$ and $i,j\ge r$. The unfilled marginal
+demands are the same on both sides. They vanish for $i>N-r$, equal
+$Q_i$ for $i<r$, and for $r\le i\le N-r$ they are
+\begin{align}
+ D_i={}&w_i\sum_{j=0}^{N-i}w_j
+ -\ind_{\{i=r\}}\sum_{k<r}w_k(L_{N+1-r}+L_{N+1-k})\notag\\
+ &+\ind_{\{r<i\le2r\}}w_{2r-i}L_{N+1-r}
+ +\sum_{\substack{0\le k<r\\ i+2r-k>N}}w_k w_{i+r-k}.
+ \label{eq:finite}
+\end{align}
+Only terms with active indicators are evaluated. We use $D_i$
+also for the unfilled demands outside the displayed range.
+\end{lemma}
+\begin{proof}
+On each such antidiagonal start with $w_i w_j$ for $i,j\ge r$,
+zero elsewhere. For each $0\le k<r$, make the following changes
+and also their transposes.
+\[
+\begin{array}{c|l}
+       j & \text{change at }(i,j),\ i=n-j\\\hline
+       r & +w_k(w_i+w_{i+r-k})\\
+       2r-k & -w_k w_{i+r-k}
+\end{array}
+\]
+The two entries together restore $w_k w_{n-k}$, the missing mass
+at $(n-k,k)$. All changes on one side have $i>2r$, so those
+on the two sides are disjoint. For a subtraction we need
+\[
+  c^{r-k}\prod_{s=1}^{r-k}(i+s)\ \ge\ (2r-k)!/k!.
+\]
+It suffices to use $i=2r+1+k$ and $c=1.386$ or $2.079$,
+respectively. For instance the consecutive factors on the left
+are at least $(2r+2+k)c$, while the right side is a product
+of $r-k$ pairs. The pairs $(k+1,2r-k),\ldots,(r,r+1)$
+have product at most $r(r+1)$. For $(r,k)\ne(3,0)$ one has
+$(2r+2+k)c>r(r+1)$. For $(3,0)$ use $11^3>6!$.
+
+For $i>N-r$ the additions and subtractions in row $i$ together
+restore $\sum_{k<r}w_iw_k$, so the row is filled exactly.
+For $r\le i\le N-r$ the product entries on this row leave
+$w_i\sum_{j=0}^{N-i}w_j$. The transposed additions affect row $r$,
+and the transposed subtractions affect rows $r<i\le2r$.
+Summing them gives the second and third terms of \eqref{eq:finite}.
+The final term accounts for subtractions on the row with
+$j=2r-k>N-i$. This proves the formula.
+\end{proof}
+
+Use a uniform assignment given each pair of counts in the tail,
+implemented by Lemma~\ref{lem:roles}. Both marginals then have uniform
+positions conditional on their counts. Nonnegativity of all the
+remaining demands also follows from the allocations below.

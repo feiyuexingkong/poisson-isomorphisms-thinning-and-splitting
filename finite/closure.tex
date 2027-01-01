@@ -1,0 +1,174 @@
+\subsection{Filling the lower rows}
+
+Keep the tail of Lemma~\ref{lem:far}. For column two the entry
+$Y_{H-1}=p_{H+1}$ remains separate from that lemma.
+Let $w=\lfloor a^{1/4}\rfloor$, $L=\lfloor0.98a\rfloor$ and
+\[
+ [z]_0^1=\min(1,\max(0,z)),\qquad
+ \phi_i=[(i-L)/w]_0^1,\qquad\psi_n=[(K-n)/w]_0^1 .
+\]
+Below row $H-1$, assign columns $4\le j\le M$ by
+\begin{equation}\label{eq:long}
+        t_{ij}=q_i r_j c_j\phi_i\psi_{i+j},\qquad
+        c_j=\frac{1-m_j/r_j}{\sum_i q_i\phi_i\psi_{i+j}} .
+\end{equation}
+No other entries in columns $j\ge4$ are needed. All new entries
+have $i+j<K$. For fixed $j$, $c_j\to2$ by the central limit
+theorem. We need a bound uniform in $j$. In the denominator use $i=k-j$ for
+$a-2\sqrt a\le k\le a-\sqrt a$. Both cutoffs equal one there
+and $q_{k-j}/q_k\ge0.98^j$ for large $a$. This gives
+$c_j\le C(0.98)^{-j}$ as the $q$-mass of those $k$ is bounded below.
+
+The remaining mass for singletons equals $V$ by construction.
+Set $X_K=0$ and
+\begin{equation}\label{eq:lowX}
+        X_i=x q_i\phi_i\quad(i<K),\qquad
+        x=V/\sum_{i<K}q_i\phi_i .
+\end{equation}
+The denominator tends to $1/2$, and $x=o(1)$ by
+\eqref{eq:saw} and \eqref{eq:gap}. This includes $V=0$.
+
+\subsection{Crossing equations}
+
+Once the row sums are correct, the exact input law is equivalent
+to the following identities at each integer $i\ge0$:
+\begin{align}
+ F_i&=\sum_{j\ge1}\sum_{k=0}^{j-1}t_{i-k,j}\notag\\
+    &=X_i+Y_i+Y_{i-1}+Z_i+Z_{i-1}+Z_{i-2}
+                         +\sum_{j\ge4}\sum_{k=0}^{j-1}t_{i-k,j}.
+                  \label{eq:cross}
+\end{align}
+Indeed the right side is the mass crossing from a row at most $i$
+to a total greater than $i$. We always fill column zero with the
+remainder of each row. Equation~\eqref{eq:cross} also holds as a
+linear equivalence for signed tables. The equations above level
+$K$ are settled by the input totals from $K+2$ onward. The useful
+feature of columns two and three is that adding $e$ to $Z_i$ and
+subtracting $e$ from $Y_{i+1}$ changes the right side only at
+level $i$, by $e$.
+
+Keep all fixed entries and set $Z_i=0$ on $K-1\le i\le H-2$.
+Use provisional masses $\widehat Z_i,\widehat Y_i$ for the free
+entries. For $i\le K-3$ put $t=i/a$, $A_j(t)=1+t+\cdots+t^{j-1}$,
+and use
+\begin{equation}\label{eq:provisional}
+ \widehat Z_i=2r_3 q_i,\qquad
+ (1+t)\widehat Y_i=F_i-X_i-A_3(t)\widehat Z_i
+                               -\sum_{j\ge4}A_j(t)t_{ij}.
+\end{equation}
+Here the geometric weights approximate the ratios of nearby
+Poisson masses. We use hats also for the already fixed entries
+when writing the provisional table.
+
+\subsection{Three boundary levels}
+
+Only $\widehat Y_{K-2},\widehat Y_{K-1},\widehat Z_{K-2}$ remain
+to be set. Put $s=\widehat Z_{K-2}$ and
+$S_i=F_i-X_i-\sum_{j\ge4}\sum_{k=0}^{j-1}t_{i-k,j}$.
+At levels $K,K-1,K-2$ solve \eqref{eq:cross} exactly:
+\begin{align*}
+ S_K&=Y_K+\widehat Y_{K-1}+s,\\
+ S_{K-1}&=\widehat Y_{K-1}+\widehat Y_{K-2}+s+\widehat Z_{K-3},\\
+ S_{K-2}&=\widehat Y_{K-2}+\widehat Y_{K-3}+s+
+                                 \widehat Z_{K-3}+\widehat Z_{K-4}.
+\end{align*}
+Subtract the first from the second to find $\widehat Y_{K-2}$.
+Then the third gives $s$ and the first gives $\widehat Y_{K-1}$.
+
+Let $r_j^*=\Pr(\mathrm{Pois}(b_0)=j)$,
+$z=2r_3^*$ and $h=(b_0-3z)/2$.
+For any fixed distance from $K$, columns $j\ge4$ in the last
+equations contribute $o(q_K)$. The cutoff $\psi$ tends to zero
+for fixed $j$, and the bound on $c_j$ gives summable domination.
+Hence $S_i/q_K\to b_0$ at these levels. Using
+\eqref{eq:middlelimits}, the limiting row fractions are
+\begin{equation}\label{eq:boundary}
+\begin{array}{c|ccc}
+ i & \widehat Y_i/q_i & \widehat Z_i/q_i &
+                      \text{remainder in column zero divided by }q_i\\\hline
+ K-3&h&z&1-h-z\\
+ K-2&b_0-1-z&1-h-z&1-h-z\\
+ K-1&h+z&0&1-h-z\\
+ K&b_0-1&0&2-b_0 .
+\end{array}
+\end{equation}
+In particular $0.19<z<0.21$, $0.33<h<0.37$ and $b_0-1-z>0.07$.
+
+\subsection{Uniform slack on the lower rows}
+
+For $0\le i\le K-3$ and $t=i/a$, \eqref{eq:derivative} gives
+\[
+       F_i/q_i=G(t)+o(1),\qquad
+       G(t)=\int_0^{b_0} e^{(t-1)u}\,du
+\]
+uniformly. We claim that $\widehat Y_i/q_i>0.05$ and the provisional
+column-zero fraction exceeds $0.1$ for large $a$.
+For $i\le L$ use $G(t)\ge1-r_0^*>0.72$ and $3z<0.60$ in
+\eqref{eq:provisional}. For $i>L$ we have
+$G(t)\ge b_0-0.021 b_0^2/2$ for large $a$. By domination using
+\eqref{eq:long}, the last sum in \eqref{eq:provisional} divided
+by $q_i$ is at most $2\sum_{j\ge4}j r_j^*+o(1)$. Now use
+\[
+   (b_0-3z-2\sum_{j\ge4}j r_j^*)/2
+          =2r_2^*-(b_0-1)>0.16
+\]
+by $2r_1^*=2-b_0$. For the column-zero fraction, $A_j(t)\ge1+t$
+for $j\ge2$, so a lower bound is
+$(1+t-G(t))/(1+t)-o(1)$. By convexity of $G$ the numerator
+is at least $\min(r_0^*,2-b_0)>0.27$.
+
+\subsection{Exact local corrections}
+
+Let $E_i$ denote $F_i$ less the right side of \eqref{eq:cross}
+in the provisional table. Then $E_i=0$ for $i\ge K-2$, and
+\begin{equation}\label{eq:small}
+           \sup_{0\le i\le K-3}|E_i|/q_i=o(1).
+\end{equation}
+To check this, write each entry as $q_i$ times a row fraction.
+For each fixed $j\ge2$, its fraction at rows below $K-2$ varies
+by $o(1)$ over any bounded number of consecutive indices,
+uniformly in the indices. This follows from \eqref{eq:long},
+\eqref{eq:lowX} and \eqref{eq:provisional}, since both cutoffs
+vary by at most $1/w$ per step. For the sum in
+\eqref{eq:provisional} use the uniform summable majorant
+$Cj r_j(0.98)^{-j}$. Further,
+\[
+   \left|\frac{q_{i-k}}{q_i}-(i/a)^k\right|
+                     \le k(k-1)/(2a).
+\]
+Compare factors $(i-l)_+/a$ with $i/a$ for $0\le l<k$,
+using the zero convention for $i<k$. Thus the geometric sums
+in \eqref{eq:provisional} replace the lagged terms in
+\eqref{eq:cross} with relative error $o(1)$ on the row scale
+for each fixed column. The same summable majorant bounds both
+tails. This proves \eqref{eq:small}.
+
+There is one scalar adjustment. On
+$\mathcal I=\{i:a-2\sqrt a\le i\le a-\sqrt a\}$ add
+$\xi q_i$ to $\widehat Y_i$, where
+\[
+        \xi=\frac{\sum_i E_i+\sum_i\widehat Z_i-r_3}
+                   {2\sum_{i\in\mathcal I}q_i}=o(1).
+\]
+Indeed $\sum_i\widehat Z_i\to r_3^*$ by the central limit
+theorem, the boundary mass being $O(a^{-1/2})$ and the far tail
+exponentially small. The $q$-mass of $\mathcal I$ has a positive
+limit. Recompute the errors. Each change to $\widehat Y_i$
+affects two levels, so $\sum_i E_i=r_3-\sum_i\widehat Z_i$ now.
+Bound \eqref{eq:small} persists. Finally set
+\begin{equation}\label{eq:localcor}
+          Z_i=\widehat Z_i+E_i,\qquad
+          Y_i=\widehat Y_i-E_{i-1}.
+\end{equation}
+The local correction following \eqref{eq:cross} proves all crossing
+identities. As $q_{i-1}/q_i=i/a$ is bounded on the affected
+rows, all changes are $o(q_i)$ there. The positive slacks just
+proved, together with \eqref{eq:boundary} for $Y_{K-2}$, ensure
+that all entries, including the remainders in column zero, are
+nonnegative.
+
+The scalar adjustment gives $\sum_i Z_i=r_3$. Summing the
+corrected crossing equations gives
+$\sum_{i,j}j t_{ij}=\sum_i F_i=b$. All columns except zero and
+two have the required sums, so $\sum_iY_i=r_2$. Total mass
+then gives column zero. This completes the count construction.

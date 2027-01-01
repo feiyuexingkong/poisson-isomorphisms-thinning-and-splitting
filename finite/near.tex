@@ -1,0 +1,132 @@
+\section{Varying the proportion near one half}\label{sec:near}
+
+We prove Theorem~\ref{thm:near}. We first identify the necessary
+inequalities and then show why the two certificates still work
+when the two intensities move independently. We finish by adding
+attainable totals. This avoids any limiting argument for
+unbounded intensities in this part of the paper.
+
+\subsection{Which endpoint constraints bind?}
+
+Write $\lambda=a+b$, $\alpha=a/\lambda$, $\beta=b/\lambda$
+as in the introduction, with $\alpha\ge1/2$. The cutoffs for
+whole inputs on sides $A$ and $B$ before rounding down are
+$\lambda/F(\beta)$ and $\lambda/F(\alpha)$, where
+\[
+        F(x)=\frac{-\log(1-x)}x,\qquad 0<x<1.
+\]
+This function increases strictly, as is clear from its power series.
+A singleton is insufficient to meet both demands in \eqref{eq:empty},
+so $\lambda\ge 2F(\beta)$. Close to $\alpha=1/2$ we have
+\[
+  2F(\beta)\le L(\alpha)=2F(\alpha)<U(\alpha)<3F(\beta)=T(\alpha)
+\]
+by continuity and the strict gaps on the diagonal.
+For $2F(\beta)\le\lambda<L(\alpha)$ the smaller side cannot take a
+whole pair. Its endpoint demand $e^b-1$ exceeds the singleton mass
+$\lambda$ throughout this interval, since both ends tend to $2\log4$
+and $3>2\log4$. Below $T(\alpha)$ neither side can take a whole
+triple. Thus
+\[
+       e^a+e^b-2\le\lambda+\lambda^2/2,
+\]
+which forces $\lambda\le U(\alpha)$. This proves necessity.
+
+\subsection{An extension of the finite systems}
+
+Now scale probabilities by $e^\lambda$. The reduction of
+Lemma~\ref{lem:tail} works in a neighborhood of each of the two
+closed diagonal segments used in that lemma. In the change for a
+small second coordinate $k$, replace $w_k$ by $b^k/k!$ and
+$w_i,w_{i+r-k}$ by the corresponding terms with parameter $a$.
+Use the opposite substitution for the transposed change.
+Cancellation in each high row and column and the recovery of
+each antidiagonal are unchanged. For a subtraction the test becomes
+\[
+    (b^2/a)^{r-k}\prod_{s=1}^{r-k}(i+s)\ge(2r-k)!/k!,
+\]
+or its transpose. Each test is strict at the smallest $i=2r+1+k$
+along the original segment. They therefore persist. The two
+residual demands are now different, but continuous, by summing
+the factorial tails locally uniformly.
+
+Use the same supports as before in the two finite systems. The
+coefficient matrices have entries zero and one and do not change.
+The three identities required for consistency in each system are
+the two mass totals and the total point count. To see that they
+are independent, use the three output coordinates $(A,1)$,
+$(B,1)$ and $(A,3)$ in the lower system and the same coordinates
+in the upper system. The three identities hold automatically
+after removing any allocations with their contributions to all
+three laws. For the six blocks at size three use the sum of the
+block masses as the input mass and three times that sum for the
+number of points. Lemma~\ref{lem:cert} gives the ranks, so the
+solutions exist uniquely and depend continuously on the parameters,
+even before testing their signs.
+
+\paragraph{The first interval.}
+Use the notation of Section~\ref{sec:low}, with
+\[
+       u=e^a-1-\lambda,\qquad v=e^b-1,\qquad w=P_2-u-v .
+\]
+In \eqref{eq:pairs} use $Q_2$ for $A$ and $R_2$ for $B$. Near
+the diagonal segment, $u,v>0$. On $[L(\alpha),U(\alpha)]$,
+we also have $Q_2,R_2\ge P_2$ and $w\ge0$.
+It remains to consider the quantities vanishing at a boundary,
+since all other sign checks are strict by the certificate.
+
+At $c=\log4$ these quantities are the mass of decision $BB$ in
+block $BB$ and the mass $x_{5,A}$. They are the sole sources of
+the types $(B,B)$ and $(A,A)$, respectively. Thus they equal
+$\pi_B(R_2-P_2)$ and $\pi_A(Q_2-P_2)$, both nonnegative.
+
+At $c=c_*$ all zeros are accounted for by $w$. Besides $w$ itself,
+they are the decisions in blocks $AR,BR,RR$, the variable $x_{5,R}$
+and its upper slack. The whole $RR$ block is $P_3\pi_R^2$.
+All the others have a factor $\pi_R$. Indeed the $BR$ decision
+giving a pair to $B$ is determined by the $(B,R)$ equation after
+subtracting the $RR$ block and the full blocks at six and nine.
+This determines the other decision in $BR$ as well. The $(A,R)$
+equation then determines $x_{5,R}$. After division by $\pi_R$
+all these expressions extend continuously, including the upper
+slack. Their limits are strictly positive by the factor
+multiplicities in the certificate, since on the diagonal
+$w=2(1+c+c^2-e^c)$. The same is true after division by
+$\pi_R^2$ for the $RR$ block. This proves all the signs.
+
+\paragraph{The second interval.}
+Use the construction of Section~\ref{sec:up} with the smaller
+side in the role previously called $A$ and the larger one in
+the role called $B$. Thus $u=e^b-1-\lambda$, $v=e^a-1$.
+For $T(\alpha)\le\lambda\le6$ the only sign check that can
+vanish in the diagonal limit is the ordinary $(3,3)$ mass.
+It is the only ordinary contribution to the larger side at
+size three. Its value is $Q_3-P_3\ge0$ by the definition of $T$.
+
+The lists of vanishing quantities just used are obtained by the
+exact divisions in Section~\ref{sec:certificate}. The code checks
+the identities of the affected variables as well as the
+multiplicities. The arguments are uniform for proportions close
+enough to $1/2$: a sequence of failures would have a subsequence
+converging to one of the two closed diagonal segments, where the
+strict signs or the preceding factorizations apply.
+
+\subsection{Covering the half-line}
+
+At a fixed proportion, feasible totals are closed under addition.
+Indeed split the input interval into two pieces of lengths
+proportional to the two totals and apply the two rules separately
+after rescaling. Independence of the inputs on disjoint intervals
+gives the full marginal law on each side.
+
+Let $I=[L,U]$, $J=[T,6]$ at the chosen proportion. At $\alpha=1/2$
+the intervals $J$, $I+I$ and $I+J$ overlap consecutively in
+intervals of positive length, and $U+6>2T$. These strict
+inequalities persist by continuity. Thus the feasible set contains
+$[T,2T]$ and hence $[T,\infty)$ by addition. Together with the
+first interval and the necessary bounds this proves
+Theorem~\ref{thm:near}, including Theorem~\ref{thm:main}.
+
+Since $L(\alpha)=2F(\alpha)$ is strictly increasing, the equal
+split at total $2\log4$ is isolated. Section~\ref{sec:minimum}
+will give another split at the very same total.

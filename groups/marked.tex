@@ -1,0 +1,212 @@
+\section{Marked splittings and exact window errors}\label{sec:marks}
+
+Give each point of $A$ a mark in $[0,1]$ and require the resulting
+process $A^*$ to be Poisson with intensity measure
+$\alpha\lambda\otimes du$. Thus conditional on its own positions
+it carries independent uniform marks. Impose the analogous
+requirement on $B^*$. We do not ask for independence between the
+two marked processes. The marks, like the partition, must be
+functions of the original unmarked process.
+
+\subsection{How much is visible inside a block?}
+
+Let $C$ have finite Haar measure $v>0$, and let $e_A(C)$ be the
+least error probability for predicting $A^*|_C$ from $X|_C$.
+More precisely we take the infimum over Borel predictors, and
+an error is any mismatch of point configurations or marks.
+Define $e_B(C)$ and $e_{AB}(C)$ in the same way for the other
+output and the pair, respectively.
+
+\begin{theorem}\label{thm:sharp}
+Put $\gamma=\alpha+\beta$. For every marked splitting, with
+or without equivariance,
+\begin{align}
+   e_A(C)&\ge e^{-\beta v}-e^{-\gamma v},&
+   e_B(C)&\ge e^{-\alpha v}-e^{-\gamma v},\notag\\
+   e_{AB}(C)&\ge e^{-\beta v}+e^{-\alpha v}-2e^{-\gamma v}.
+   \label{eq:errors}
+\end{align}
+Suppose the nondiscrete group $G$ is exhausted by increasing
+compact open subgroups
+$H_0\subset H_1\subset\cdots$ with volumes tending to infinity,
+and $H_0$ satisfies \eqref{eq:volume}.
+One finitary equivariant marked splitting attains all three
+bounds simultaneously on every coset of every $H_k$.
+Its unmarked partition only uses the $H_0$-coset of each point.
+On $F^d$ we may also impose any compact linear group preserving
+each $H_k$, provided $\beta\lambda(H_0)\ge(d+2)(d+4)$.
+\end{theorem}
+
+Every group in the remaining case of Corollary~\ref{cor:all}
+admits such an exhaustion. Include successively larger compact
+sets and the preceding subgroup in the compact generating set
+there. We can start with $H_0$ as large as desired.
+
+\begin{proof}[Proof of the lower bounds]
+If $B(C)=0$ and $A(C)>0$, then the predictor sees precisely
+$A|_C$. For a fixed predictor the event of guessing all marks
+of a nonempty $A|_C$ from $A|_C$ alone has probability zero
+by the marked marginal law. This null event remains null upon
+intersection with $\{B(C)=0\}$, without conditioning on it.
+The event of unavoidable error therefore has mass
+$\Pr(B(C)=0)-\Pr(X(C)=0)$. Interchange $A,B$ and add the two
+disjoint events for the joint prediction.
+\end{proof}
+
+\subsection{A spare uniform on ordered samples}\label{sec:spare}
+
+On every ordered region $C_n$ of Section~\ref{sec:cut}, $n>m$,
+keep the final assignment to the two sides. On its actual decision
+set apply Lemma~\ref{lem:purify} with two equal weights, and recurse
+on each half. Reading the binary digits gives a uniform $U$.
+For each word of length $l$, its event within the decision set has
+$2^{-l}$ times the original integrals against any test omitting
+one coordinate. Dyadic intervals and a monotone class argument show
+that $U$ is uniform given the decision and any $n-1$ of the points
+in the canonical order. All sets are invariant. This also applies
+when the decision gives all points to one side. Taking this extra
+uniform does not change an assignment.
+
+We use a frame for ordering points of a larger region. For
+translations, any one point $z$ of a chosen tuple orders other
+points $x$ by a Borel code of $z^{-1}x$. For $F^d$ use $d+1$
+affinely independent points of the tuple and the resulting affine
+coordinates of $x$. In either case write $b_P(x)$ for the
+resulting Borel injection into $[0,1]$ from a tuple $P$ of
+$m$ points, where $m=2$ for translations and $m=d+2$ in the
+affine case. It is unchanged by transforming $P$ and $x$
+together. Use the invariant diffuse statistic on those $m$
+points as a numerical label of $P$. On a positive probability
+decision, selecting any specified $m$ positions of a canonically
+ordered sample still gives a law absolutely continuous relative
+to the original product law. Indeed ordering just permutes finitely
+many coordinates. Hence the label is diffuse. Across distinct
+independent base blocks there are almost surely no ties.
+
+\subsection{Supplying marks from the first block containing the other color}
+
+Use the splitting of Theorem~\ref{thm:compact} on each base block,
+a coset of $H_0$. In the affine case use its compact group of
+translations in $H_0$ combined with the prescribed linear group.
+Use the same ordering and spare uniform on each base block of
+size $n>m$. The discussion below takes place on a single conull
+event for the countably many blocks. Each spare uniform is
+converted by a fixed Borel map into an independent array indexed
+by pairs $(k,j)$ of a nonnegative level and a positive rank.
+
+\paragraph{Marking $A$.}
+At each base block $D$ containing $B$-points there are at least
+$m+1$ points in total, by the small-input rule. Omit the first
+$B$-point in the canonical order and use the first $m$ remaining
+points as $P_D$. Conditional on the counts and assignments, all
+these ordered lists with the omissions, and the $A$ configurations
+in the other base blocks, the $U_D$ are independent uniforms.
+This follows from Section~\ref{sec:spare} in each block and
+independence of the blocks.
+
+For $x\in A$, find the first $k\ge0$ for which $C=xH_k$ contains
+a $B$-point. Among the base blocks in $C$ containing $B$, take
+the one with smallest label of $P_D$. Order all $A$-points in
+$C$ by $b_{P_D}$. Use the entry $(k,j)$ of the array at $D$ for
+the point of rank $j$ that requested this level. No entry is used
+twice. Indeed $D$ identifies the level-$k$ coset once $k$ is known,
+and ranks in that coset are distinct. All requests and ranks are
+fixed by the conditioning data. This proves the marked law for $A$.
+
+\paragraph{Marking $B$.}
+In each base block containing both colors omit the first $A$-point
+and define the tuple, label and array as above. Condition on the
+counts and assignments, these reduced lists in mixed base blocks,
+and the full ordered lists in nonempty base blocks consisting only
+of $B$. Call these data $\mathcal S_B$. They contain all of $B$.
+The arrays in mixed base blocks are conditionally independent
+uniform arrays.
+
+A base block $D$ containing only $A$ and at least one point
+may contain too few points to order. To get an array from it,
+find the smallest coset in the chain containing $D$ and a
+nonempty base block consisting only of $B$. Whenever such a
+block is needed it exists, as we check below. Choose among these
+$B$-only blocks by the least label of their first $m$ points.
+Use their winning tuple $P$ as a frame. This choice is fixed by
+$\mathcal S_B$. In that frame encode the finite configuration
+$X|_D$ injectively as a real number, for instance by coding the
+ordered list of values $b_P(x)$.
+
+Given $\mathcal S_B$, the configuration in $D$ has its original
+conditional law given its size and all-$A$ decision. This law is
+nonatomic, even for a singleton, and independent of the other
+such configurations and the mixed-block uniforms. Apply the
+distribution function of the real code under this conditional
+law to obtain a uniform, and form the array at $D$. The distribution
+function is Borel in $D,P$, the size and the argument by integration
+against the conditional law in a single block. There are countably
+many blocks and sizes. Transforming the block and frame together
+preserves this distribution by equivariance of the decision.
+These arrays and the mixed-block arrays are independent given
+$\mathcal S_B$.
+
+For $x\in B$ find the first $k$ for which $C=xH_k$ meets $A$.
+If $C$ contains a mixed base block, select one by the least
+mixed-block label and use its tuple and array as before.
+Otherwise $C$ contains both a nonempty $B$-only base block and
+a nonempty $A$-only base block. The first $m$ points of the
+least-labelled $B$-only block give a frame in which to choose
+an $A$-only block. For example, rank the finitely many such
+blocks by a fixed Borel code of their compact images in frame
+coordinates. For translations these images are translates by
+the inverse of the first frame point, and for the affine action
+they are images under the inverse of the affine frame map.
+The chosen block $D$ has a reference tuple for its array within
+$C$, since $C$ itself contains a $B$-only block. Order the
+$B$-points of $C$ using the winning $B$-only frame and read entry
+$(k,j)$ of the array at $D$. Again all choices are determined by
+$\mathcal S_B$ and entries used are distinct. This proves the
+marked law for $B$.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:sharp}]
+Each point finds a finite level almost surely since the cosets
+exhaust $G$ and the other process has infinitely many points.
+All tests for that point, including the reference search for
+a pure block, use only the input in its chosen coset. One may
+use local defaults on ties, missing frames and nonterminating
+searches. A compact window meets only finitely many base blocks
+and has finitely many requests. This proves finitariness.
+
+On a coset $C$ of level $k$ the two unmarked outputs are known.
+If both are nonempty all requests in $C$ are answered by level
+$k$. An empty output needs no marks. For an unanswered request
+use zero as the guessed mark. The lower bounds are therefore
+attained simultaneously.
+\end{proof}
+
+\begin{corollary}\label{cor:codetail}
+For predicting the marked $A$-output in a fixed base block $D$
+from its containing level-$k$ block of volume $v$, the optimal
+error over equivariant marked splittings has order $e^{-\beta v}$
+as $k\to\infty$. For the pair the order is
+$e^{-\min(\alpha,\beta)v}$.
+\end{corollary}
+\begin{proof}
+The preceding construction gives the upper bounds. For the lower
+bound let $C$ be the observing block and $M$ the number of its
+$v/v_0$ base blocks occupied by $X$, where $v_0=\lambda(D)$.
+On $\{B(C)=0,X(D)>0\}$ a prediction of the marks in $D$ from
+$X|_C=A|_C$ must fail by the marked marginal on $C$.
+By translation equivariance the probability of this event is
+\[
+             \E[\ind_{\{B(C)=0\}} M v_0/v].
+\]
+Here $M$ is binomial with success probability $1-e^{-\gamma v_0}$
+unconditionally. Choose $t>0$ so large that
+$v_0^{-1}\log(e^{-\gamma v_0}+(1-e^{-\gamma v_0})e^{-t})<-\beta$.
+For small $\eta>0$ Markov's inequality on $e^{-tM}$ gives
+$\Pr(M<\eta v/v_0)=o(e^{-\beta v})$. This yields the lower
+bound $\eta(e^{-\beta v}-o(e^{-\beta v}))$. Interchange the
+colors for the other estimate.
+\end{proof}
+
+In particular no bounded window suffices for even one marked
+marginal of a binary splitting on these groups. A bounded
+window for one unit ball would give bounded input sets for a
+finite cover of a base block.

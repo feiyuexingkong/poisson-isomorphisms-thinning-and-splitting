@@ -1,0 +1,149 @@
+\section{Invariant sets with prescribed deletion marginals}
+\label{sec:purification}
+
+For $x=(x_1,\ldots,x_n)$ write $x_{-i}$ for the ordered tuple with
+coordinate $i$ removed. Throughout this section $n\ge2$ and $M=\nu^n$.
+Invariance means invariance under the diagonal action of $G$. The
+coordinates are still labelled. We address changes of labelling in
+Section~\ref{sec:selection}.
+
+\begin{theorem}\label{thm:cut}
+The following properties are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+\item\label{it:code}
+There is an invariant Borel $z:S^n\to[0,1]$ whose conditional law
+given $x_{-i}$ is diffuse almost surely, for every $i$.
+\item\label{it:cut}
+For every invariant Borel set $B\subseteq S^n$ and invariant Borel
+$0\le h\le\ind_B$ there is an invariant Borel set $D\subseteq B$ such
+that for every $i$ and every bounded Borel function $\phi$ on $S^{n-1}$,
+\begin{equation}\label{eq:marg}
+ \int \ind_D(x)\phi(x_{-i})\,dM(x)
+   =\int h(x)\phi(x_{-i})\,dM(x).
+\end{equation}
+\item\label{it:coin}
+There is an invariant Borel function $U:S^n\to[0,1]$ which is uniform
+and independent of $x_{-i}$ for each $i$ separately.
+\end{enumerate}
+Moreover, \eqref{eq:diffuse} is equivalent to these properties for
+$n=2$, and implies them for every $n\ge2$.
+\end{theorem}
+
+The tests in \eqref{eq:marg} need not be invariant. The support
+restriction $D\subseteq B$ allows successive partitions inside earlier
+decisions. Without invariance, the assertion about marginals follows
+from Kellerer's theorem~\cite[Theorem~6.1]{Kellerer}, as formulated in
+\cite[p.~1784]{GKRS}. The local perturbation principle goes back to
+Kingman and Robertson~\cite{KR}, see also \cite[Theorem~1]{GKRS}.
+We give a direct proof that preserves the group action and yields a
+single objective exposing the required set. The equivalence also
+holds on a product of different probability spaces, with each
+coordinate acted on by a measure-preserving bijection.
+
+\subsection{An alternating difference}
+
+Let $X^0,X^1$ be independent with law $M$. For $w\in\{0,1\}^n$ write
+$X^w=(X_1^{w_1},\ldots,X_n^{w_n})$, using $X^0,X^1$ also for the two
+constant corners. For a bounded Borel function $f$ put
+\[
+             \Delta f=\sum_{w\in\{0,1\}^n}(-1)^{|w|}f(X^w).
+\]
+We need a single bounded invariant $f$ for which $\Delta f\ne0$
+almost surely. Write $v_w=z(X^w)$. Under \ref{it:code},
+$v_0\ne v_w$ almost surely for each $w\ne0$. Indeed, choose an
+index $i$ with $w_i=1$ and condition on all variables except
+$X_i^0$. This fixes $v_w$ while $v_0$ has a diffuse law.
+
+Take $f_t=1/(t+z)$ for $1\le t\le2$. On clearing denominators in
+$\Delta f_t$ we obtain the polynomial
+\[
+       \sum_w(-1)^{|w|}\prod_{u\ne w}(t+v_u).
+\]
+At $t=-v_0$ its value is $\prod_{u\ne0}(v_u-v_0)\ne0$. Thus for
+almost every pair of samples only finitely many parameters fail.
+Fubini's theorem gives a fixed $t$ with $\Delta f_t\ne0$ almost
+surely. Fix $f=f_t$ and put $N=2^n$.
+
+For an invariant Borel $E\subseteq S^n$ set
+\[
+ W_E=\prod_w\ind_E(X^w),\qquad
+ \psi_E=W_E\,\Delta f/N,\qquad
+ u_E(x)=\int\psi_E(x,x')\,dM(x').
+\]
+Here the two inputs to $\psi_E$ are the full tuples $X^0,X^1$.
+The function $u_E$ is Borel, is bounded in absolute value by one,
+and vanishes off $E$. Changing variables in $x'$ shows pointwise
+invariance. Interchanging $X_i^0$ and $X_i^1$ reverses the sign of
+$\psi_E$ and leaves $\phi(X^0_{-i})$ unchanged. Consequently,
+\begin{equation}\label{eq:zero}
+        \int u_E(x)\phi(x_{-i})\,dM(x)=0 .
+\end{equation}
+Interchanging the pairs at all indices in the support of $w$ gives
+$\E[\psi_E f(X^w)]=(-1)^{|w|}\E[\psi_E f(X^0)]$. Summing yields
+\begin{equation}\label{eq:gain}
+   N^2\int f u_E\,dM=\E[W_E(\Delta f)^2].
+\end{equation}
+
+For each $\delta>0$ there is a constant $c_\delta>0$, independent
+of $E$, such that
+\begin{equation}\label{eq:uniform}
+         M(E)\ge\delta\quad\Longrightarrow\quad
+                      \int f u_E\,dM\ge c_\delta .
+\end{equation}
+For $J\subseteq\{1,\ldots,n\}$ let $A_J$ be the event that all
+corners with support in $J$ belong to $E$. If $i\notin J$,
+condition on the pairs of coordinates other than $i$.
+Then $A_{J\cup\{i\}}$ requires two conditionally independent
+copies of $A_J$, one for each value of the $i$th coordinate.
+Jensen's inequality gives $\Pr(A_{J\cup\{i\}})\ge\Pr(A_J)^2$.
+Starting at $\Pr(A_\varnothing)=M(E)$ yields $\E W_E\ge M(E)^N$.
+Choose $b>0$ with $\Pr((\Delta f)^2\le b)<\delta^N/2$. In
+\eqref{eq:uniform} we can therefore take
+$c_\delta=b\delta^N/(2N^2)$.
+
+\subsection{From functions to sets}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cut}]
+Suppose \ref{it:code} holds. Relax $\ind_D$ in \eqref{eq:marg} to an
+invariant Borel function $g$ satisfying $0\le g\le\ind_B$. The
+admissible class is nonempty since it contains $h$. Maximize
+$\int f g\,dM$ over this class, initially taking only a maximizing
+sequence. Write $V(g)=\int g(1-g)\,dM$.
+
+If $V(g)\ge\eta>0$, set $\epsilon=\eta/2$ and
+$E=\{\epsilon\le g\le1-\epsilon\}$. Since
+$V(g)\le\epsilon+M(E)/4$, we have $M(E)\ge2\eta$. By
+\eqref{eq:zero}, $g+\epsilon u_E$ is admissible. It improves the
+objective by at least $\epsilon c_{2\eta}$, by \eqref{eq:uniform}.
+Thus $V(g)$ tends to zero along every maximizing sequence.
+
+For two admissible functions $g,k$,
+\begin{equation}\label{eq:midpoint}
+ 4V\big((g+k)/2\big)=2V(g)+2V(k)+\|g-k\|_2^2 .
+\end{equation}
+Midpoints of two terms tending to the supremum also tend to the
+supremum in objective value. Hence every maximizing sequence is
+Cauchy in $L^2(M)$. Along a subsequence there is almost sure
+convergence, and the limit is zero or one almost surely. Intersect
+$B$ with the set where the pointwise upper limit along this
+subsequence exceeds $1/2$. This gives a Borel set $D$ invariant
+everywhere, and bounded convergence proves \eqref{eq:marg}.
+Identity~\eqref{eq:midpoint} also gives uniqueness of the maximizer
+up to null sets.
+
+For \ref{it:cut}$\Rightarrow$\ref{it:coin}, start with $S^n$ and
+bisect each successive cell $B$ using $h=\ind_B/2$. Under conditioning
+on any $x_{-i}$, every specified string of $k$ successive bits has
+probability $2^{-k}$ almost surely. The resulting binary expansion
+defines $U$. Clearly \ref{it:coin} implies \ref{it:code}.
+
+Finally, under \eqref{eq:diffuse}, encode the labelled array
+$(r(x_i,x_j))_{i<j}$ by a Borel injection into $[0,1]$. For each
+$i$, at least one entry incident to $i$ has diffuse law given
+$x_{-i}$. The code therefore has the same diffuseness property.
+Conversely, if \ref{it:code} holds for $n=2$, put
+$r(x,y)=\min\{z(x,y),z(y,x)\}$. For almost every $x$, both entries
+have diffuse laws when $y$ is sampled from $\nu$. An atom of the
+minimum would be an atom of at least one entry. This proves
+\eqref{eq:diffuse}.
+\end{proof}

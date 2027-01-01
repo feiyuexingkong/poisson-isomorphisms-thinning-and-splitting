@@ -1,0 +1,124 @@
+\section{Prescribing the symmetry group inside one block}
+\label{sec:symmetry}
+
+We now suppose $K$ is transitive on $S$. A symmetry is always
+understood modulo null sets as in Section~1. We will choose the
+rule of Theorem~\ref{thm:compact} to have precisely $K$ as its
+full symmetry group on $S$.
+
+\subsection{Detecting a transformation by unordered samples}
+
+Call a symmetric bounded function $f$ of $d$ points \emph{canonical}
+if its integral in any one coordinate vanishes with the others
+fixed. We use only invariant continuous examples.
+
+\begin{lemma}\label{lem:detect}
+There is a countable family $\mathcal F$ of canonical
+$K$-invariant functions, of arities $d\ge2$ and bounded in
+absolute value by one, with this property. If $T$ is a
+$\nu$-preserving Borel automorphism and
+\[
+          f(Tx_1,\ldots,Tx_d)=f(x_1,\ldots,x_d)
+                     \quad \nu^d\text{-almost surely}
+\]
+for every $f\in\mathcal F$, then $T$ agrees almost everywhere
+with an element of $K$.
+\end{lemma}
+\begin{proof}
+For each $n\ge m$ choose a countable family of continuous functions
+separating the orbits of $K\times\Sym(n)$ on $S^n$. Such functions
+exist since the orbit space is compact metrizable. For example,
+use distances to a dense list of orbits in the quotient of an
+invariant compatible metric. Such a metric is obtained by taking
+the maximum of the original distance over the compact group.
+
+For each such function $g$ let $g_I$ denote integration over
+the coordinates outside $I\subseteq[n]$. Inclusion-exclusion gives
+\[
+     g=\sum_{J\subseteq[n]} f_J,\qquad
+     f_J=\sum_{I\subseteq J}(-1)^{|J|-|I|}g_I .
+\]
+Each $f_J$ is canonical in its displayed coordinates by cancellation.
+Symmetry makes it a symmetric function of these coordinates and
+invariance follows by changing variables. The terms of order one
+vanish by transitivity. Take all terms of orders at least two,
+rescaling by positive constants to give the required bounds.
+Preserving them suffices to preserve every $g$, including its
+constant term. Thus almost every unordered $n$-sample is sent
+into its own $K$-orbit.
+
+Take a sequence of independent points. Almost surely this last
+assertion holds for every finite subsample of size at least $m$.
+In each initial sample of size $n\ge m+1$ the $n$ deletion
+subsamples belong to distinct unordered orbits, by the argument
+in Section~\ref{sec:cut}. An element of $K$ mapping the initial
+set to its image under $T$ must therefore map every point to its
+own image: delete one point and compare the two orbits of the
+remaining set. The compact sets of elements doing so on successive
+initial samples are nested and nonempty. Some element $k\in K$
+agrees with $T$ throughout the sequence.
+
+To see that this gives agreement almost everywhere despite the
+sample dependence of $k$, the empirical measures of
+$(X_i,TX_i)$ converge weakly almost surely to the graph law of
+$T$, by the strong law on a countable dense set of continuous
+tests. For a sample with both properties, every empirical measure
+is supported on the closed graph of that sample's $k$. The limit
+is supported there too. This proves the claim.
+\end{proof}
+
+\subsection{Two input sizes suffice for each function}
+
+Fix $f\in\mathcal F$ of arity $d$. Choose a new $i>k$ with
+$i\ge d$ and set $j=l+1$, where $k,l$ are as in
+Lemma~\ref{lem:table}. Use a different $i$ for every member of
+the countable family, with successive $i$'s at least three apart.
+The cells $(i,j)$ and $(i,j+1)$ have positive mass and use no
+endpoint trial. We change only their ordinary subset choices.
+
+For either input size $n=i+j$ or $i+j+1$ and an $i$-subset $U$
+of $[n]$, define
+\[
+   A_U=\binom id^{-1}\sum_{\substack{V\subseteq U\\|V|=d}} f(x_V),
+   \qquad
+   C_U=\operatorname{avg}_{\substack{|V|=d\\
+                V\cap U\ne\varnothing,\ V\cap U^c\ne\varnothing}}
+                       f(x_V).
+\]
+The second family is nonempty. Each of $A_U,C_U$ averaged over
+all $U$ gives the average of $f$ over all $d$-subsets of $[n]$,
+by permutation symmetry. Instead of choosing $U$ uniformly for
+side $A$, use probabilities
+\begin{equation}\label{eq:code}
+        \binom ni^{-1}\big(1+\epsilon_n(A_U-C_U)\big).
+\end{equation}
+Take nonzero coefficients of absolute value at most $1/4$ with
+\[
+             t_{ij}\epsilon_{i+j}+t_{i,j+1}\epsilon_{i+j+1}=0.
+\]
+These are valid probabilities and are invariant under $K$.
+
+Given all points in $U$, each term of $C_U$ integrates to zero
+by canonicity. Given all points in $U^c$, every term of both
+averages integrates to zero. Thus the second output remains
+uniform at each size separately. On side $A$, conditional on
+input size $n$ and output size $i$, the new density relative to
+$\nu_i$ is
+\begin{equation}\label{eq:observed}
+             1+\epsilon_n\binom id^{-1}
+                \sum_{\substack{V\subseteq[i]\\ |V|=d}} f(x_V).
+\end{equation}
+The two changes cancel in the unconditional output law. Apply
+Lemma~\ref{lem:purify} exactly as in Section~\ref{sec:realize}
+after inserting \eqref{eq:code} into the randomized rule. This
+preserves \eqref{eq:observed} and the constant endpoint conditional
+probabilities.
+
+If $T$ is a symmetry of the resulting rule, then $T$ preserves the
+conditional law in \eqref{eq:observed}: the input law and both counts
+are unchanged by applying $T$. Since $T$ also preserves $\nu_i$, the
+density is invariant almost everywhere. Lift this identity to a
+labelled sample and integrate out the last $i-d$ coordinates.
+Only the term with $V=[d]$ remains on either side. Thus $T$ preserves
+$f$ almost everywhere. Lemma~\ref{lem:detect} proves that the full
+symmetry group on $S$ is precisely $K$.

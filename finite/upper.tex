@@ -1,0 +1,73 @@
+\section{One candidate set at a time}\label{sec:up}
+For $\log 8\le c\le3$ set $N=16$, $r=4$. Put
+\[
+      v=y-1,\qquad u=v-2c,\qquad
+      \alpha=P_2-u,\qquad \beta=P_3-v .
+\]
+Our only positive endpoint masses are $u_1=P_1$, $u_2=u$ and
+$v_3=v$. In particular both empty-output constraints hold.
+For the two partial events $E_2^A,E_3^B$ use intervals of lengths
+$u/P_2,v/P_3$ as in Section~\ref{sec:realization}. They contribute
+densities $P_2\ind_{E_2^A}$ and $P_3\ind_{E_3^B}$ on the two
+configuration spaces.
+
+\subsection{A prescribed amount of mass for a trial}
+When the input has four points, use mass $P_2$ for the following
+trial. Choose a pair uniformly. If the pair lies outside $E_2^A$,
+give it to $A$ and its complement to $B$. Otherwise separate the
+pair between the two sides, with the output sizes to be specified
+below. The successful trials have mass $\alpha$ and contribute
+density $P_2\ind_{(E_2^A)^c}$ to side $A$ at size two. This makes
+the sum of the endpoint and success densities constant.
+
+Similarly at each of input sizes five and six use mass $P_3/2$
+to try a uniformly chosen triple for $B$, accepting it outside
+$E_3^B$. Successes have mass $\beta/2$ at each size and together
+supply $P_3\ind_{(E_3^B)^c}$. All complements of accepted sets
+have uniform positions. The required inequalities are
+\begin{equation}\label{eq:posup}
+ u,v,\alpha,\beta,\ P_4-P_2,\ P_5-P_3/2,\ P_6-P_3/2\ \ge0.
+\end{equation}
+
+Call a split \emph{ordinary} if each side has uniform positions given
+the two sizes in that branch. At a given input size $n$, the unused
+mass and failed trials together can supply arbitrary ordinary splits
+of positive sizes $i,j$ with $i+j=n$. For a failed trial with $k$
+candidates, choose
+$\max(1,i-(n-k))$ of them for $A$ and fill the remaining places
+from the other points, using only roles in a uniform ordering.
+This number is at most $\min(i,k-1)$. Both sides miss a candidate,
+so the assertion follows from Lemma~\ref{lem:roles}.
+The proportions of ordinary sizes can be taken identical on every
+source of ordinary mass at that $n$.
+
+\subsection{The remaining table}
+From the antidiagonal totals $P_2,\ldots,P_{16}$ and the two
+marginals $D_1,\ldots,D_{12}$ of Lemma~\ref{lem:tail}, subtract
+the contributions in the following list. Each entry removes its
+mass from the indicated row, column and antidiagonal whenever the
+index is among the totals being tracked.
+\[
+ \begin{array}{c|cccccc}
+    (i,j)&(1,0)&(2,0)&(0,3)&(2,2)&(2,3)&(3,3)\\\hline
+    \text{mass}&P_1&u&v&\alpha&\beta/2&\beta/2
+ \end{array}
+\]
+The last three are successes. The mass of a failed trial remains
+available in the ordinary table. Find ordinary masses $z_{ij}$ with
+these residual row, column and antidiagonal sums, using just the
+following cells.
+\begin{equation}\label{eq:supportup}
+\begin{array}{c|l@{\qquad}c|l@{\qquad}c|l}
+  i&j&i&j&i&j\\\hline
+ 1&1,2,4,5,6,8&5&2,4,7,10&9&1\\
+ 2&2,4,5,7,10&6&2,5,7&10&1\\
+ 3&1,2,3,9,12&7&1,2,7,9&11&1\\
+ 4&1,4,6,11&8&1&12&1
+\end{array}
+\end{equation}
+There are $39$ equations and $36$ unknowns.
+Lemma~\ref{lem:cert} verifies \eqref{eq:posup} and the existence
+of a nonnegative solution. All the required densities are then
+constant and all counts are correct. This proves sufficiency on
+$[\log8,3]$.

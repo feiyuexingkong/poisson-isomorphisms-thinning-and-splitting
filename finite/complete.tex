@@ -1,0 +1,59 @@
+\section{Turning the critical table into a split}\label{sec:complete}
+
+We now prove that the table just constructed gives a deterministic
+split for every sequence under consideration. We verify the
+conditions of Theorem~\ref{thm:trial}.
+
+\subsection{The smaller output}
+
+The only columns with a possible positive endpoint away from zero
+are columns two and three. Indeed $\phi_0=0$ and the far coupling
+uses no small row. Thus $v_1=0$ and $u_1=p_1$.
+Use column trials entirely in cells $(4,2),(4,3)$.
+For each partial column $j=2,3$ the required reservation
+$(p_j-v_j)/s'_j$ occupies a fraction at most
+\begin{equation}\label{eq:shortcost}
+                  p_j/t_{4j}=O(a^{j-4})
+\end{equation}
+of that cell, since $t_{4j}$ is bounded below by a fixed multiple
+of $q_4$ by \eqref{eq:provisional} and \eqref{eq:small}.
+No other cell is charged for column trials.
+
+\subsection{All but one row}
+
+For $2\le i\le a/4$,
+$q_i/p_i=e^b(1+b/a)^{-i}\ge e^{3b/4}$, which exceeds two by
+a fixed margin. The row costs in Corollary~\ref{thm:real} are
+therefore bounded away from one. This leaves enough space for
+\eqref{eq:shortcost} on row four.
+
+For $a/4<i\le K$ we have
+\[
+           u_i\le p_i-Y_{i-2}\le(1-\delta)p_i
+\]
+with a fixed $\delta>0$. Indeed $Y_{i-2}$ is at least a fixed
+positive fraction of $q_{i-2}$ by the slack estimates and
+\eqref{eq:boundary}, while $q_{i-2}/q_i=i(i-1)/a^2$ and
+$q_i\ge p_i$. Thus $\rho_i^{m_i}$ is exponentially small in $a$
+on this range. Up to $K-1$ we have
+\[
+  \frac{p_i-u_i}{q_i-u_i}\le\frac{p_i}{q_i}
+                  \le(1+b/a)^{-1}
+\]
+on partial rows. All these row trials therefore fit using
+Corollary~\ref{thm:real}. Above $K$ no row trial is required.
+
+\subsection{The last possible whole input}
+
+Row $K$ has just one proper cell, $(K,2)$. Its success mass is
+$p_K-u_K\le q_K-u_K=Y_K$. This permits equality. By the bound
+on $\rho_K^{m_K}$ the reservation needed beyond the success
+mass is at most $O(e^{-c a})Y_K$ for some $c>0$. On the same
+antidiagonal the cell $(K+1,1)$ has no trials and its mass is
+comparable to $Y_K$ by \eqref{eq:middlelimits}. This proves both
+inequalities in \eqref{eq:success}.
+
+We have proved sufficiency along every sequence $a\to\infty$,
+$b\to b_0$ with $V\ge0$, including $V=0$. The same construction
+therefore proves sufficiency for $a$ large and $b$ in a fixed
+neighborhood of $b_0$.

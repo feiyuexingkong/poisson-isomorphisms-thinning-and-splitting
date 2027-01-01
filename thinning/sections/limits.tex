@@ -1,0 +1,208 @@
+\section{Changes of intensity and the size of the gaps}
+\label{sec:limits}
+
+\subsection{Three directions of variation}
+
+Without an equivariance requirement, increasing the source intensity
+at a fixed target or scaling both intensities upwards preserves
+feasibility~\cite[Corollary~2]{AHS}. Theorem~\ref{thm:bands} shows
+that the feasible target intensities can have arbitrarily many
+components. The same is true along each of the two directions in
+that monotonicity result.
+
+\begin{corollary}\label{cor:directions}
+Put $\lambda_*=1/m$. For each fixed
+$0<\mu<U_0(\lambda_*)$, the feasible source intensities in
+$(\mu,\lambda_*]$ form $\lceil m/2\rceil$ disjoint closed intervals.
+For each fixed $0<\rho<U_0(\lambda_*)/\lambda_*$ the same holds
+in $(0,\lambda_*]$ with $\mu=\rho\lambda$.
+\end{corollary}
+\begin{proof}
+Write $c_k=(\binom m2-mk)/m^2<1/2$. Then
+\[
+ U_k=\lambda-\log(1+\lambda+c_k\lambda^2),\qquad
+ U_k''=\frac{1-2c_k+2c_k\lambda+2c_k^2\lambda^2}
+                 {(1+\lambda+c_k\lambda^2)^2}>0 .
+\]
+As $U_k(0)=U_k'(0)=0$, both $U_k$ and $U_k/\lambda$ are strictly
+increasing. For $k\ge1$, differentiating the equation for $L_k$ gives
+\[
+                    \frac{\lambda L_k'}{L_k}
+                      =\frac{2-\lambda}{1-L_k}>1 .
+\]
+Hence $L_k$ and $L_k/\lambda$ are also strictly increasing. All
+these functions tend to zero at the origin. At a fixed target the
+intervals are encountered in decreasing order of $k$, entering at
+$U_k(\lambda)=\mu$ and leaving at $L_k(\lambda)=\mu$ for $k>0$.
+The last interval ends at $\lambda_*$. There is a gap between
+successive intervals since $U_k<L_{k+1}$. For a fixed ratio use
+the same argument on dividing the endpoints by $\lambda$.
+\end{proof}
+
+\subsection{The proportion of feasible targets}
+
+For fixed $m$, expansion of \eqref{eq:ends} as $\lambda\downarrow0$
+gives
+\[
+        L_k/\lambda^2\longrightarrow k/m,\qquad
+        U_k/\lambda^2\longrightarrow (k+1/2)/m .
+\]
+The total length of the feasible set, relative to the unrestricted
+length $U$, thus tends to $\lceil m/2\rceil/m$. A different limit
+appears when $m$ grows. The following result includes intensities
+outside the range of Theorem~\ref{thm:bands}.
+
+\begin{theorem}\label{thm:limit}
+If $m\to\infty$, $\lambda=\lambda_m\downarrow0$ and
+$m\lambda\to a\in[0,\infty]$, then
+\begin{equation}\label{eq:lim}
+  \frac{|\mathcal A_m(\lambda)|}{\lambda-\log(1+\lambda)}
+      \longrightarrow \min\left\{1,\frac12+\frac a6\right\}.
+\end{equation}
+Here $|\cdot|$ denotes Lebesgue measure. If $a>3$, a single
+interval starting at zero already has limiting relative length one.
+\end{theorem}
+
+We first explain measurability. At fixed $m,\lambda$, enumerate
+the subsets of each input in a Borel way. Up to null sets, rules
+choosing one such subset form a Polish space for the metric
+$\Pr(T(\Xi)\ne T'(\Xi))$, where $\Xi$ is the input process.
+Indeed they are a closed part of the space of integer-valued maps
+in probability, which is complete by the summable subsequence
+argument and separable by a countable generating algebra. For
+each $g\in G$, equivariance almost surely is a closed condition
+in this metric. Their intersection over $g$ is closed. A Borel
+representative $T$ in the intersection has an everywhere equivariant
+version. Integrate $\delta_{g^{-1}T(g\xi)}$ against normalized Haar
+measure on $G$ and return the point of support if the resulting law
+is a point mass, and the empty set otherwise. This is Borel and
+equivariant by a change of variable, and agrees almost surely by
+Fubini. The output law depends continuously on the rule in total
+variation, as does the target law on $\mu$. Hence the feasible set
+is analytic as a projection of a Borel set and is Lebesgue
+measurable~\cite[Theorem~21.10]{Kechris}.
+
+Use the scale
+\[
+ s=s(\mu)=\frac{\mu e^{-\mu}}{mb_2},\qquad
+ s_* = s(U),\qquad
+ H=\Pr(X\ge3).
+\]
+We give upper and lower bounds directly in this scale.
+Write $\{s\}=s-\lfloor s\rfloor$ for the fractional part of $s$.
+
+\begin{lemma}\label{lem:outer}
+For $0<\lambda\le1$, feasibility implies
+\[
+                  \{s\}\le \ell_+:=\frac12+\frac{H}{m b_2}.
+\]
+\end{lemma}
+\begin{proof}
+Each circle receives at most $\lfloor s\rfloor$ whole two-point
+orbits by the lower bound in \eqref{eq:slots}. Summing the remaining
+singleton supplies over all circles counts same-circle doublets with
+total mass $mb_2/2$ and inputs of size at least three with total
+mass at most $H$. These bounds give the claim even if the numbers
+of whole orbits received are unequal.
+\end{proof}
+
+For the lower bound define the integers
+\begin{equation}\label{eq:resources}
+ B_m=\left\lfloor \frac{m\lambda e^\lambda}{(2+\lambda)^2}
+                                  \right\rfloor,\qquad
+ T_m=\left\lfloor
+           \frac{\binom m3-\binom m2 B_m}{m}
+                             \right\rfloor .
+\end{equation}
+
+\begin{lemma}\label{lem:inner}
+Along any sequence $m\to\infty$, $\lambda\to0$, the following inclusion
+holds for all sufficiently large $m$. For every integer $k$ in the
+specified range, the set of feasible $s$ contains
+\begin{equation}\label{eq:inner}
+        [k,k+\ell_-]\cap[0,s_*],\quad
+        \ell_-=\frac12+T_m\frac{\lambda}{m},\quad
+        0\le k\le\lfloor(m-1)/2\rfloor .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We first give the construction for bounded $m\lambda$. We then
+modify its treatment of the larger targets to cover arbitrary rates.
+
+\emph{Targets with at least three points.}
+Use the one-point deletion in \eqref{eq:reserve}.
+At target size three the lower bound is
+$e^{-\lambda}(2+\lambda)^3/(4m\lambda^2)$ and tends to infinity.
+For three distinct target labels $i,j,k$, choose the
+label to be duplicated by Lemma~\ref{lem:round}, so that each label
+is chosen at most $\lceil\binom m3/m\rceil$ times. For other targets
+use the first positive coordinate as before. This assignment remains
+injective. A source for three distinct labels has a unique repeated
+label and can only supply that triple under this assignment.
+
+\emph{Targets with two points on one circle.}
+Write $b=e^{-\mu}(\mu/m)^2$. Label $i$ needs mass $b/2$ at $ii$.
+There are at least
+\[
+             \binom{m-1}2-\left\lceil\binom m3/m\right\rceil
+                            \sim m^2/3
+\]
+unused rows of the form $iijk$ with $i,j,k$ distinct. Each has
+mass $b_4/2$. Use $\lfloor b/b_4\rfloor$ such rows in full, keeping
+the two points on $i$. There are enough since
+$b/b_4\le m^2 e^\lambda/(2+\lambda)^2=(1/4+o(1))m^2$. The remainder
+is less than $b_4/2<b_3/6$ and comes from the row $iii$ by one
+deletion. Distinct choices of the doubled label use disjoint rows.
+
+\emph{Targets with two points on different circles.}
+Each pair needs mass $b$. Request $d=\lfloor b/b_3\rfloor\le B_m$
+distinct three-label rows containing this pair, retaining both of
+its points from each such row. The remaining mass $b-db_3$ is less
+than $b_3$ and is available from the rows $iij,ijj$ combined, by
+one deletion. We allocate the requested distinct triples jointly
+with the singleton requests below.
+
+\emph{Singletons.}
+For each label request $t$ distinct three-label rows containing it,
+where $0\le t\le T_m$ is an integer. All vertex and pair requests
+can be met using different triples. For a fractional allocation, each
+triple offers $d/(m-2)$ to each of its three pairs and
+$t/\binom{m-1}2$ to each of its three vertices. The total offered
+by a triple is at most one by \eqref{eq:resources}. Now apply
+Lemma~\ref{lem:round}. The resulting choices on these rows depend
+only on labels, so the retained points have the prescribed
+conditional distributions.
+
+The cyclic assignment of two-label pairs supplies $k b_2$ per
+label. The $t$ triples supply $t b_3$ more. The same-circle pairs
+supply any additional mass between zero and $b_2/2$ per label.
+Since $b_3/b_2=\lambda/m<1/2$, the intervals for consecutive $t$
+overlap, yielding \eqref{eq:inner}. All unused inputs go to the
+empty set. None of the input rows used in one class is reused in
+another, except for the explicitly joint allocation of triples.
+
+If $m\lambda$ is unbounded, the first step may ask too much of a
+single row. Lemma~\ref{lem:large} in the appendix gives the required
+replacement for the first two steps. It uses no input of size three
+other than $iii$. The remaining steps are unchanged, since
+$B_m=O(m\lambda)=o(m)$ and $T_m\sim m^2/6$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:limit}]
+As $\lambda\to0$, the derivative $ds/d\mu=(1+O(\lambda^2))/(mb_2)$
+uniformly for $0\le\mu\le U$. Relative lengths in the two coordinates
+therefore differ by $o(1)$. We have $s_*\sim m/2$ and
+\[
+ \ell_+=\frac12+\frac{m\lambda}{6}(1+O(\lambda)),\qquad
+ \ell_-=\frac12+\frac{m\lambda}{6}(1+o(1)).
+\]
+The second estimate follows from $B_m=O(m\lambda)$ and
+$T_m\sim m^2/6$. Lemma~\ref{lem:outer} bounds the covered length
+in each unit interval above by $\min(1,\ell_+)$. By
+Lemma~\ref{lem:inner} the first $\lfloor(m-1)/2\rfloor$ such
+intervals, up to truncation at $s_*$, are covered to length at least
+$\min(1,\ell_-)$. The uncovered end effects are $o(m)$.
+This proves \eqref{eq:lim}. When $a>3$, consecutive intervals in
+\eqref{eq:inner} overlap for all sufficiently large $m$.
+\end{proof}

@@ -1,0 +1,236 @@
+\section{When can a Poisson process be split?}
+Let $\Pi$ be a homogeneous Poisson process of intensity $a+b$
+on $[0,1]$, where $a\ge b>0$. A \emph{split} is a measurable
+function of $\Pi$ partitioning its points into $A$ and $B$,
+where $A$ is a Poisson process of intensity $a$ and $B$ is a
+Poisson process of intensity $b$. The two processes need not be
+independent. With external coins one could label the points
+independently. Here the only source of randomness is the observed
+configuration, and every point used to make a choice will be visible
+in one of the two outputs.
+
+Angel, Holroyd and Soo~\cite[Section~6.3, Question~4]{AHS} asked
+for necessary and sufficient conditions on the intensities.
+We give such a condition for all sufficiently large inputs,
+uniformly in the split proportion. Near the equal split we give the full feasible set,
+and we also determine the least total for any positive split. References
+to numbered results use the arXiv versions.
+
+Let $N,I,J$ have the required Poisson laws with means $a+b,a,b$,
+respectively. The following criterion uses only these three laws.
+Set
+\[
+ \kappa=\frac{b}{\log(1+b/a)},\qquad K=\lfloor\kappa\rfloor,
+ \qquad \Delta_i=\Pr(N\ge i+2)-\Pr(I\ge i).
+\]
+The integer $K$ is the last size at which the entire input can go
+to $A$. For $i>K$, if $I\ge i$ but $N<i+2$, then $I=i$ and
+$J=1$. The excess of the first event over the second upper tail
+therefore uses up a separate part of the probability of $J=1$.
+Our main result is that this elementary restriction suffices.
+
+\begin{theorem}\label{thm:limit}
+There exists $a_0<\infty$ such that for every $a\ge a_0$ and every
+$0<b\le a$, a split exists if and only if
+\begin{equation}\label{eq:criterion}
+       V(a,b):=be^{-b}-\sum_{i>K}(-\Delta_i)_+\ \ge0 .
+\end{equation}
+The sum has only finitely many nonzero terms. Let
+$b_0=1.2897636566\ldots$ be the positive solution of
+$b+2be^{-b}=2$. For all sufficiently large $a$ a split exists for
+every $b\in[b_0,a]$. For each $\epsilon>0$ no split exists for
+$0<b\le b_0-\epsilon$ once $a$ is sufficiently large.
+\end{theorem}
+
+The criterion is necessary for every $a,b$. We do not specify a
+numerical value of $a_0$. For ordinary thinning, which prescribes
+only the law of $A$, the limiting threshold for $b$ is
+one~\cite{AHS}. At a fixed proportion ordinary thinning remains
+possible when the input intensity is increased~\cite[Corollary~2(ii)]{AHS}.
+The behavior of a partition is different.
+
+\begin{theorem}\label{thm:oscillation}
+Write $B(b)=b/2+be^{-b}-1$ and
+\[
+  s_-=\frac{1+b_0}{3\sqrt{2\pi}\,B'(b_0)},\qquad
+  s_+=\frac{7-2b_0}{3\sqrt{2\pi}\,B'(b_0)} .
+\]
+Let $C(\theta)$ count the connected components of the set of $a>0$
+for which $(a,\theta a)$ admits a split. Then
+\[
+        C(\theta)\sim\frac{s_+-s_-}{\sqrt{b_0\theta}}
+             \qquad(\theta\downarrow0).
+\]
+At fixed $b=b_0-\delta$, the number of components on $a\ge A_0$
+is asymptotic to $(s_+^2-s_-^2)/\delta^2$ as $\delta\downarrow0$,
+for every sufficiently large fixed $A_0$.
+\end{theorem}
+
+Thus as the split ratio decreases the number of feasible intervals
+is unbounded, with leading constant $(s_+-s_-)/\sqrt{b_0}
+\approx0.59372$. Both loss and recovery of feasibility already
+occur on the diagonal.
+
+\begin{theorem}\label{thm:main}
+Let $c>0$. A split with $a=b=c$ exists precisely when
+\begin{equation}\label{eq:range}
+        c\in[\log 4,c_*]\ \cup\ [\log 8,\infty),
+        \qquad e^{c_*}=1+c_*+c_*^2,\quad c_*>0.
+\end{equation}
+\end{theorem}
+
+\begin{center}
+\begin{tikzpicture}[x=2.95cm,y=1cm]
+\draw[gray!70,thin,->] (0.85,0)--(3.14,0) node[right,ink] {$c$};
+\draw[sea,line width=2pt] (1.386294,0)--(1.793282,0);
+\draw[sea,line width=2pt,->] (2.079442,0)--(3.07,0);
+\foreach \x/\t in {1.386294/{\log 4},1.793282/{c_*},2.079442/{\log 8}}{
+  \fill[sea] (\x,0) circle (2.05pt);
+  \node[below,inner sep=4pt] at (\x,0) {$\t$};}
+\node[above,ink,font=\small] at (1.589,0.06) {feasible};
+\node[above,ink,font=\small] at (2.56,0.06) {feasible};
+\end{tikzpicture}
+\end{center}
+
+For example, one can split at $c=1.7$ and at $c=2.1$, but not
+at $c=1.9$. The individual thinning from $2c$ to $c$ is possible
+throughout the gap by the left endpoint of \eqref{eq:range}
+and the monotonicity just mentioned.
+
+
+In fact the two intervals persist when the intensities are
+perturbed independently. Write $\alpha=a/(a+b)$ and
+$\beta=1-\alpha$. Let $U(\alpha)$ be the positive root of
+\[
+           e^{\alpha u}+e^{\beta u}=2+u+u^2/2,
+\]
+and put
+\[
+   L(\alpha)=\frac{-2\log\beta}{\alpha},\qquad
+   T(\alpha)=\frac{-3\log\alpha}{\beta}.
+\]
+The root exists and is unique: after subtracting $2+u$ on both
+sides and dividing by $u^2$, the left side increases strictly
+from $(\alpha^2+\beta^2)/2$ to infinity.
+
+\begin{theorem}\label{thm:near}
+There is $\epsilon>0$ such that for every
+$1/2\le\alpha<1/2+\epsilon$ the feasible totals $\lambda=a+b$
+at this proportion are precisely
+\begin{equation}\label{eq:near}
+      [L(\alpha),U(\alpha)]\ \cup\ [T(\alpha),\infty).
+\end{equation}
+\end{theorem}
+
+Here $L$ is the first total at which $B$ can receive a whole
+pair, $T$ the first at which $A$ can receive a whole triple.
+The intermediate endpoint $U$ comes from the demand for empty
+outputs. The theorem includes \eqref{eq:range}. At the fixed
+total $2\log 4$, the equal split is isolated among feasible
+proportions. We will also see that it is not the only feasible
+proportion at this total.
+
+If the proportion can be chosen, the picture simplifies to a
+single interval. The least intensity is achieved at unequal
+outputs, even though the problem is symmetric under interchanging
+the two sides.
+
+\begin{theorem}\label{thm:minimum}
+Let $(a_\circ,b_\circ)$ denote the unique solution with
+$0<b_\circ<\log4$ of
+\[
+ e^{b_\circ}a_\circ^2=(a_\circ+b_\circ)^2,\qquad
+ \cosh a_\circ\cosh b_\circ+1+a_\circ+b_\circ
+                   =e^{a_\circ}+e^{b_\circ}.
+\]
+A Poisson process of positive intensity $\lambda$ admits a split
+into two positive intensities if and only if
+$\lambda\ge\lambda_\circ=a_\circ+b_\circ=2.57980624\ldots$.
+At equality the only ordered pair with $a\ge b$ is
+$(a_\circ,b_\circ)\approx(1.51434920,1.06545705)$.
+Moreover, throughout some neighborhood of this pair a split is
+possible precisely when
+\[
+            e^ba^2\ge(a+b)^2,\qquad
+            \cosh a\cosh b+1+a+b\ge e^a+e^b.
+\]
+\end{theorem}
+
+The second inequality comes from a small piece of independence
+forced by the three Poisson laws: the two output counts have
+independent parities.
+
+On Euclidean space Holroyd, Lyons and Soo~\cite[Theorem~1]{HLS}
+constructed isometry-equivariant splittings. Their finite-volume
+construction~\cite[Proposition~8]{HLS} takes an additional independent
+uniform variable. On a single finite interval the entire input may
+have to go to one side. On such an event its positions are visible
+to that side, including any random seed extracted from them.
+
+\subsection{Where the gap comes from}
+Scale probabilities by $e^{a+b}$ and denote the input and target
+count masses by
+\[
+ P_n=(a+b)^n/n!,\qquad Q_n=e^b a^n/n!,\qquad R_n=e^a b^n/n!.
+\]
+For $n\ge1$, let $u_n$ be the mass of giving the entire $n$-point
+input to $A$ and $v_n$ the corresponding mass for $B$. Necessarily
+\begin{align}
+ \sum_{n\ge1}u_n=e^a-1,\qquad &\sum_{n\ge1}v_n=e^b-1,\qquad
+ u_n+v_n\le P_n, \label{eq:empty}\\
+ u_n>0\ \Longrightarrow\ P_n\le Q_n,\qquad&
+ v_n>0\ \Longrightarrow\ P_n\le R_n.\label{eq:dom}
+\end{align}
+The first line counts empty outputs after removing the empty input.
+For the second, let $E$ be the set of $n$-point configurations
+given wholly to $A$ and $\nu_n$ the law of $n$ unordered independent
+uniform points. The output assigns mass $Q_n\nu_n(E)$ to $E$,
+of which $P_n\nu_n(E)$ already comes from input size $n$.
+If $u_n>0$, division gives the claim. The argument for $B$ is identical.
+
+For $a=b=c$ the last possible size in \eqref{eq:dom} is
+$K=\lfloor c/\log 2\rfloor$. Hence
+\begin{equation}\label{eq:emptycap}
+             2(e^c-1)\le\sum_{n=1}^{K}(2c)^n/n!.
+\end{equation}
+For $K\le1$ this fails. For $K=2$ it says $e^c\le1+c+c^2$.
+The function $(e^c-1-c)/c^2$ increases strictly from $1/2$ to
+infinity by its power series, and its value crosses one between
+$\log 4$ and $\log 8$ (at $c_*\approx1.79328$).
+This proves necessity in Theorem~\ref{thm:main}.
+
+\subsection{How sufficiency is proved}
+
+There are two problems. A table of the two output counts must have
+three prescribed projections, including the law of their sum. Even
+given such a table, positions on the events that one side receives
+the whole input can be biased. In Section~\ref{sec:realization}
+we test overlapping subsets with separate coordinates of the same
+points. After one candidate is fully revealed the other tests
+remain independent. This turns a count allocation into a
+deterministic partition even when the available slack is
+exponentially small. Proposition~\ref{prop:pair} shows how a triangle
+constraint on positions can obstruct an otherwise feasible count table
+for a two-size input law. Section~\ref{sec:counts} gives a direct
+construction when both Poisson intensities are large.
+
+Section~\ref{sec:obstruction} derives \eqref{eq:criterion} and
+counts the feasible intervals using Theorem~\ref{thm:limit}.
+Near $b_0$, equality in the criterion can force \emph{all} outputs
+of size one on the smaller side to occur at specific input sizes.
+In Section~\ref{sec:critical} we attain each compulsory mass exactly.
+The far tail uses a quantile coupling with a fixed point adjustment.
+For the remaining rows, a local change in the columns for two and
+three points corrects just one crossing probability at a time.
+Sections~\ref{sec:complete} and~\ref{sec:away} finish the proof of
+Theorem~\ref{thm:limit}.
+
+Sections~\ref{sec:tail}--\ref{sec:certificate} give two finite
+systems for equal intensities, with exact rational sign certificates.
+Section~\ref{sec:near} extends both constructions off the diagonal
+and completes the proof of Theorems~\ref{thm:main} and~\ref{thm:near}.
+Section~\ref{sec:minimum} proves
+Theorem~\ref{thm:minimum} by allowing a singleton to choose its side
+according to its position. Its two further finite constructions have
+interval certificates. Theorems~\ref{thm:limit} and~\ref{thm:oscillation}
+do not use any of these computations.

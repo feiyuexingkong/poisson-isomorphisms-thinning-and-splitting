@@ -1,0 +1,94 @@
+\section{Verification on continuous intervals}\label{sec:certificate}
+
+\begin{lemma}\label{lem:cert}
+Each of the two specified systems has a unique solution on its
+stated support. The solution is nonnegative throughout its interval,
+including the endpoints. All trial capacities and endpoint
+inequalities in Sections~\ref{sec:up} and~\ref{sec:low} hold.
+\end{lemma}
+
+\begin{proof}
+Here are the finite certificates and the arithmetic for checking them.
+A complete implementation is provided in \texttt{verify.py}. Treat
+$c,y$ as indeterminates and work with rational coefficients. Multiply
+all masses, demands and bounds in Section~\ref{sec:low} by $P_2^2$
+to clear denominators. No scaling is needed in Section~\ref{sec:up}.
+An unknown gives a column with a one in its input equation and
+a one for each of its two outputs. Subtract known contributions
+from the corresponding right sides. Thus the two matrices have
+entries zero and one, with polynomial right sides.
+
+Eliminate by rational row operations. In the lower interval the
+column rank is $34$, in the upper interval $36$. In each case
+the three remaining right sides vanish identically. Equivalently,
+substitution of the resulting polynomial solutions gives every
+original equation as a polynomial identity. We need the signs of
+the following $43$ polynomials in each case.
+\begin{itemize}
+\item For the lower interval check the three masses $u,v,w$, the $34$ scaled
+solutions, and the six scaled differences between the upper bounds
+in \eqref{eq:partial} and the corresponding solutions.
+\item For the upper interval check the seven quantities in \eqref{eq:posup} and
+the $36$ solutions.
+\end{itemize}
+Remove all factors $y-4$ and $1+c+c^2-y$ in the lower case and
+$y-8$ in the upper case by exact division. They are nonnegative
+on the respective domains, and we need only check the quotients.
+This step also accounts for all possible endpoint zeros.
+
+For each remaining polynomial $f(c,y)=\sum a_{ij}c^iy^j$ take
+the rational interval $[l,h]$ in Table~\ref{tab:cert}. It contains
+the relevant parameter interval. To check this and the signs,
+use the bounds for $0\le z<14$
+\[
+ T(z)=\sum_{k=0}^{12}\frac{z^k}{k!}
+ \ \le\ e^z\ \le\ T(z)+\frac{z^{13}}{13!(1-z/14)} .
+\]
+The upper bound sums a geometric majorant. In particular
+$e^{1.386}<4$, $e^{1.794}>1+1.794+1.794^2$ and $e^{2.079}<8$.
+A lower polynomial for $f(c,e^c)$ is
+\[
+ p(c)=\sum_{i,j}a_{ij}c^i T(jc)
+       +\sum_{\substack{a_{ij}<0\\ j>0}}
+         \frac{a_{ij}c^i(jc)^{13}}{13!(1-jh/14)}.
+\]
+Here $jh<14$ in every term. With $d=\deg p$, expand
+\begin{equation}\label{eq:sign}
+       (1+t)^d\,p\left(\frac{l+ht}{1+t}\right).
+\end{equation}
+Every coefficient is positive, as recorded in Table~\ref{tab:cert}.
+For explicit arithmetic, if $p(c)=\sum_i p_i c^i$, the coefficient
+at index $k$ is
+\[
+ \sum_{i=0}^d p_i\sum_{s=0}^{\min(i,k)}
+   \binom{i}{s}\binom{d-i}{k-s}l^{i-s}h^s ,
+\]
+with out-of-range binomial coefficients zero. This gives positivity
+on $[l,h)$ by $t\ge0$, and at $h$ by the leading coefficient.
+Restoring the factors and the positive scaling proves the claim.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+System & $[l,h]$ & Factors removed & Max.\ degree &
+  Positive coefficients\\
+\midrule
+Lower & $[1.386,1.794]$ & $2,\ 8$ & $24$ & $849/849$\\
+Upper & $[2.079,3]$ & $1$ & $16$ & $663/663$\\
+\bottomrule
+\end{tabular}
+\caption{Exact arithmetic for \eqref{eq:sign}. The two lower counts
+give total multiplicities of $y-4$ and $1+c+c^2-y$, respectively.
+All decimal bounds in this section are rationals.}
+\label{tab:cert}
+\end{table}
+
+The two certificates use only the supports in
+\eqref{eq:supportup}, \eqref{eq:triples}, \eqref{eq:partial}
+and \eqref{eq:ordlow}, together with the four full blocks preceding
+\eqref{eq:partial}. Linear programming helped locate the supports.
+The verification requires only rational operations and does not
+invoke a numerical solver.

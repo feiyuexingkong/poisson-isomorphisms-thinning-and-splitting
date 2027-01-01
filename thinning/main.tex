@@ -1,0 +1,92 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[letterpaper,textwidth=6.02in,textheight=8.65in,top=1.15in,headheight=15pt,headsep=17pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype,enumitem}
+\usepackage{tikz}
+\usepackage{fancyhdr}
+\usepackage[unicode,colorlinks,bookmarksnumbered,linktoc=all]{hyperref}
+\definecolor{ink}{HTML}{183E55}
+\definecolor{sea}{HTML}{006A67}
+\definecolor{faint}{HTML}{D7E0E3}
+\hypersetup{linkcolor=ink,citecolor=sea,urlcolor=sea,
+  pdfauthor={Caocheng Wang},pdftitle={Equivariant thinning of finite point processes},
+  pdfsubject={Deletion marginals, symmetry and Poisson thinning}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Equivariant thinning of finite point processes}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.24pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1em}
+\setlist{nosep,topsep=4pt,itemsep=2pt}
+\raggedbottom
+\clubpenalty=9000
+\widowpenalty=9000
+\displaywidowpenalty=9000
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\Large\bfseries Equivariant thinning of finite point processes\par}
+\vspace{7pt}
+{\large Caocheng Wang\par}
+{\small Department of Mathematical Sciences, Tsinghua University\par}
+{\small \href{mailto:wcc23@mails.tsinghua.edu.cn}{\texttt{wcc23@mails.tsinghua.edu.cn}}\par}
+\vspace{3pt}
+{\small 1 January 2027 \quad $\cdot$ \quad Version 1.0\par}
+\end{center}
+\begin{abstract}
+Angel, Holroyd and Soo asked which deterministic Poisson thinnings
+commute with all isometries of the circle or with rotations of the
+two-sphere. We give the exact intensity criteria and the minimum
+total variation error when symmetry precludes an otherwise feasible
+thinning. More generally, suppose a pair admits a symmetric invariant
+statistic with diffuse law conditional on either point. For arbitrary
+count distributions the only extra constraint concerns the empty
+output. We prove this by constructing invariant sets with prescribed
+deletion marginals. Even actions with identical feasibility criteria
+can have different third-order errors at low intensities.
+Without conditional diffuseness the first obstruction can occur at
+any odd prime sample size. For independently rotating circles of
+equal mass the feasible intensities can form arbitrarily many
+disjoint intervals. For labelled components acted on by a
+two-dimensional torus, deciding whether symmetry preserves every
+feasible thinning is NP-complete.
+\end{abstract}
+\input{sections/intro}
+\input{sections/criterion}
+\input{sections/purification}
+\input{sections/selection}
+\clearpage
+\input{sections/profile}
+\input{sections/precision}
+\input{sections/torus}
+\input{sections/partition}
+\input{sections/late}
+\input{sections/circles}
+\input{sections/limits}
+\input{sections/discussion}
+\appendix
+\input{sections/reservation}
+\section*{AI assistance and formal verification}
+OpenAI Codex was used extensively to explore proofs, develop mathematical
+arguments, prepare this manuscript and formalize results in Lean.
+The accompanying repository contains the Lean sources and instructions
+for independent verification.
+
+\input{sections/references}
+\end{document}

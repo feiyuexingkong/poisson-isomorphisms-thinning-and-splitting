@@ -1,0 +1,258 @@
+\section{Independent rotations on a union of circles}
+\label{sec:circles}
+
+We now keep the labels fixed and let the circles rotate independently.
+A pair on a single circle carries a continuous angular separation.
+A pair with one point on each of two specified circles runs through a
+single orbit. This distinction changes the set of feasible intensities.
+
+Let $S$ be a disjoint union of $m\ge2$ circles with respective masses
+$w_1,\ldots,w_m>0$ summing to one and uniform measure within each.
+The group is $G=\mathrm{SO}(2)^m$. Almost surely two points can be
+oriented. Use the labels when they differ and the initial point of the
+shorter oriented arc otherwise. Hence $\tau=0$. Condition
+\eqref{eq:diffuse} fails on every pair of distinct circles.
+
+\begin{proposition}\label{prop:weights}
+For any such weights there is a Poisson thinning feasible without the
+group constraint and infeasible with it.
+\end{proposition}
+\begin{proof}
+Let $b=\min_i w_i$ and $\mu=3b\lambda^2/4$. For sufficiently small
+$\lambda>0$ we have $\mu<\lambda-\log(1+\lambda)$, so the unrestricted
+criterion holds with $k=0$ in \cite[Theorem~1(ii)]{AHS}. Every positive
+count is an excess count. A circle of weight $b$ must receive singleton
+mass $(3b^2/4+o(1))\lambda^2$. If it receives any two-point orbit with
+distinct labels, it receives at least $e^{-\lambda}b^2\lambda^2$.
+Otherwise its supply is at most
+$e^{-\lambda}b^2\lambda^2/2+\Pr(X\ge3)$. Neither is possible for all
+sufficiently small $\lambda$.
+\end{proof}
+
+\subsection{Exact intervals at low intensity}
+
+From now on $w_i=1/m$. Write $X,Y$ for Poisson counts of respective
+means $\lambda,\mu$, with $0\le\mu<\lambda$. Set
+\begin{equation}\label{eq:notation}
+ F=e^{-\lambda}(1+\lambda),\qquad
+ b_j=e^{-\lambda}(\lambda/m)^j,\qquad
+ q_0=e^{-\mu},\qquad q_1=\mu e^{-\mu}.
+\end{equation}
+Thus $b_j$ is the probability of one point on each of $j$ specified
+circles and no other points. Denote by $\mathcal A_m(\lambda)$ the
+set of feasible target intensities in $[0,\lambda)$. For $0<\lambda\le1$
+the unrestricted set is $[0,U]$ with $U=\lambda-\log(1+\lambda)$.
+Indeed, every positive count is an excess count, so $q_0\ge F$ is
+necessary, and \cite[Theorem~1(ii)]{AHS} gives sufficiency.
+
+\begin{theorem}\label{thm:bands}
+Let $0<\lambda\le1/m$ and $K=\lfloor(m-1)/2\rfloor$. Then
+$\mu\in\mathcal A_m(\lambda)$ if and only if for some integer
+$0\le k\le K$,
+\begin{equation}\label{eq:two}
+ q_1\ge mkb_2,\qquad
+ q_0\ge F+\left(\binom m2-mk\right)b_2 .
+\end{equation}
+With $g(t)=te^{-t}$ and the inverse taken on $[0,1]$, define
+\begin{equation}\label{eq:ends}
+ L_k=g^{-1}(mkb_2),\qquad
+ U_k=-\log\left[F+\left(\binom m2-mk\right)b_2\right].
+\end{equation}
+Then $\mathcal A_m(\lambda)$ is the disjoint union of the
+$\lceil m/2\rceil$ closed intervals $[L_k,U_k]$ with
+$L_k<U_k$ and $U_k<L_{k+1}$ whenever the latter index exists.
+Its largest point equals $U$ exactly when $m$ is odd.
+\end{theorem}
+
+\begin{figure}[htbp]
+\centering
+\input{sections/intervals}
+\caption{Feasible target intensities for independent rotations, at
+the same source intensity $\lambda=0.1$. The horizontal coordinate
+is $\mu/(\lambda-\log(1+\lambda))$, so the full axis is feasible
+without symmetry constraints. The bars are the closed intervals
+in \eqref{eq:ends}. Only the odd rows reach the right boundary.}
+\label{fig:segments}
+\end{figure}
+
+Figure~\ref{fig:segments} compares the first eight cases. The gaps
+come from a restriction at each individual circle. An orbit assigned
+to that circle adds exactly $b_2$ to its singleton supply. No amount
+strictly between zero and $b_2$ can be drawn from that orbit.
+
+\begin{proof}[Necessity in Theorem~\ref{thm:bands}]
+An input of size one must be deleted and an input of size two can
+return at most one point, almost surely. For each distinct pair of
+labels the decision to return a singleton, and its label if returned,
+are constant on the whole orbit. Write $d_i$ for the number of these
+orbits assigned to label $i$. Write $H_i$ for the probability of at
+least three input points, with at least one on circle $i$. Then
+\begin{equation}\label{eq:slots}
+      d_i b_2\le q_1/m\le d_i b_2+b_2/2+H_i .
+\end{equation}
+The term $b_2/2$ accounts for two points on circle $i$ alone.
+
+For three points use the exact probability of hitting circle $i$.
+For $n\ge4$ use the upper bound $n/m$. This gives
+\begin{align*}
+ \frac{H_i}{b_2}
+ &\le \frac{\lambda}{6}(3m-3+1/m)
+             +m\sum_{n\ge4}\frac{\lambda^{n-2}}{(n-1)!}\\
+ &\le \frac{m\lambda}{2}-\frac{(3-1/m)\lambda}{6}
+             +\frac{m\lambda^2}{6(1-\lambda/4)}
+ <\frac12 .
+\end{align*}
+Indeed $m\lambda\le1$ and $\lambda\le1/2$. By \eqref{eq:slots},
+all $d_i$ equal $k=\lfloor q_1/(mb_2)\rfloor$. The $mk$ assigned
+orbits use distinct pairs, so $k\le K$. The remaining
+$\binom m2-mk$ orbits go to the empty set, giving \eqref{eq:two}.
+\end{proof}
+
+\subsection{Allocating the inputs of size at least three}
+
+We give the construction in detail because matching the total point
+counts alone would allow a fractional decision on a single orbit.
+We use the following elementary rounding fact.
+
+\begin{lemma}\label{lem:round}
+For each $1\le j\le m$ one can choose one element of each $j$-subset
+of $[m]$ so that the numbers of choices received by any two elements
+differ by at most one. More generally, distinct $j$-subsets can
+supply prescribed nonnegative integer demands at vertices and pairs
+contained in them whenever a fractional allocation does so with
+capacity one per $j$-subset.
+\end{lemma}
+\begin{proof}
+Use a bipartite network from $j$-subsets to eligible recipients.
+For the first assertion each subset sends one unit, initially
+$1/j$ to each member. At each recipient impose the floor and ceiling
+of $\binom mj/m$ as lower and upper bounds. For the second assertion
+use the given integer demands as both bounds, and allow unused supply.
+These networks have integral feasible flows. To see this directly,
+close the network to a circulation by an arc from sink to source.
+The arcs carrying noninteger values, viewed as undirected edges, have
+no vertex of degree one by conservation. Along a cycle adjust the flow
+in the two possible directions with opposite signs until some value
+becomes integral, without crossing any integer bound. Repetition
+terminates.
+\end{proof}
+
+In the following construction a \emph{row} specifies a vector of point
+counts on the $m$ circles. Given the row, the positions on each circle
+are independent uniform points, independently across circles. If a
+label occurs at least twice, the circle deletion rule of
+\cite[Proposition~12]{AHS} deletes one point there and supplies an
+invariant uniform variable independent of the remaining points.
+This also follows from Proposition~\ref{prop:order} and
+Lemma~\ref{lem:pairs} with a recursive bisection of the winning order.
+Thus a portion of that row can be used to supply the configuration
+after this deletion, with its correct conditional law. On the rest of
+the row the same variable can choose a singleton label according to
+any prescribed proportions among labels present. Select its only
+point if unique, or the point starting the largest clockwise gap
+otherwise. The event choosing the label is invariant, so the point
+is conditionally uniform by rotation invariance. Ties and exceptional
+configurations form invariant null sets on which we return the empty
+set. Every subdivision below uses a row with a repeated label.
+
+\begin{lemma}\label{lem:residual}
+Suppose $0<\lambda\le1/m$ and $0\le\mu\le U$. Put
+\[
+ H=\Pr(X\ge3),\qquad V=\Pr(Y\ge2),\qquad R=H-V,\qquad S_2=mb_2/2.
+\]
+From the rows of size at least three one can supply all target rows of
+size at least two. The unused mass satisfies $0\le R<S_2$.
+It can either be sent entirely to the empty set or entirely to
+singletons, with mass $R/m$ at each label.
+\end{lemma}
+
+\begin{proof}
+The inequality $\log(1+\lambda)\ge 2\lambda/(2+\lambda)$ follows
+by differentiation. In particular,
+\begin{equation}\label{eq:muupper}
+                    \mu\le U\le\lambda^2/(2+\lambda).
+\end{equation}
+If $\mu>0$, for each target vector $y$ with $s=\sum_i y_i\ge2$,
+let $i$ be its first positive coordinate and use the source
+$z=y+e_i$. Different targets have different sources. Writing $P(z)$
+and $Q(y)$ for the row probabilities,
+\begin{align}
+ \frac{P(z)}{Q(y)}
+ &= e^{-\lambda+\mu}\frac{\lambda}{m(y_i+1)}
+                        (\lambda/\mu)^s\notag\\
+ &\ge \frac{e^{-\lambda}\lambda}{m(s+1)}
+                    \left(\frac{2+\lambda}{\lambda}\right)^s>1 .
+ \label{eq:reserve}
+\end{align}
+The lower bound increases in $s$ and at $s=2$ it is at least
+$25/(12\sqrt e)>1$, using $m\lambda\le1$ and
+$\lambda\le1/2$. Reserve the fraction $Q(y)/P(z)$ by deletion at
+$i$. If $\mu=0$ no reservation is needed. This proves $R\ge0$,
+and $H/S_2\le e^\lambda m\lambda/3<1$.
+
+For the option returning singletons, first assign each remaining
+row with a repeated label equally among its distinct labels.
+For rows with all $j$ labels distinct, $3\le j\le m$, make a whole
+choice by Lemma~\ref{lem:round}. Write $a_i$ for the singleton mass
+thus assigned to $i$. Before reservations, all repeated-label rows
+together contribute equally to every label. The reservations from
+size three also subtract the same total from each label. Indeed, with
+$b=e^{-\mu}(\mu/m)^2$, row $iii$ loses $b/2$ and the two rows
+$iij,ijj$ together lose $b$, split equally between $i$ and $j$ in
+the accounting. Reservations from larger rows have total mass
+$V_3=\Pr(Y\ge3)$. It follows that
+\begin{equation}\label{eq:spread}
+ \max_i a_i-\min_i a_i\le \sum_{j=3}^m b_j+V_3.
+\end{equation}
+
+For each pair $\{i,j\}$ the two rows $iij,ijj$ have combined
+remaining mass $b_3-b$, initially divided equally. Transfer the
+signed amount $(a_i-a_j)/m$ from $i$ to $j$ in those two rows,
+with all differences computed before any transfers. The net transfer
+out of $i$ is $a_i-\sum_j a_j/m$, exactly the required adjustment.
+It remains to check capacity. We have
+\[
+ \frac{1}{m b_3}\sum_{j=3}^m b_j\le\frac13 .
+\]
+For $m=2,3$ this is immediate. For $m\ge4$ the left side is at most
+$1/[m(1-1/m^2)]$. Also, by \eqref{eq:muupper} and
+$V_3\le\mu^3/6$,
+\[
+ \frac b{b_3}+\frac{2V_3}{m b_3}
+ \le\frac{e^\lambda m\lambda}{(2+\lambda)^2}
+      +\frac{e^\lambda m^2\lambda^3}{24}
+ \le \frac{4\sqrt e}{25}+\frac{\sqrt e}{48}<\frac13 .
+\]
+Together with \eqref{eq:spread} these bounds give
+$|a_i-a_j|/m<(b_3-b)/2$. The adjusted proportions can be used on
+the two remaining row portions. This finishes the construction.
+\end{proof}
+
+\begin{proof}[Sufficiency and endpoints in Theorem~\ref{thm:bands}]
+Assume \eqref{eq:two}. In particular $\mu\le U$. Index the circles
+cyclically, giving each label its pairs with the next $k$ labels.
+As $2k<m$, no pair is used twice. Send the other distinct-label
+pairs to the empty set. The assigned pairs give singleton mass
+$W=mkb_2$, equally spread over the labels. Pairs on the same circle
+can give any total between zero and $S_2$, also equally spread,
+by a common threshold on the shorter arc length.
+
+Using Lemma~\ref{lem:residual} and conservation of mass,
+\eqref{eq:two} becomes
+\[
+                         W\le q_1\le W+S_2+R .
+\]
+If $q_1\le W+S_2$, send the residual to the empty set and use
+$q_1-W$ from same-circle pairs. Otherwise send the full residual to
+singletons and use $q_1-W-R$ from same-circle pairs. Both amounts
+are feasible since $R<S_2$. The empty mass is then correct as well.
+
+Finally $0<U_k\le U<\lambda$ and $g$ is increasing on $[0,\lambda]$.
+At $\mu=U_k$ the construction of Lemma~\ref{lem:residual} gives
+\[
+           mkb_2<g(U_k)=mkb_2+S_2+R<m(k+1)b_2 .
+\]
+Thus $L_k$ exists, $L_k<U_k$, and $U_k<L_{k+1}$ when $k<K$.
+Inverting the two inequalities gives \eqref{eq:ends}.
+The last endpoint equals $U$ exactly when $\binom m2=mK$.
+\end{proof}

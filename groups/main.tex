@@ -1,0 +1,97 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[letterpaper,textwidth=6.02in,textheight=8.65in,top=1.15in,headheight=15pt,headsep=17pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype,enumitem}
+\usepackage{xcolor,booktabs}
+\usepackage{fancyhdr}
+\usepackage[unicode,colorlinks,bookmarksnumbered,linktoc=all]{hyperref}
+\definecolor{ink}{HTML}{183E55}
+\definecolor{sea}{HTML}{006A67}
+\definecolor{faint}{HTML}{D7E0E3}
+\hypersetup{linkcolor=ink,citecolor=sea,urlcolor=sea,
+  pdfauthor={Caocheng Wang},pdftitle={Poisson splitting on locally compact groups},
+  pdfsubject={Coding windows, symmetries and homogeneous spaces}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Poisson splitting on locally compact groups}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.24pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1em}
+\setlist{nosep,topsep=4pt,itemsep=2pt}
+\raggedbottom
+\clubpenalty=9000
+\widowpenalty=9000
+\displaywidowpenalty=9000
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newcommand{\G}{\Gamma}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\PP}{\operatorname{PPP}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\Large\bfseries Poisson splitting on locally compact groups\par}
+\vspace{4pt}
+{\large Coding windows, symmetries and homogeneous spaces\par}
+\vspace{7pt}
+{\large Caocheng Wang\par}
+{\small Department of Mathematical Sciences, Tsinghua University\par}
+{\small \href{mailto:wcc23@mails.tsinghua.edu.cn}{\texttt{wcc23@mails.tsinghua.edu.cn}}\par}
+\vspace{3pt}
+{\small 1 January 2027 \quad $\cdot$ \quad Version 1.0\par}
+\end{center}
+
+\begin{abstract}
+Every Poisson process on a nondiscrete noncompact locally compact
+second countable group admits a finitary equivariant partition at
+any two positive complementary intensities. Each output separately
+can carry independent uniform marks. We prove the case left open
+by Wilkens, where the unmarked partition uses a fixed window.
+On an exhaustion by compact open subgroups we determine the
+least prediction error for marked outputs at every level.
+We also prescribe full symmetry groups and classify the possible
+volume-preserving affine extensions over non-Archimedean local
+fields. A second construction applies to homogeneous spaces
+admitting a frame determined by finitely many points. It gives
+equivariant splittings and isomorphisms, in particular for the
+full isometry group of every connected noncompact homogeneous
+Riemannian manifold.
+\end{abstract}
+
+\input{problem}
+\input{cut}
+\input{table}
+\input{realize}
+\input{symmetry}
+\input{blocks}
+\input{affine}
+\input{padic}
+\input{marked}
+\input{three}
+\input{regions}
+\input{frame_split}
+\input{iso}
+\section*{AI assistance and formal verification}
+OpenAI Codex was used extensively to explore proofs, develop mathematical
+arguments, prepare this manuscript and formalize results in Lean.
+The accompanying repository contains the Lean sources and instructions
+for independent verification.
+
+\input{references}
+\end{document}

@@ -1,0 +1,293 @@
+\section{Connecting a gap law to an exponential law}\label{sec:hazards}
+
+We now choose the arrow submeasure and the successive first-success
+laws.  Recall that \(F\leadsto U\) means that \(F=A+B\) for nonnegative
+measures \(A,B\) with \(A\ne0\) and
+\[
+  U=U(A,B)=\sum_{n\ge0} A*B^{*n}.
+\]
+A success may be randomized given the length, with probability
+\(dA/dF\).  We use this freedom to prescribe the density of \(A\)
+on a short interval.
+
+\begin{proposition}\label{prop:hazard-chain}
+Let \(F\) be an absolutely continuous probability law on
+\((0,\infty)\) with an exponential tail.  For every \(a>0\)
+there are a measure \(0\ne D\le F\) and probability laws \(U,V\)
+such that, writing \(G=G(F,D)\) and \(E=\operatorname{Exp}(a)\),
+\begin{equation}\label{eq:hazard-chain}
+  G\leadsto U,\qquad U\leadsto V,\qquad E\leadsto V .
+\end{equation}
+All four laws \(G,U,V,E\) are absolutely continuous, give mass one
+to \((0,\infty)\), and have a finite exponential moment of some
+positive order.
+In particular they have finite means.
+\end{proposition}
+
+For a law \(J\) write \(S_J(t)=J((t,\infty))\).  An exponential
+tail means \(S_J(t)\le C e^{-bt}\) for \(t\ge0\) and some \(C,b>0\).
+This is equivalent to a finite exponential moment at some positive
+argument.  Indeed, one direction follows from Markov's inequality,
+and for the other, Tonelli's theorem gives
+\[
+  \int e^{rx}\,J(dx)=1+r\int_0^\infty e^{rt} S_J(t)\,dt
+  \qquad (r>0).
+\]
+If \(J=A+B\) has this property and \(A\ne0\), then
+\(\int e^{rx}\,B(dx)<1\) for sufficiently small \(r>0\), by
+dominated convergence at zero.  Summing the geometric series gives
+a finite exponential moment for \(U(A,B)\).  At \(r=0\) the same sum
+gives total mass one.  If \(J\) is absolutely continuous then each
+term in the series is absolutely continuous, since \(A\le J\).
+
+\subsection{Smoothing by the two end gaps}
+
+\begin{lemma}\label{lem:hazard-smoothing}
+For \(F\) as above and any \(0\ne D\le F\), the law \(G(F,D)\)
+is absolutely continuous and has an exponential tail.
+We can choose \(D\) so that \(G(F,D)\) has a bounded
+continuous density on \(\mathbb R\).
+\end{lemma}
+
+\begin{proof}
+Let \((X_i,C_i)\) be independent copies of a length and its colour.
+Write \(L,R\) for the two arrow colours, each with length submeasure
+\(D/2\).  For \(n\ge0\), let \(H_n\) be the subdistribution of
+\(X_1+\dots+X_n\) on the event that there is no consecutive pair
+\(R,L\) within \(C_1,\dots,C_n\), with \(H_0=\delta_0\).
+A complete segment begins with \(L\) and ends with \(R\).
+Neither end can form a forbidden pair with its neighbour inside
+the segment.  The product formula for a complete segment thus gives
+\[
+  G(F,D)=(D/2)*(D/2)*\sum_{n\ge0} H_n.
+\]
+Indeed the initial conditioning on \(L\) contributes the reciprocal
+of the probability of \(L\), which cancels the probability that
+the colour just beyond the segment is \(L\).
+
+Set
+\[
+ q_r=\mathbb E\!\left[e^{r(X_1+X_2)}
+       \mathbf 1_{\{(C_1,C_2)\ne(R,L)\}}\right].
+\]
+Since \(q_0<1\) and \(F\) has a positive exponential moment,
+we have \(q_r<1\) for some \(r>0\) at which the moment of \(F\)
+is finite.  Discarding the test between the second and third
+positions gives
+\[
+  \int e^{rx} H_{n+2}(dx)\le q_r\int e^{rx}H_n(dx).
+\]
+The even and odd sums both converge.  Thus the interior measure
+\(\sum_n H_n\) is finite with a finite exponential moment, and the
+factorization proves the same moment bound and absolute continuity
+for \(G(F,D)\).
+
+Now let \(f\) be a density of \(F\) and choose \(M<\infty\) so that
+\(D(dx)=f(x)\mathbf 1_{\{f(x)\le M\}}\,dx\) has positive mass.
+The density \(g\) of \(D/2\) belongs to \(L^1\cap L^\infty\).
+Translation continuity in \(L^1\) gives
+\[
+  \sup_x |(g*g)(x+h)-(g*g)(x)|
+  \le \|g\|_\infty\,\|g(\cdot+h)-g\|_1\longrightarrow0 .
+\]
+Convolution with the finite interior measure preserves boundedness
+and uniform continuity.
+\end{proof}
+
+\subsection{A first-success law with exponential density bounds}
+
+In Lemma~22(4) of \cite{Spinka}, Spinka obtains the required hazard
+bounds by taking a first hit of a set of lengths.  We use the
+numbering of the arXiv version throughout this section.  Here we allow a
+randomized success and give a direct comparison proof.  The first
+exponential tilt normalizes the failure measure.  A second tilt
+supplies a strict inequality that will compensate for truncating
+the convolution at the left end of a half-line.
+
+\begin{lemma}\label{lem:hazard-envelopes}
+Suppose \(J\) is a probability law on \((0,\infty)\) with a
+continuous density and an exponential tail.
+There is a decomposition \(J=A+B\), with \(A,B\ne0\), for which
+\(U=U(A,B)\) has a density \(f_U\) satisfying
+\begin{equation}\label{eq:hazard-envelopes}
+ k e^{-\alpha t}\mathbf 1_{\{t\ge w\}}
+ \ \le\ f_U(t)\ \le\
+ K e^{-\alpha t}\mathbf 1_{\{t\ge0\}}
+ \qquad\text{for almost every }t\in\mathbb R
+\end{equation}
+for some \(\alpha,w,k,K>0\).
+\end{lemma}
+
+\begin{proof}
+Choose \(0<u<v\) and \(b>0\) so that \(J\) dominates
+\(P(dt)=b\mathbf 1_{(u,v)}(t)\,dt\) and \(J((v,\infty))>0\).
+Such a choice follows by taking a closed subinterval of an open
+interval on which the density is strictly positive.
+For sufficiently small \(\alpha>0\), the moment of \(J\) at
+\(2\alpha\) is finite and
+\[
+  0<\rho=\frac{\int e^{\alpha x}J(dx)-1}{\int e^{\alpha x}P(dx)}
+  <\frac12.
+\]
+Indeed the numerator tends to zero from above and the denominator
+tends to \(P(\mathbb R)>0\).  Set \(A=\rho P\), \(B=J-A\), and
+\(c=\rho b\).  Then \(B\ge A\), and
+\[
+ Q(dx)=e^{\alpha x}B(dx),\qquad R(dx)=e^{2\alpha x}B(dx)
+\]
+satisfy \(Q(\mathbb R)=1\) and \(1<R(\mathbb R)<\infty\).
+The strict inequality follows from
+\(R(\mathbb R)=\int e^{\alpha x}Q(dx)\) and positivity of the gaps.
+
+We use two comparisons for the renewal equation \(U=A+B*U\).
+For a finite nonnegative measure \(W\), the inequality
+\(A+B*W\le W\) implies \(U\le W\).  Indeed the positive part
+\(\Delta=(U-W)^+\) satisfies \(\Delta\le B*\Delta\).
+Taking masses gives \(\Delta=0\), since \(B(\mathbb R)<1\).
+Conversely, if \(W\le U\) on a measurable set \(H\) and
+\(W\le B*W\) on \(H^c\), then \(W\le U\) everywhere.
+In this case \(\Delta=(W-U)^+\) vanishes on \(H\), and on \(H^c\)
+we have \(W-U\le B*(W-U)\le B*\Delta\).  The same mass argument
+applies.
+
+For the upper bound take \(W\) with density
+\(K e^{-\alpha t}\mathbf 1_{\{t\ge0\}}\).
+For \(t\ge0\) the density of \(W-B*W\) is
+\(K e^{-\alpha t} Q((t,\infty))\), and it vanishes for \(t<0\).
+Since \(Q((v,\infty))>0\), choosing
+\[
+  K=\frac{c}{e^{-\alpha v}Q((v,\infty))}
+\]
+makes this density at least \(c\) on \((u,v)\).
+The first comparison gives the upper bound.
+
+For the lower bound we first find \(w>0\) such that on each
+\([w,T]\), \(T>w\), the measure \(U\) dominates a positive
+multiple of Lebesgue measure.  Take a continuous nonnegative
+function \(\phi\) bounded by \(c\mathbf 1_{(u,v)}\) and strictly
+positive on \((u,v)\).  For \(n\ge1\), \(A*B^{*(n-1)}\)
+dominates the measure with continuous density \(\phi^{*n}\).
+This density is positive throughout \((nu,nv)\), by induction
+using the nonempty open overlap in the convolution integral.
+Since \(nv>(n+1)u\) for all sufficiently large \(n\), these
+intervals cover a final ray.  Choose \(w\) inside it.  A finite
+subcover of \([w,T]\) yields a finite sum of these densities with
+strictly positive minimum on that interval.
+
+Consider now the measure \(W_0\) with density
+\[
+  h(t)=\big(e^{-\alpha t}+e^{-2\alpha t}\big)\mathbf 1_{\{t\ge w\}} .
+\]
+Writing \(x=t-w\), for \(t\ge w\) we have
+\begin{align*}
+  \frac{d(B*W_0)}{dt}(t)-h(t)
+  &= e^{-2\alpha t}
+     \big[R((-\infty,x])-1-e^{\alpha t}Q((x,\infty))\big]\\
+  &\ge e^{-2\alpha t}
+     \big[R((-\infty,x])-1-e^{\alpha w}R((x,\infty))\big].
+\end{align*}
+Here \(e^{\alpha x}Q((x,\infty))\le R((x,\infty))\).
+The last bracket tends to \(R(\mathbb R)-1>0\), so
+\(W_0\le B*W_0\) on \((T,\infty)\) for some \(T>w\).
+If \(U\ge\varepsilon\,dt\) on \([w,T]\), then
+\(W=(\varepsilon/2)W_0\le U\) on \((-\infty,T]\), since \(h\le2\).
+The second comparison, with \(H=(-\infty,T]\), yields \(W\le U\)
+and proves the lower bound with \(k=\varepsilon/2\).
+\end{proof}
+
+\subsection{A common first-success law}
+
+The success measure below can also be read off from the red points
+in the proof of Proposition~19 of \cite{Spinka}.  We first derive
+the common law directly, then describe the correspondence.
+
+\begin{lemma}\label{lem:hazard-common}
+Let \(J_1,J_2\) be absolutely continuous probability laws on
+\((0,\infty)\) with densities \(f_1,f_2\) and survival functions
+\(S_1,S_2\).  Suppose there are \(M,m,d>0\) such that, for
+\(i=1,2\),
+\[
+ f_i(t)\le M S_i(t)\quad\text{for almost every }t\ge0,\qquad
+ m S_i(t)\le f_i(t)\quad\text{for almost every }t>d .
+\]
+Then some law \(V\) satisfies \(J_1\leadsto V\) and \(J_2\leadsto V\).
+\end{lemma}
+
+\begin{proof}
+Choose \(0<\lambda<m e^{-Md}\) and write \(J,f,S\) for either
+triple.  The upper bound gives
+\(S(t+h)\ge (1-Mh)S(t)\) for \(t,h\ge0\) by integrating \(f\)
+and using monotonicity of \(S\).  Applying this inequality \(n\)
+times with \(h=d/n\) and \(n>Md\), then letting \(n\to\infty\),
+gives \(S(t)\ge e^{-Md}S(t-d)\) for \(t\ge d\).  Consequently
+\[
+ A_J(dt)=\lambda S(t-d)\mathbf 1_{\{t>d\}}\,dt
+\]
+is dominated by \(J\).  It has positive mass since \(S(0)=1\)
+and \(S\) is right-continuous.
+
+Put \(B_J=J-A_J\).  For \(z>0\), Tonelli's theorem gives
+\[
+ \int_0^\infty e^{-zt} S(t)\,dt
+   =\int\!\left(\int_0^x e^{-zt}\,dt\right)J(dx)
+   =\frac{1-\widehat J(z)}{z}.
+\]
+Thus \(\widehat A_J(z)=\lambda e^{-zd}(1-\widehat J(z))/z\).
+Since \(\widehat J(z)<1\), the common factor cancels and
+\[
+ \widehat{U(A_J,B_J)}(z)
+  =\frac{\widehat A_J(z)}{1-\widehat J(z)+\widehat A_J(z)}
+  =\frac{\lambda e^{-zd}}{z+\lambda e^{-zd}} .
+\]
+This determines the same law for both choices.  Indeed, pushing
+the laws forward under \(x\mapsto e^{-x}\) gives probability
+measures on \([0,1]\) with identical moments of every integer
+order.  Polynomial approximation gives equality on continuous
+functions, hence equality of the measures, and the map is
+injective with measurable inverse on its image.
+\end{proof}
+
+\begin{remark}\label{rem:hazard-spinka}
+In the notation of \cite[Proposition~19, Fig.~3]{Spinka}, take
+\(t_0=d\), an upper height \(\lambda_0>M\) and a red height
+\(0<\lambda_*<m\).  Starting at a renewal point, the next point
+is the first arrival below the graph of the hazard.  For it to be
+red at distance \(t>d\), there must be no arrival below this graph
+before \(t-d\), no arrival below height \(\lambda_0\) in the last
+\(d\) units of time, and an arrival below height \(\lambda_*\)
+at \(t\).  The first two regions are disjoint.  Poisson independence
+and the arrival intensity therefore give the red subdensity
+\[
+  \lambda_* e^{-\lambda_0d} S(t-d)\mathbf 1_{\{t>d\}} .
+\]
+For \(t<d\) the starting point itself prevents a red arrival.
+This recovers \(A_J\) with
+\(\lambda=\lambda_* e^{-\lambda_0d}\).  Conversely, for any
+\(0<\lambda<m e^{-Md}\) one may choose \(\lambda_0>M\) close
+enough to \(M\) that \(\lambda_*=\lambda e^{\lambda_0d}<m\).
+The calculation identifies the one-sided law.  Reflection symmetry
+enters when we realize each relation in \eqref{eq:hazard-chain}
+by the two inward arrows.
+\end{remark}
+
+\begin{proof}[Proof of Proposition~\ref{prop:hazard-chain}]
+Choose \(D\) by Lemma~\ref{lem:hazard-smoothing} and apply
+Lemma~\ref{lem:hazard-envelopes} to \(G=G(F,D)\).
+This yields \(G\leadsto U\).  Integrating
+\eqref{eq:hazard-envelopes} gives, for \(t\ge0\),
+\[
+  \frac{k}{\alpha}e^{-\alpha w}e^{-\alpha t}
+  \le S_U(t)\le \frac{K}{\alpha}e^{-\alpha t}.
+\]
+The lower estimate follows by integrating from \(w+t\).
+Thus the hazard of \(U\) is bounded above by
+\(\alpha K e^{\alpha w}/k\) almost everywhere on the positive
+half-line and below by \(\alpha k/K\) almost everywhere beyond
+\(w\).  The hazard of \(E\) is \(a\).  Taking the larger upper
+bound, the smaller positive lower bound, and \(d=w\) gives the
+hypotheses of Lemma~\ref{lem:hazard-common} for \(U,E\).
+It supplies \(V\) in \eqref{eq:hazard-chain}.
+The moment and absolute continuity assertions follow from the
+smoothing lemma and the first-success series at the beginning
+of this section.
+\end{proof}

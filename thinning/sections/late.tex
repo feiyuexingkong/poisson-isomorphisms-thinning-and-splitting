@@ -1,0 +1,248 @@
+\section{An obstruction first appearing at a prescribed prime}
+\label{sec:late}
+
+For a matching, a test at sample size two sufficed. No bound on the
+sample sizes to be tested works for all compact group actions.
+
+Let $\ell$ be an odd prime. Take $\ell$ circles labelled by
+$\mathbb Z/\ell\mathbb Z$, of total mass $a$ divided equally, and a
+torus $C=\mathbb T^\ell$ of mass $c=1-a$. Write $A$ for the union of
+the circles. Use normalized Haar probability within each component.
+The group $\mathbb T^\ell$ acts by independent rotations on the
+circles and the same rotations on the torus coordinates. Also allow
+the cyclic shift of the labels, shifting the torus coordinates with
+them. The resulting compact group is
+$\mathbb T^\ell\rtimes(\mathbb Z/\ell\mathbb Z)$.
+
+\begin{theorem}\label{thm:late}
+For $0<a\le 2^{1-\ell}$ this action has the following properties.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+\item For every $1\le n<\ell$ and every law on $\{0,\ldots,n-1\}$
+there is an equivariant thinning of $n$ independent points with
+this count law and independent $\nu$-points given the output count.
+Thus every unrestricted thinning between count laws supported
+below $\ell$ is possible equivariantly.
+\item At sample size $\ell$, a set of positive measure admits no
+nonempty proper equivariant selection.
+\item At every $0<\lambda\le1$, the feasible Poisson target
+intensities below $\lambda$ form exactly the interval
+\begin{equation}\label{eq:late-band}
+ \left[0,\ \lambda-\log\big(1+\lambda+(a\lambda/\ell)^\ell\big)\right].
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+In particular $D_G(t)=0$ throughout $[0,1]$ does not imply universal
+Poisson thinning. The smallest obstructed sample size can be arbitrarily large.
+
+\subsection{Supplying the missing subconfigurations}
+
+A row records all circle counts and the number of points on $C$.
+We first give a finite observation, valid for arbitrary probabilities
+on the circle labels conditional on $A$. Fix $n\ge2$ and a count
+law $(v_j)_{0\le j<n}$. Choose $j_*$ maximizing
+$v_j/\binom nj$. Its value is at least $1/(2^n-1)$.
+
+\begin{lemma}\label{lem:repair}
+If $a\le2^{-n}$, prescribe on every row supported on $A$ any one
+subrow of size $j_*$. On the remaining rows one can assign
+probabilities to proper subrows so that the output row has count law
+$v$ and independent labels given the count. If the prescribed
+decisions respect cyclic shifts and the circle masses are equal, the
+probabilities can also be taken to respect cyclic shifts.
+\end{lemma}
+
+\begin{proof}
+Compare with the allocation that draws $j$ with law $v$ and takes a
+uniform $j$-subset of the indices. For a set $B$ of output rows call
+an all-circle input bad if its prescribed subrow is outside $B$ but
+some proper subrow is in $B$. The loss of deliveries into $B$ on
+replacing the comparison allocation by the prescribed one is at most
+the probability of bad inputs.
+
+Work temporarily with ordered lists of labels. From any bad list one
+can change a single entry to $C$ so that the resulting list has both
+a proper subrow in $B$ and a $j_*$-subrow outside $B$. Indeed take
+index sets $R,T$ for a subrow in $B$ and the prescribed subrow,
+respectively. If their union misses an index, change that index.
+Otherwise choose $u\in T\setminus R$ and $v'\in R\setminus T$.
+Consider replacing the entry at $u$ in the $T$-subrow by $C$. If
+this new subrow is outside $B$, change $u$ in the original list,
+leaving $R$ intact. If it is in $B$, change $v'$ instead. The new
+subrow is then available alongside the original $T$.
+
+Choose one such change for each bad list. The image list has a
+unique $C$, so all its preimages together have probability at most
+$a/c$ times its probability. On this image the unused supply for
+$B$ under the comparison allocation is at least a fraction
+$v_{j_*}/\binom n{j_*}\ge a/c$, by the available subrow outside $B$.
+This pays for the entire loss. Thus all supply cuts hold for the
+residual demands. Nonnegativity of each residual demand follows
+from the cut for its complement and equality of the totals. The
+finite flow argument of Proposition~\ref{prop:pair-flow} proves
+existence. Averaging this finite allocation over shifts proves the
+last assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:late}\textup{(i)} and \textup{(ii)}]
+The case $n=1$ is immediate. A nonzero vector of circle counts of
+total less than $\ell$ has trivial stabilizer under cyclic shifts.
+Indeed a nonidentity shift generates the whole cycle, and a constant
+nonzero vector has total at least $\ell$. In each shift orbit choose
+the lexicographically least count vector as representative. On rows
+supported on $A$ choose any $j_*$-subrow there and translate the
+decision back. To retain a prescribed number on a given circle, use
+the identity, the empty map or the fixed-size rotation-equivariant
+selection from Section~\ref{sec:selection}. The circles are independent
+given the row.
+
+Apply Lemma~\ref{lem:repair}. On a row containing both types, work
+in its representative labelling. Every position shares a coordinate
+with some other position. As in Lemma~\ref{lem:triple-reduction},
+the array of common-coordinate differences gives all the invariant
+cuts needed for the translation group. On the fundamental domain
+for within-label permutations choose each proper index subset with
+its prescribed subrow probability divided by the number of index
+subsets realizing that subrow. These weights are unchanged by
+within-label permutations. Summing over permutations and testing
+against the retained positions, which omit at least one index,
+gives the product law in each subrow. Undo the relabelling.
+
+On $C$ alone the ordinary torus distance satisfies \eqref{eq:diffuse}.
+Almost no pair is interchangeable. If translation followed by a
+cyclic permutation $P$ interchanges $x,y$, then $P(x-y)=-(x-y)$.
+Since $P$ has odd order this implies $2(x-y)=0$, a null event.
+Thus Section~\ref{sec:selection} supplies every required proper
+distribution on this row too. The count argument in
+Section~\ref{sec:selection} proves the assertion for general inputs
+supported below $\ell$.
+
+Let $E$ be the row with one point on each circle and no other
+points. It is a single orbit. At any configuration in $E$, a shift
+followed by suitable rotations acts transitively on its points and
+fixes the configuration. The only possible outputs are the entire
+input and the empty set. The decision between them is the same on
+all of $E$.
+\end{proof}
+
+\subsection{The exact error at low intensities}
+
+The same example gives errors of arbitrarily high order. Put
+\[
+ r=\ell!(a/\ell)^\ell,\qquad F=p_0+p_1,\qquad
+ \mu=tU,\qquad 0\le t\le1 .
+\]
+Thus $E$ has input mass $rp_\ell$ and target mass $rq_\ell$.
+
+\begin{theorem}\label{thm:late-tv}
+For $0<a\le1/4$, $0<\lambda\le1$, the minimum error is
+\begin{equation}\label{eq:late-tv}
+ d_G(\lambda,t)=
+ \min\big\{(F+rp_\ell-q_0)_+,\ r(p_\ell-q_\ell)\big\}.
+\end{equation}
+In particular \eqref{eq:late-band} holds throughout this range of $a$,
+and at the unrestricted upper endpoint
+\[
+        d_G(\lambda,1)=r(p_\ell-q_\ell)
+                      \sim(a\lambda/\ell)^\ell
+                \qquad(\lambda\downarrow0).
+\]
+\end{theorem}
+
+\begin{proof}
+An equivariant rule retaining any singleton inputs retains at least
+one of the two orbits $A,C$ of points. Testing the corresponding
+singletons gives error at least $a(p_1-q_1)$. Since
+$U\le\lambda^2/(2+\lambda)$ by differentiation,
+$q_1/p_1\le (1+\lambda)U/\lambda\le2/3$. Thus this error exceeds
+$rp_\ell$, using $p_\ell\le p_1/\ell!$ and $r\le a^\ell$.
+Otherwise the rule deletes all singleton inputs. Sending $E$ to the
+empty set gives the first lower bound in \eqref{eq:late-tv}, by
+testing the empty set. Retaining $E$ gives the second, by testing
+$E$. These are the only two decisions on $E$.
+
+\emph{Supplying outputs of size at least two.}
+Fix either decision on $E$. If it is retained, exclude $E$ from
+the following target list. For every target row $y$ on the list,
+of size $j\ge2$, use input row $y+e_C$, obtained by adding one
+torus point. Distinct targets use different sources. For $\mu>0$
+the ratio of available to required mass is
+\[
+ e^{-\lambda+\mu}\frac{\lambda c}{y_C+1}(\lambda/\mu)^j
+ \ge\frac{\lambda c}{(1+\lambda)(j+1)}
+       \left(\frac{2+\lambda}{\lambda}\right)^j>1.
+\]
+Here the ratio is minimized over $\mu\le U$ at $U$. The lower bound
+increases with $j$, and at $j=2$ it is at least $3c/2$. When
+$\mu=0$ no reservations are needed.
+
+With at least two torus points, use a one-point deletion there
+with an invariant uniform variable independent of the survivors.
+For two points this follows from the winning order in
+Lemma~\ref{lem:pairs} by recursively bisecting it while preserving
+the first marginal. Use the uniform variable to reserve the exact
+required fraction of the input row. If there is only one torus
+point $z$, use
+\[
+             \sum_{(i,x)\in \xi\cap A}(z_i-x)\pmod 1
+\]
+to make this decision. It is invariant and uniform conditional on
+all circle points, because at least one coefficient of $z$ is a
+nonzero integer. In this case delete $z$ on the reserved event.
+All prescribed fractions agree on cyclic shifts of rows.
+
+\emph{Filling the singleton demands.}
+Write $H=1-F$ and $V=\sum_{j\ge2}q_j$. Let $\eta=0$ if $E$ is
+deleted and $\eta=1$ if it is retained. After treating $E$ and the
+target list, the remaining input mass at counts at least two is
+\[
+ R=H-rp_\ell-V+\eta rq_\ell.
+\]
+Its parts supported entirely on $A$ or entirely on $C$ are
+\[
+ A_0=\sum_{n\ge2}p_na^n-rp_\ell,\qquad
+ C_0=\sum_{n\ge2}(p_n-q_n)c^n.
+\]
+Put $M=R-A_0-C_0$. On the mixed rows any division of $M$ between
+the two types of singletons and the empty set is possible. On the
+torus rows any fraction of $C_0$ may give a singleton. Indeed the
+uniform variables above can subdivide the unreserved portions,
+using also the same construction at input size two. To select a
+point on a mixed row, minimize the directed difference $z_i-x$
+modulo one over pairs of a torus point $z$ and a circle point
+$(i,x)$, and take the endpoint of the requested type. Ties have
+probability zero. On $C$ alone Section~\ref{sec:selection} gives a
+selector. On the remaining pure circle rows we will either choose a
+singleton everywhere or nowhere. If a circle contains two or more
+points, take the initial point of the smallest clockwise gap among
+such circles.
+If all occupied labels are distinct, use the representative
+labelling from the preceding proof, since $E$ has been removed.
+All exceptional sets may be assigned the empty output. Transitivity
+on each of $A$ and $C$ makes the chosen point uniform within its
+type on every invariant event.
+
+We show that any singleton mass $s\le R$ with the right proportions
+$a,c$ can be produced. Since $q_0\ge F$ and
+$q_1\ge q_0(1-q_0)$, we have
+$V\le(1-F)H$ and
+\[
+ R\ge (2/e-a^\ell)H>H/2,\quad
+ A_0\le a^2H\le aR/2,\quad
+ C_0\le c^2(H-V)\le cR .
+\]
+For the last inequality use $c\,rp_\ell\le aR$ and $p_n\ge q_n$
+for $n\ge2$. Hence $M\ge aR-A_0\ge A_0$.
+If $as\ge A_0$, send all of $A_0$ to singletons and draw
+$as-A_0$ from $M$. The remaining mass $R-as$ can supply $cs$.
+If $as<A_0$, send $A_0$ to the empty set and draw $as$ from $M$.
+Since $s<R/2$ and $A_0<R/2$, enough remains for $cs$.
+
+Take $s=\min(q_1,R)$. If $E$ is deleted, the only possible excess
+is at the empty set, of mass $(F+rp_\ell-q_0)_+$. If $E$ is retained,
+the empty mass is $\max\{F,q_0-r(p_\ell-q_\ell)\}\le q_0$. The excess on $E$ is $r(p_\ell-q_\ell)$.
+Taking the better decision gives \eqref{eq:late-tv}. Since all
+positive counts are excess counts, exact thinning holds precisely
+when $q_0\ge F+rp_\ell$. This gives \eqref{eq:late-band} and proves
+Theorem~\ref{thm:late}\textup{(iii)}.
+\end{proof}

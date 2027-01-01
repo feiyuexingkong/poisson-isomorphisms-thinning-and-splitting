@@ -1,0 +1,94 @@
+\section{A table with all small inputs assigned intact}\label{sec:table}
+
+Consider the law $\PP((a+b)\nu)$ on the probability space
+$(S,\nu)$, with $a\ge b>0$. Conditional on size, each of the
+three processes should consist of independent $\nu$-points,
+viewed without their order. Multiply all probabilities by $e^{a+b}$,
+and denote the respective count masses by
+\[
+        P_n=(a+b)^n/n!,\quad Q_i=e^b a^i/i!,\quad R_j=e^a b^j/j!.
+\]
+A table of the two output counts must satisfy
+\begin{equation}\label{eq:sums}
+  \sum_j t_{ij}=Q_i,\qquad \sum_i t_{ij}=R_j,\qquad
+                  \sum_{i+j=n}t_{ij}=P_n.
+\end{equation}
+Call $t_{i0}=u_i$, $t_{0i}=v_i$ the endpoint masses, for $i\ge1$.
+
+\begin{lemma}\label{lem:table}
+Suppose
+\begin{equation}\label{eq:scale}
+                a\ge b\ge \max(3\sqrt a,m(m+2)),\qquad m\ge2 .
+\end{equation}
+There is a nonnegative table satisfying \eqref{eq:sums} with
+the following properties.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+\item $u_i=P_i$ for $1\le i\le m$, and $u_{m+1}<P_{m+1}$.
+\item $u_i>0$ implies $i\le k:=\lfloor a\rfloor$ and $Q_i>3P_i$.
+Likewise $v_j>0$ implies $j\le l:=\lfloor b\rfloor$ and $R_j>3P_j$.
+\item For $i>k$ and $j>l$ the table agrees with
+$W_{ij}=a^ib^j/(i!j!)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Start with $W$. We use the six-entry changes of
+Holroyd, Lyons and Soo~\cite[Lemma~12]{HLS}. For every $i>k$
+make the following change of amount $L_i(a)=\sum_{d\ge i}a^d/d!$:
+\[
+\begin{array}{c|ccc}
+  - &(i,0)&(i-1,2)&(i-2,1)\\
+  + &(i-1,0)&(i-2,2)&(i,1).
+\end{array}
+\]
+The three row indices, column indices and sums are preserved as
+multisets. The changes are absolutely summable and telescope on
+the axis, moving its whole tail to $k$. Make the transposed changes
+for $j>l$ with $L_j(b)$. The two families of interior decreases are
+disjoint since $k,l\ge9$.
+
+For either $(c,d)=(a,b)$ or $(b,a)$, with $q=\lfloor c\rfloor$
+and $s=\lceil\sqrt c\rceil$, the subtractions off the axes are
+covered by the original entries since
+\[
+ \frac{L_{q+1}(c)}{c^{q+1}/(q+1)!}
+ \ \le\ s+c/s\ \le\ 2\sqrt c+1
+ \ <\ \min\left(\frac{(q+1)d^2}{2c},\frac{q(q+1)d}{c^2}\right).
+\]
+For the first bound use one for each of the first $s$ terms,
+then a geometric series of ratio $c/(c+s)$. The last bounds use
+$d\ge3\sqrt c$, $c\ge9$, and $q/(q+1)\ge9/10$.
+For larger indices the left ratio decreases and the two
+available ratios increase.
+
+Now take $h=m+1$. For every $i\ge0$, $j\ge1$ with $i+j\le m$,
+make the following change of amount $W_{ij}$:
+\begin{equation}\label{eq:move}
+\begin{array}{c|ccc}
+   - &(i,j)&(i+j,h)&(i+h,0)\\
+   + &(i+j,0)&(i,h)&(i+h,j).
+\end{array}
+\end{equation}
+Again all three projections are unchanged. The entries involved
+are untouched by the tail changes since $k,l>2m+2$.
+For each $1\le t\le m$ the total amount required from $(t,h)$
+is at most $(2^t-1)W_{t0}$, whereas $b^h/h!\ge 2^h$.
+For $0\le i<m$, division of the total required from $(i+h,0)$
+by the available mass gives
+\[
+  \frac{(i+h)!}{i!\,a^h}\sum_{j=1}^{m-i}\frac{b^j}{j!}
+       \le \frac{1}{1-m/b}\frac{(i+h)!}{i!(m-i)!\,b^{i+1}}.
+\]
+The right side starts at $(m+1)/(b-m)<1$ and its successive
+ratios are $(i+h+1)(m-i)/((i+1)b)\le m(m+2)/b\le1$.
+The entry $(1,m)$ stays positive. This proves (i) and the
+support statements in (ii) and (iii).
+
+Finally, for $n\le c$ the ratio of the target mass at size $n$
+to the input mass for the side of mean $c$ is at least
+\[
+  \exp\{d-c\log(1+d/c)\}
+       \ge \exp\{d^2/(2(c+d))\}\ge e^{9/4}>3 .
+\]
+Integrate $t/(c+t)$ from zero to $d$ and use
+$c+d\le2a$ and $d\ge b\ge3\sqrt a$. This proves (ii).
+\end{proof}

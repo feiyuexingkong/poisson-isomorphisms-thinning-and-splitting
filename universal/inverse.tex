@@ -1,0 +1,65 @@
+\section{Coupling all the inverse images}\label{sec:inverse}
+
+There is an additional consistency property of the product map
+\eqref{eq:absorb}. It concerns the intermediate process $X$ in
+that map. The earlier application of $\Psi_s$ can move points.
+
+\begin{proposition}\label{prop:rain}
+Given the common output of \eqref{eq:absorb}, one can choose the
+reconstructed processes $X_r$ as restrictions of a single Poisson
+process on $\R^d\times(0,\infty)$ with intensity $dx\,dt$,
+projecting the points of time at most $r$ onto $\R^d$. This process
+is independent of the geometry $\mathcal H$.
+\end{proposition}
+\begin{proof}
+Condition on $\mathcal H$ and use the common product law of the
+records. For finitely many leaves and $0=r_0<r_1<\cdots<r_m$,
+start at a common level $k$ with
+$\lfloor r_jv_u\rfloor$ points at each relevant node $u$. By
+Lemma~\ref{lem:coupling}, in the time interval $(r_{j-1},r_j]$
+each such node contributes
+$\lfloor r_jv_u\rfloor-\lfloor r_{j-1}v_u\rfloor$ independent
+uniform points in $C_u$, independently between intervals and
+between different nodes at this level.
+
+The minimum of the relevant ancestor volumes tends to infinity.
+In a node $u$, the joint probability generating function for the
+new counts in the indicated leaves below it is
+\[
+   \left(1+\frac{1}{v_u}\sum_{i\text{ indicated below }u}
+              v_i(z_i-1)\right)^{\lfloor r_jv_u\rfloor
+                                      -\lfloor r_{j-1}v_u\rfloor}.
+\]
+Multiplying over nodes and taking the limit gives independent
+Poisson counts of means $(r_j-r_{j-1})v_i$. Conditional positions
+are independent uniform points in their respective leaves. For
+each fixed $r_j$, \eqref{eq:err} gives convergence in probability
+to the decoded restriction under the common record law. This follows
+by realizing the records with source $r_j$, where the estimate
+compares to the actual input recovered by the decoder. A finite
+union bound therefore identifies the joint limit.
+
+Use rational times first. Their decoded configurations are nested
+almost surely, with finitely many arrivals on bounded space-time
+sets. Assign to each point its first time of appearance, taking
+the infimum of rational times at which it is present. The resulting
+law is the claimed Poisson law, by the finite-dimensional
+distributions just computed. For each fixed real $r$ the right
+limit agrees almost surely with the decoded configuration at $r$
+by the same argument with $r$ included. The conditional law does
+not depend on the geometry.
+\end{proof}
+
+\paragraph{Joint measurability of inverses.}
+Here is a general way to obtain the last assertion of
+Theorem~\ref{thm:main} once almost-sure invertibility has been
+proved for each $r$. Let $b:\M\to[0,1]$ be a Borel injection and
+choose increasing finite Borel partitions generating the output
+space. At $(r,y)$ average $b$ under $\PP_r$ over the preimage of
+the atom containing $y$, taking zero for a null atom. This is
+Borel since $r\mapsto\PP_r$ is a probability kernel. By martingale
+convergence the limit at $F_s(X)$ equals $b(X)$ almost surely for
+each $r$, since $X$ is recoverable from $F_s(X)$ under $\PP_r$.
+Apply the Borel inverse of $b$, using a default when needed.
+The explicit product decoder above gives the coupled versions in
+Proposition~\ref{prop:rain}.

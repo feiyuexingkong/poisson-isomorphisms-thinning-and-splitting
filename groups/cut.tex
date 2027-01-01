@@ -1,0 +1,132 @@
+\section{Invariant decisions with prescribed marginals}\label{sec:cut}
+
+Let $S$ be a compact metric space with a nonatomic probability
+measure $\nu$. Let a compact group $K$ act continuously and
+preserve $\nu$. We assume there is a $K$-invariant Borel statistic
+$z:S^m\to[0,1]$, for some $m\ge2$, whose conditional law given any
+$m-1$ of the independent points is almost surely diffuse.
+A statistic in a standard Borel space works as well, by Borel
+coding. All actions on tuples are diagonal.
+
+For each $n\ge m$ we have such a statistic $z_n$ on $S^n$. Take
+the array of values of $z$ on all ordered $m$-subtuples with distinct
+indices and encode it injectively. Each coordinate occurs in at least
+one such subtuple. We may also use a symmetric statistic, by taking
+the minimum over permutations of the $n$ arguments of $z_n$.
+Conditional on all but one point, each term has a diffuse law, so
+the minimum does too.
+
+\subsection{From probabilities to a partition}
+
+For an ordered $n$-tuple $x$, write $x_{-i}$ for the result of
+deleting coordinate $i$, and put $M=\nu^n$. The following
+purification argument is related to the marginal problems of
+Kellerer and the local perturbations of Kingman and Robertson,
+as described by Gutmann, Kemperman, Reeds and
+Shepp~\cite[pp.~1784--1786]{GKRS}. We give the details because
+the decisions must be invariant and the test functions need not be.
+
+\begin{lemma}\label{lem:purify}
+Let $n\ge m$ and let $D\subseteq S^n$ be invariant Borel.
+Suppose $w_1,\ldots,w_d$ are invariant nonnegative Borel functions
+with sum $\ind_D$. There is an invariant Borel partition
+$D=D_1\sqcup\cdots\sqcup D_d$ with
+\begin{equation}\label{eq:cuts}
+  \int\ind_{D_j}(x)\phi(x_{-i})\,dM(x)
+             =\int w_j(x)\phi(x_{-i})\,dM(x)
+\end{equation}
+for every $i,j$ and every bounded Borel test $\phi$.
+\end{lemma}
+\begin{proof}
+Take two independent tuples $X^0,X^1$ of law $M$.
+Write $X^\omega_i=X_i^{\omega_i}$ for $\omega\in\{0,1\}^n$,
+and $\Delta f=\sum_\omega(-1)^{|\omega|}f(X^\omega)$.
+For $\omega\ne0$, $z_n(X^0)\ne z_n(X^\omega)$ almost surely.
+Condition on all coordinates except $X_i^0$ at an index with
+$\omega_i=1$. The second value is then fixed and the first has
+a diffuse conditional law. For $f_t=1/(t+z_n)$, the rational
+function $\Delta f_t$ has a pole at $-z_n(X^0)$ almost surely.
+Fubini gives a fixed $1\le t\le2$ for which $\Delta f_t\ne0$
+almost surely. Put $f=f_t$, $L=2^n$.
+
+For any invariant Borel $E$ set
+\[
+  W=\prod_\omega\ind_E(X^\omega),\qquad
+  u_E(x)=\int W\,\Delta f/L\,dM(x'),\qquad (X^0,X^1)=(x,x').
+\]
+This partial integral is Borel, invariant, zero off $E$ and
+bounded by one in absolute value. Interchanging $X_i^0,X_i^1$
+shows that $\int u_E(x)\phi(x_{-i})\,dM(x)=0$. Interchanging
+all coordinates with $\omega_i=1$ gives
+\[
+            L^2\int fu_E\,dM=\E[W(\Delta f)^2].
+\]
+For $M(E)\ge\delta>0$ the integral on the left, before the
+factor $L^2$, is bounded below by a constant $c_\delta>0$
+independent of $E$. Indeed $\E W\ge M(E)^L$. Beginning with
+the zero corner, double the list of corners once in each direction.
+Conditional on the other coordinates the two lists are independent
+copies, so each doubling gives at least the square of the preceding
+probability. Now choose $b>0$ with
+$\Pr((\Delta f)^2\le b)<\delta^L/2$.
+
+Keep the sum and all marginal constraints on the vector $w$ fixed.
+Over all admissible invariant Borel vectors $v$ maximize
+$\int f\sum_j jv_j\,dM$ by a maximizing sequence. Put
+$V(v)=\int\sum_j v_j(1-v_j)\,dM$.
+If $V(v)\ge\eta>0$, then since
+$\sum_j v_j(1-v_j)=2\sum_{j<k}v_jv_k$ on $D$,
+there are $j<k$ and constants $\epsilon,\delta>0$ depending
+only on $d,\eta$ such that
+$E=\{v_j\ge\epsilon,\ v_k\ge\epsilon\}$ has measure at least $\delta$.
+For example, use an integral of $v_jv_k$ at least
+$\eta/(d(d-1))$ and threshold the product at half this value.
+Adding $\epsilon u_E$ to $v_k$ and subtracting it from $v_j$
+is admissible and improves the objective by at least
+$\epsilon c_\delta$. Hence $V$ tends to zero on every maximizing
+sequence. The case $d=1$ is immediate.
+
+Midpoints of late terms are also nearly optimal, and
+\[
+        4V((v+w)/2)=2V(v)+2V(w)+\sum_j\|v_j-w_j\|_2^2.
+\]
+Thus the sequence is Cauchy in $L^2$. Along a subsequence there
+is almost sure convergence to a vector of indicators. Use the
+pointwise limits wherever they specify a partition of $D$,
+assigning all exceptional points of $D$ to the first part.
+This gives pointwise invariant Borel sets. Bounded convergence
+proves \eqref{eq:cuts}.
+\end{proof}
+
+\subsection{Ordering the points}
+
+For $n\ge m+1$ almost every sample has no nonidentity permutation
+induced by $K$. Indeed, the symmetric statistic on each of the
+$n$ deletion subtuples has a different value almost surely.
+For two different deletions, condition on all coordinates but the
+one present only in the first. A group element permuting the
+points must respect those values. Sorting by these deletion
+values gives an invariant ordering off a symmetric invariant null
+set. Let $C_n$ be the Borel region where the displayed ordering
+already holds. Its permutations partition this conull set.
+
+Here is how we use Lemma~\ref{lem:purify}. A randomized rule on
+$n$ points chooses among finitely many decisions with invariant
+Borel probabilities, expressed in the ordering on $C_n$. Apply
+the lemma there, and extend each chosen decision by relabelling.
+For a fixed permutation of the coordinates any test omitting a
+coordinate still omits a coordinate after the permutation. Thus
+the result preserves, for each decision, integrals against every
+bounded test on any specified proper subset of the original points.
+In particular the rule preserves the two marginal configuration
+laws for decisions that give a nonempty proper subset to each side.
+This reasoning allows probabilities depending on the full sample.
+
+There is one limitation. A decision giving all the points to one
+side reveals all coordinates. Its actual support, an invariant
+symmetric set of configurations, must enter the calculation of that
+side's law. For such a decision of constant probability $\rho$,
+its support has probability $\rho$ even given any proper subset
+of the ordered sample, by summing \eqref{eq:cuts} over the
+permutations of $C_n$. The next two sections use this property
+to compensate the law of the full configuration.

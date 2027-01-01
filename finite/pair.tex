@@ -1,0 +1,129 @@
+\subsection{A sharp test of the count reduction}\label{sec:pair}
+
+Here is a case in which the three count laws and the endpoint
+inequalities alone miss the exact threshold. It also illustrates
+how to improve on a trial with a single candidate when the target
+has no density slack. Only in this subsection do we use the
+following two input sizes in place of the Poisson distribution.
+
+\begin{proposition}\label{prop:pair}
+Let $1/2\le p<1$. Require the following count laws, with uniform
+positions conditional on each count.
+\[
+\begin{array}{c|cc}
+  &\multicolumn{2}{c}{\text{count and probability}}\\ \hline
+ N & 2:p   & 3:1-p\\
+ I & 1:1-p & 2:p\\
+ J & 0:2p-1& 1:2(1-p).
+\end{array}
+\]
+A deterministic split exists precisely when $p\le2/3$.
+For $p>2/3$, among rules with the indicated count laws, the total
+variation distance from the target on side $A$ is at least
+\begin{equation}\label{eq:triangle}
+         (1-p)\rho(2\rho-1),\qquad \rho=(2p-1)/p .
+\end{equation}
+This bound is attained with the correct law on $B$ whenever
+$p=k/(k+1)$ for an integer $k\ge3$.
+\end{proposition}
+
+\begin{proof}
+The count table is forced. A triple always gives a pair to $A$.
+On a pair input, $A$ keeps the entire pair on some symmetric
+measurable event $E$ of probability $\rho$ and otherwise takes one
+point. This table satisfies the endpoint inequalities for every
+$p$ in the statement.
+
+Let $d(x)$ be the probability that $(x,Y)\in E$ for uniform $Y$.
+The probability that all three pairs on a triple are in $E$ is
+at least
+\[
+  \int_{E}(d(x)+d(y)-1)\,dx\,dy
+           =2\int_0^1d(x)^2\,dx-\rho\ge \rho(2\rho-1).
+\]
+Indeed the two sections at $x,y$ intersect in at least their
+combined measure less one. Inputs of size two already supply
+the full target mass $p\rho$ on $E$, so the extra contribution
+from triples proves \eqref{eq:triangle}. This is
+\href{https://www.extremalcombinatorics.com/notes/sec_Goodman.html}{Goodman's
+triangle bound} applied to the graph of endpoint decisions.
+
+For sharpness at $p=k/(k+1)$ give the points $k$ equiprobable
+colors and take $E$ to be the differently colored pairs. Split
+a same-color pair uniformly. On a triple choose a same-color
+pair uniformly if one exists, and a uniform pair otherwise.
+The singleton on either side is uniform by color symmetry.
+The pair selected from a triple is uniform within each of $E$
+and $E^c$, conditionally on which event holds. The extra mass
+on $E$ is exactly $(1-p)(1-1/k)(1-2/k)$, the contribution from
+three distinct colors. The signed error on the other class has
+the opposite sign. This proves sharpness.
+
+\paragraph{Sufficiency for the entire interval.}
+It remains to show that for every $0\le\rho\le1/2$ there is a
+regular event $E$ of measure $\rho$ for which a uniform triple
+can always supply a pair uniform on $E^c$. Here regular means
+$d(x)=\rho$ almost everywhere. This will give the correct pair
+law since $1-p=p(1-\rho)$. Regularity makes a uniform split of
+a pair on $E^c$ give two uniform singletons. It also makes the
+point left over from a triple uniform: subtract the mean counting
+measure of the chosen pair from that of the triple.
+
+Give each point a fair binary color and, independently, a fair
+binary label. Put $s=1-2\rho$. All same-color pairs belong to
+$E^c$. A different-color pair belongs to $E^c$ if its test sum
+modulo one is below $s$. Use a separate uniform coordinate at
+each point for each of the four possible ordered label pairs,
+ordering by color. This is a regular event. Conditional on
+$E^c$, the required probability of different colors is $s/(1+s)$.
+
+In a triple with both colors, call the two points of the majority
+color the majority pair. If their labels agree, test just one of
+the two different-color pairs, chosen uniformly. If the labels
+differ, test both. With probability
+\[
+                     \gamma=\frac{8}{3(3-s)(1+s)}\le1
+\]
+use a uniform successful pair if available. In all other cases
+use the majority pair. The probabilities of choosing different
+colors in the two cases are
+\[
+   p_s=\gamma s,\qquad p_d=\gamma(2s-s^2).
+\]
+Thus the unconditional probability of a different-color pair
+is $3(p_s+p_d)/8=s/(1+s)$. These pairs are uniform on their
+allowed event: conditional on the complete points of either
+candidate the remaining label is fair and a competing test, if
+present, has an unseen uniform summand. Given the complete
+majority pair, the probability of keeping it is $1-p_s$ or
+$1-p_d$. In the two-test case this uses the distinct coordinates
+at the minority point.
+
+In a monochromatic triple choose a pair with equal labels with
+probability
+\[
+                 r=\tfrac12+\tfrac34(p_s-p_d).
+\]
+This is possible: $1/4\le r\le1/2$ since $p_d-p_s\le1/4$.
+Use equal labels whenever all three agree, and otherwise mix the
+two choices to obtain $r$, choosing uniformly within each type.
+The total probability of a same-color pair with equal labels is
+\[
+      3(1-p_s)/8+r/4=\tfrac12(1-s/(1+s)).
+\]
+It is therefore half the same-color probability, as required.
+The choices within color and label types are symmetric and
+leave the remaining coordinates uniform. This proves the
+conditional law on $E^c$. Use the random roles of
+Lemma~\ref{lem:roles} with color and label coordinates kept
+separate from the choice coordinates. On the two-point input
+the mask $E$ is applied directly, with a uniform ordering on its
+complement. This completes the construction.
+\end{proof}
+
+The same three active points can be used inside any larger input.
+Extra points stay on the complementary side. Thus for a regular
+pair mask chosen as in the proof, a trial for that side with
+$\rho\le1/2$ can succeed with probability one. This assertion
+concerns the choice of one mask. Two independently designed masks
+at the same size need not be disjoint.

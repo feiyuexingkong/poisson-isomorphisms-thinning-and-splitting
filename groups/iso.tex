@@ -1,0 +1,187 @@
+\section{Isomorphisms on homogeneous spaces}\label{sec:iso}
+
+Let $\mathsf P_t$ denote the Poisson law with intensity measure
+$t\lambda$ on $M$. An isomorphism is a $G$-equivariant isomorphism
+of probability spaces modulo null sets. This section addresses the
+question about $G/H$ in~\cite[Question~1]{W}. The finite frame
+assumption gives a sufficient condition. We then give an obstruction
+which applies even with compact stabilizers.
+
+\begin{theorem}\label{thm:iso}
+Under the assumptions of Lemma~\ref{lem:reservoir}, for every
+$s>0$ there is an isomorphism
+\[
+                \mathsf P_t\longrightarrow
+                   \mathsf P_t\otimes\mathsf P_s
+                    \quad\text{for every }t>0
+\]
+given by one map independent of $t$. In particular all positive
+intensities give isomorphic Poisson systems. If $M$ is geodesic,
+the displayed map and its inverse are finitary, each with a coding
+radius satisfying $\Pr(R>u)\le C\exp(-c\,v(cu))$ for suitable
+positive constants. The same bound holds for the resulting
+two-way finitary isomorphism between any fixed pair of intensities.
+\end{theorem}
+
+The product construction follows Soo and Wilkens
+\cite[Proposition~4]{SW}. Its geometric input here is the choice
+of regions with frames from Lemma~\ref{lem:reservoir}. For
+comparison, the isomorphisms over $G/U$ in
+\cite[Remark~3.7]{FMW} use a rescaling of the underlying invariant
+measure on a different family of homogeneous spaces.
+
+\begin{proof}
+Select the balls at one fixed radius. Use the anchors of those
+containing exactly one point as sites. Given the exterior
+of all selected balls, which of the balls are singletons, and
+all points in the other balls, the hidden points are independent
+uniform points in their respective balls. This follows by
+conditioning the product law of Lemma~\ref{lem:reservoir} on
+the indicated counts. In the frame of a site its hidden point
+gives a uniform variable by a Borel isomorphism modulo null sets,
+independent of $t$.
+
+Assign every $x\in M$ to a nearest site, breaking ties by the
+extra-point labels of Theorem~\ref{thm:homogeneous}.
+There are infinitely many sites and they are locally finite,
+so this is a Borel partition into cells $V_q$ indexed by sites.
+In the frame at $q$, use the uniform variable from its hidden
+point to produce, invertibly, a fresh uniform and an independent
+process of intensity $s\lambda$ restricted to that cell in the
+same frame. Replace the hidden point in its original ball with
+the point corresponding to the fresh uniform. Combine the new
+processes on the cells to form the second output.
+
+For clarity, the probability kernel in this step is the product
+of Lebesgue probability and the law of a fixed Poisson process
+restricted to a variable Borel cell in frame coordinates. It is
+Borel since cell membership is jointly Borel. The kernel is
+nonatomic even when the process can be empty. Embed the product
+space into $[0,1]$ by a Borel injection. Use the distribution
+function of the image and its generalized inverse to pass between
+the product and a uniform. These maps are Borel in the cell data
+by integration and rational approximation. This works for
+unbounded cells too, with the usual space of locally finite
+configurations.
+
+Conditional on the specified data the new hidden points have
+their original product law. The second process is independent
+of them and has conditional law $\mathsf P_s$, independent of
+the conditioning data. All choices are recoverable from the
+first output by stability, since the replacements keep singleton
+balls singletons. Thus the product isomorphisms invert separately
+at the sites. Using the same construction at source $s$ with
+additional rate $t$ and exchanging the two coordinates gives
+the isomorphism between fixed intensities.
+
+Suppose now that $M$ is geodesic. The packing argument in
+Theorem~\ref{thm:homogeneous} gives, uniformly over centers, a
+bound $C\exp(-c\,v(a/2))$ on the probability of no site in a
+ball of radius $a$ for all sufficiently large $a$. With probability
+at least $1-C'\exp(-c'v(a/10))$, every point of $B(o,4a)$ is
+within $a/2$ of a site. Indeed a maximal $a/10$-separated net in
+this ball has at most $v(5a)/v(a/30)$ members, and we may test
+radius $a/3$ at its members. To justify the union bound with
+this rate, observe that for $s,t\ge1$,
+\[
+                 v(s+t)\le v(s+1)v(t+1)/v(1/3).
+\]
+Take a maximal $1$-separated subset of $B(o,s)$ and follow
+geodesics to cover $B(o,s+t)$ by the balls of radius $t+1$
+about these points. Five iterations with equal halves give
+\[
+       v(5a)\le v(5a/32+2)^{32}/v(1/3)^{31}
+             \le v(a/6)^{32}/v(1/3)^{31}\qquad(a\ge192).
+\]
+This polynomial is absorbed by the void estimate at $a/3$,
+whose exponent is at least $c\,v(a/6)$.
+
+On this coverage event each relevant site is in $B(o,2a)$ for
+large $a$, whether its cell or its singleton ball meets the
+unit ball. On the sphere of radius $a$ about it, another site
+is closer. Following a geodesic from the site shows its cell
+stays within radius $a$. These facts have a local certificate,
+using a strict cover by open balls and sites within $B(o,6a)$.
+Outside sites cannot affect those cells. Site tests are local
+by Lemma~\ref{lem:reservoir}, so both directions use a radius
+at most $6a+O(1)$ there. One may define local defaults for
+uncertified cells on exceptional inputs. In any compact window
+only finitely many cells can occur, since distance to any one
+site gives a uniform bound on the distance to a nearest one.
+
+For the composition, one also needs the first computation to
+work on a ball of radius $6a+O(1)$ for the second computation.
+The same proof with a larger fixed multiple of $a$ in place of
+$4a$ gives coverage for the entire required ball. Equivalently,
+cover it by unit balls and take a union bound using the polynomial
+estimate above. This proves the stated tails.
+\end{proof}
+
+\subsection{Finite frames and a counterexample with compact stabilizers}
+
+\begin{corollary}\label{cor:riemannian}
+On a connected noncompact homogeneous Riemannian manifold
+with its full isometry group and Riemannian volume,
+Theorems~\ref{thm:homogeneous} and~\ref{thm:iso} hold. In particular
+they hold on real hyperbolic space in every dimension.
+\end{corollary}
+\begin{proof}
+Such a manifold is complete by homogeneity, hence proper and
+geodesic by Hopf--Rinow. Its full isometry group is locally compact
+and second countable, with compact point stabilizers. Let $p$ be
+the dimension. Take $l=\max(p+1,3)$ points in a sufficiently
+small convex normal ball. Almost surely all pairwise distances
+are distinct and at each point the initial tangent vectors to
+the other points span the tangent space. These assertions follow
+by fixing a point and using absolute continuity in normal coordinates.
+An isometry preserving the set fixes every pair as a set, hence
+each point, and has identity derivative at the first point. It is
+the identity by the exponential map and connectedness.
+
+Here are details giving Borel frames for this and other proper
+actions. On sets of size $l$ and diameter at most $u$ restrict
+to those with trivial setwise stabilizer. This is Borel by
+exhausting $G\setminus\{e\}$ by compact sets and projecting the
+closed stabilizer relation over each compact set. Consider the
+compact nonempty family
+\[
+                    \{g^{-1}Q:g o\in Q\}
+\]
+in the space of nonempty compact subsets with the Hausdorff
+metric. Compactness follows since $Q$ is finite and the point
+stabilizer compact. Whether this family meets an open set is
+Borel in $Q$. Write the open set as a countable union of closed
+sets, exhaust $G$ by compact sets and again project closed
+relations over compact sets. Choose a representative in this
+family by successive intersections with the first closed balls
+of radii $2^{-j}$ from fixed countable dense centers that maintain
+a nonempty intersection. The same projection argument works for
+these closed tests. The representative is Borel and depends
+only on the orbit. The unique $g$ giving it is Borel by the
+Borel injection theorem, and defines $f(Q)$. This proves the
+finite frame assumption.
+\end{proof}
+
+\begin{proposition}\label{prop:finite-motion}
+If some measure-preserving transformation $g$ of the action
+moves a set of finite positive measure $w$, then Poisson systems
+at distinct positive intensities are not isomorphic.
+\end{proposition}
+\begin{proof}
+Almost surely there is no distinct pair $x,gx$ of process points.
+Its expected count is zero by the diffuse second factorial
+moment measure and Fubini. Hence
+$\Pr(gX=X)=e^{-tw}$ at intensity $t$. This is an isomorphism
+invariant, even for equivariance almost surely for each fixed
+group element.
+\end{proof}
+
+For the full isometry group of $F^d$ from Section~\ref{sec:padic},
+a nonidentity translation inside one ball, extended by the identity
+outside, gives precisely such an element. The full group of
+isometries of a proper separable metric space is locally compact
+second countable in the compact-open topology, with compact
+point stabilizers, by Arzel\`a--Ascoli. Here it acts transitively
+and preserves Haar measure since it sends balls to balls of the
+same radius. Thus compactness of the stabilizer alone does not
+decide the isomorphism question.

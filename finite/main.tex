@@ -1,0 +1,105 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[letterpaper,textwidth=6.02in,textheight=8.65in,top=1.15in,headheight=15pt,headsep=17pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype,enumitem}
+\usepackage{tikz,booktabs}
+\usepackage{fancyhdr}
+\usepackage[unicode,colorlinks,bookmarksnumbered,linktoc=all]{hyperref}
+\definecolor{ink}{HTML}{183E55}
+\definecolor{sea}{HTML}{006A67}
+\definecolor{faint}{HTML}{D7E0E3}
+\hypersetup{linkcolor=ink,citecolor=sea,urlcolor=sea,
+  pdfauthor={Caocheng Wang},pdftitle={Deterministic splitting of a finite Poisson process},
+  pdfsubject={A deterministic partition with two prescribed Poisson marginals}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Deterministic splitting of a finite Poisson process}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.24pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1em}
+\setlist{nosep,topsep=4pt,itemsep=2pt}
+\raggedbottom
+\clubpenalty=9000
+\widowpenalty=9000
+\displaywidowpenalty=9000
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\Large\bfseries Deterministic splitting of a finite Poisson process\par}
+\vspace{7pt}
+{\large Caocheng Wang\par}
+{\small Department of Mathematical Sciences, Tsinghua University\par}
+{\small \href{mailto:wcc23@mails.tsinghua.edu.cn}{\texttt{wcc23@mails.tsinghua.edu.cn}}\par}
+\vspace{3pt}
+{\small 1 January 2027 \quad $\cdot$ \quad Version 1.0\par}
+\end{center}
+\begin{abstract}
+When can a Poisson process on the unit interval be partitioned,
+as a deterministic function of its points, into two Poisson
+processes of intensities $a\ge b>0$? For all sufficiently large
+$a$ we obtain an exact criterion, uniform in $b$. The only
+constraint in this range is the probability that the smaller
+output contains exactly one point. The limiting threshold for
+$b$ is the root $b_0=1.28976\ldots$ of $b+2be^{-b}=2$.
+At fixed ratio $\theta=b/a$ the number of feasible intensity
+intervals is asymptotic to $C/\sqrt\theta$ as $\theta\downarrow0$,
+with explicit $C\approx0.59372$. Equal outputs are possible precisely
+for $a=b\in[\log4,c_*]\cup[\log8,\infty)$, where
+$e^{c_*}=1+c_*+c_*^2$ and $c_*>0$. We also determine the two
+intervals exactly for every proportion sufficiently close to one half.
+When the proportion is free,
+every total intensity at least $2.57980624\ldots$ is feasible.
+The minimum is attained at a unique unequal pair up to order.
+\end{abstract}
+
+\input{introduction}
+\input{realization}
+\input{pair}
+\input{counts}
+\input{obstruction}
+\input{critical}
+\input{closure}
+\input{complete}
+\input{away}
+\input{tail}
+\input{upper}
+\input{lower}
+\input{certificate}
+\input{near}
+\input{minimum}
+
+\section*{AI assistance and formal verification}
+OpenAI Codex was used extensively to explore proofs, develop mathematical
+arguments, prepare this manuscript and formalize results in Lean.
+The accompanying repository contains the Lean sources and instructions
+for independent verification.
+
+\begin{thebibliography}{9}
+\bibitem{AHS}
+O.~Angel, A.~E.~Holroyd and T.~Soo.
+\href{https://arxiv.org/abs/0912.0047}{Deterministic thinning of finite Poisson processes}.
+\emph{Proc. Amer. Math. Soc.} \textbf{139} (2011), 707--720.
+\doi{10.1090/S0002-9939-2010-10535-X}.
+\bibitem{HLS}
+A.~E.~Holroyd, R.~Lyons and T.~Soo.
+\href{https://arxiv.org/abs/0908.3409}{Poisson splitting by factors}.
+\emph{Ann. Probab.} \textbf{39} (2011), 1938--1982.
+\doi{10.1214/11-AOP651}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,111 @@
+\subsection{Finitary marked splitting without subgroups}
+
+\begin{theorem}\label{thm:homogeneous}
+Under the finite frame assumption there is a finitary
+$G$-equivariant marked splitting for any $\alpha,\beta>0$.
+For some positive constants $c,C$ a coding radius $R$ for both
+outputs in the unit ball satisfies
+\[
+                 \Pr(R>t)\le C\exp(-c\,v(ct)).
+\]
+In particular the assertion holds on every nondiscrete noncompact
+locally compact second countable group acting by left translations
+with a proper compatible left-invariant metric.
+\end{theorem}
+
+\begin{proof}
+Take $r$ so large that $a=\alpha v(r)$ and $b=\beta v(r)$
+satisfy \eqref{eq:scale} for $m=2$. Use the balls of
+Lemma~\ref{lem:reservoir}. In frame coordinates each ball is a
+compact nonatomic probability space after normalizing its measure.
+Use the trivial group there. For example, encode each point
+injectively into $[0,1]$ and take the sum of two codes, rescaled
+to $[0,1]$, as the required statistic. Apply
+Theorem~\ref{thm:compact} separately inside each selected ball.
+
+Call an anchor active if its selected ball contains both colors.
+This has positive probability conditionally on selection, by
+Lemma~\ref{lem:table}(iii). At such a ball retain the spare uniform
+of Section~\ref{sec:spare}. Given the exterior data of
+Lemma~\ref{lem:reservoir}, all sizes and assignments, and the
+ordered points of \emph{one} color inside all the balls, the
+uniforms at the active anchors are iid. Indeed in each active
+ball the observed color omits at least one coordinate.
+This holds with either choice of observed color.
+
+Almost surely there are infinitely many active anchors. Give
+each an invariant label by coding its extra candidate point in
+the frame of $Q$. These labels are almost surely distinct. Two
+selected tuples are disjoint by separation. For two disjoint
+tuples, the label equality has product measure zero by fixing
+all points except one extra point and using diffuseness.
+The multivariate Mecke identity proves the claim.
+
+At each active anchor use three independent sequences from its
+uniform. Assign each exterior point to a nearest active anchor,
+breaking ties by label. Use an entry of the first sequence to
+color the point with probabilities $\alpha/\gamma,\beta/\gamma$.
+Index the entry by the point's rank among \emph{all exterior
+points} in increasing distance from that anchor, with ties broken
+by a Borel order in its frame. Each rank is finite and no entry
+is used twice. Given the data for either color in the preceding
+conditioning, these are independent coins. Thus for that color
+we have exactly the conditional law obtained by independently
+coloring the input, both outside and inside the balls. To see
+this inside, use the conditional Poisson law in
+Lemma~\ref{lem:reservoir} and integrate out the assignments
+and sizes. This proves both unmarked marginals.
+
+For each point of $A$, inside or outside, use its nearest active
+anchor and its rank among all $A$-points in the same distance
+ordering to draw from the second sequence. For $B$ use the
+third sequence and the $B$ ranks. In the conditioning for $A$
+include the first sequences, so that all its positions and ranks
+are known. The second sequences remain independent uniforms.
+The other conditioning works for $B$. Ranking points of
+\emph{both} colors together here would not give this argument.
+
+For the radius bound, an active anchor occurs with positive
+probability in a fixed ball and its occurrence is determined
+within a fixed enlargement. Place disjoint copies of this enlarged
+test ball with centers in $B(o,t)$. A maximal packing contains
+at least $v(t)/v(2L)$ balls if $L$ is the enlarged radius,
+by covering with double-radius balls. The trials are independent.
+Thus the distance $D$ to a nearest active anchor satisfies
+$\Pr(D>t+L)\le\exp(-c_1 v(t))$ for a constant $c_1>0$.
+The presence of such an anchor bounds all nearest-anchor
+searches for points in the unit ball. Their ranks require colors
+only within distance $O(D+1)$ of $o$. To find those colors
+one more round of nearest-anchor searches and exterior ranks
+suffices, again using that same anchor as an upper bound.
+All further tests have fixed range. The computation uses a
+ball of radius at most $C_1(D+1)$, which gives the estimate.
+Use local defaults on exceptional configurations. No test of
+a global regularity event is required.
+
+Finally, for $M=G$ take triples of bounded diameter. The
+deletion labels from Section~\ref{sec:cut}, using $x^{-1}y$,
+distinguish all three points for almost every triple in a bounded
+ball. This uses only atomlessness, so the same proof applies
+to normalized restrictions of Haar measure. On the invariant
+Borel family of triples with distinct labels let $f$ be the
+distinguished first point as an element of $G$, with $o=e$.
+This supplies the finite frames.
+\end{proof}
+
+\begin{corollary}\label{cor:independent}
+In Theorem~\ref{thm:homogeneous}, for any finite or countably
+infinite list of at least two positive intensities summing to the
+input intensity, there is a finitary partition into Poisson
+processes in which \emph{all but one} designated output are
+jointly independent. Each output may also carry uniform marks
+in its own marginal. The partition has the same radius bound.
+\end{corollary}
+\begin{proof}
+Take the first color to have the designated intensity. Apply
+independent marking to the second color using its existing
+uniforms, as in Corollary~\ref{cor:many}. If all the unmarked
+outputs were independent, their labels conditional on the
+original process would have the nondegenerate law of independent
+coloring, impossible for a deterministic partition.
+\end{proof}

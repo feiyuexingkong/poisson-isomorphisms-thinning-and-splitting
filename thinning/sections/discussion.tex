@@ -1,0 +1,60 @@
+\section{Scope of the criterion}\label{sec:scope}
+
+\paragraph{The circle and the two-sphere.}
+For a rotation-invariant set on $\mathbb R/\mathbb Z$, pass from
+$x_1,\ldots,x_n$ to $t_j=x_j-x_1\bmod 1$ for $j\ge2$. These
+coordinates have Lebesgue law on the unit cube and are independent
+of $x_1$. After integrating out the common rotation, tests omitting
+$x_i$ for $i\ge2$ depend only on the projection dropping $t_i$.
+Tests omitting $x_1$ depend on the differences $t_j-t_2$ for
+$j\ge3$, reduced modulo one. Thus finitely many lower-dimensional
+linear projections suffice. One may cut first in $0<t_2<1/2$ by
+the corollary to \cite[Theorem~2]{GKRS}, then extend by reflection.
+The reflected tests factor through the same projections. For two
+points only the total mass needs to be preserved in these coordinates.
+On $\mathbb S^2$ the Gram matrix of any four points has determinant
+zero. The distribution of all off-diagonal entries for $n\ge4$
+therefore fails the absolute continuity assumption of this direct
+linear projection argument.
+
+\paragraph{Limits of the pair criterion.}
+Theorem~\ref{thm:cut} characterizes when invariant cuts can preserve
+all deletion marginals. Theorem~\ref{thm:bridge} shows that the
+ability to perform all unrestricted thinnings does not imply the
+existence of such cuts. Proposition~\ref{prop:weights} shows that
+being able to choose from almost every pair alone does not suffice
+for all thinnings. The two families have exactly the same obstruction
+on a cross-circle pair. The torus changes which output distributions
+can be supplied by other configurations.
+
+Theorem~\ref{thm:late} shows why a complete answer to
+\cite[Question~3]{AHS} must take account of larger sample sizes.
+For the coordinate tori of Section~\ref{sec:torus}, where labels
+are fixed, it remains to determine whether $D_G(t)=0$ for all $t$
+suffices when the triple hypothesis of Corollary~\ref{cor:finite}
+fails.
+For example take $a=c=b_1=b_2=1/4$ in Section~\ref{sec:star}.
+A full selection exists by \eqref{eq:star-error}, and its divisible
+part can be scaled down to $t=1/2$. Up to $1/2$ the rows $AA,BB,CC$
+and $AC$ suffice. Yet an eligible deletion from a triple containing
+only $A,B$ and both types must leave an $AB$ pair. These triples
+have mass $3ab(a+b)>2ab$, so the triple hypothesis fails. This
+separates the sufficient construction from the necessary pair
+test. The classification for general actions remains open.
+
+\paragraph{Formal verification.}
+The accompanying Lean~4 development proves the equivalence of
+the three conditions of Theorem~\ref{thm:cut}, their relation to
+\eqref{eq:diffuse}, and the exact pair selection rates of
+Lemma~\ref{lem:pairs} in the ordered-pair representation. The
+formalized part ends before the passage to unordered configurations
+of arbitrary size and the matching of count laws.
+
+\paragraph{Thinning and splitting.}
+The deleted configuration is unrestricted throughout the paper.
+Requiring it too to have a specified Poisson law is the splitting
+problem of \cite[Question~4]{AHS}. For a proper, nonempty split at
+fixed count, Proposition~\ref{prop:order} controls the locations in
+each part separately. At counts where the full input is assigned
+to one part, the relevant test sees all coordinates. The deletion
+marginal argument alone gives no such control.

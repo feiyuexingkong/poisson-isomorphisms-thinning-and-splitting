@@ -1,0 +1,72 @@
+\section{Reserving larger outputs when the number of circles grows}
+\label{sec:large}
+
+\begin{lemma}\label{lem:large}
+Suppose $m\to\infty$ and $\lambda\to0$. For all sufficiently large $m$
+and all $0\le\mu\le U$, the target rows of size at least three and the
+rows $ii$ can be supplied using only inputs of size at least four and
+the inputs $iii$.
+\end{lemma}
+
+\begin{proof}
+Use labels $1,\ldots,m$. For each nonempty support set $A$, let
+$i(A)$ be the element of $A$ at rank
+$1+\big((\sum_{j\in A} j)\bmod |A|\big)$ in increasing order.
+A target $y$ of size $n\ge3$
+with support $A$ has a designated source $y+e_{i(A)}$. This
+assignment is injective because it preserves the support. A row on
+support $C$ can only be designated if its multiplicity at $i(C)$
+is at least two.
+
+For $n>4\log m$, the designated source suffices by
+\eqref{eq:reserve}. In fact, the lower bound there is at least
+$e^{-\lambda}2^n/[m(n+1)]$ for $\lambda\le1$, uniformly tending to
+infinity in this range. For $3\le n\le4\log m$, we supplement the
+designated source by rows obtained by adding two new distinct labels.
+Each such row $z$ has the same probability for a given $y$, and
+\[
+       \frac{Q(y)}{P(z)}
+       =e^{\lambda-\mu}\left(\frac m\lambda\right)^2
+                      \left(\frac\mu\lambda\right)^n
+       \le \frac{m^2e^\lambda\lambda^{n-2}}{(2+\lambda)^n}.
+\]
+Request the integer part of this ratio in whole rows for $y$.
+On any such row simply discard the two new labels. The remaining
+demand is less than $P(z)$, which is at most the probability of the
+designated source since their ratio is
+$\lambda(y_{i(A)}+1)/m<1$. The latter supplies this remainder by
+the one-point deletion procedure.
+
+We verify that enough whole rows can be chosen without collisions.
+For each $y$ take $j\le\lfloor m/2\rfloor<k$ outside $A$ and
+require $i(A\cup\{j,k\})=j$. The resulting row cannot be a
+designated source, since $j$ occurs just once. For fixed $j$, its
+rank is independent of $k$, so the condition prescribes one residue
+class of $k$ modulo $|A|+2$. Writing $r=|A|$, this gives at least
+\[
+  (\lfloor m/2\rfloor-r)
+  \left(\left\lfloor\frac{m}{2(r+2)}\right\rfloor-r\right)
+  \ \ge\ \frac{m^2}{5(n+2)}
+\]
+choices, uniformly since $r\le n\le4\log m$. A row can be a choice
+for at most $\binom{n+2}2$ targets. Splitting each request equally
+over its choices therefore uses at most
+\[
+ \binom{n+2}2\,5(n+2)\,
+                e^\lambda\lambda^{n-2}/(2+\lambda)^n=o(1)
+\]
+of any row's capacity, uniformly for $n\ge3$. This follows, for
+example, by bounding the ratio of successive terms by $2\lambda$
+for small $\lambda$. The cycle argument of Lemma~\ref{lem:round}
+gives disjoint whole rows. Different $n$ use different sizes for
+these rows.
+
+It remains to supply $ii$. Among rows $iijk$ with $j<k$ distinct
+from $i$, exclude all with $i(\{i,j,k\})=i$. For fixed $j$ the
+possible $k$ form at most two intervals on which the rank of $i$
+is constant. On each interval the exclusion removes one residue
+class modulo three. Thus $m^2/3+O(m)$ rows remain, uniformly in $i$.
+They have size four, so none was used for two extra labels in the
+preceding step. As $b/b_4\le(1/4+o(1))m^2$, the same whole-row
+allocation and final cut in $iii$ as in Lemma~\ref{lem:inner} apply.
+\end{proof}
